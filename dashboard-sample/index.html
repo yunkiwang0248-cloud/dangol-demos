@@ -87,8 +87,8 @@
   }
   .side .note b{color:#4C626E}
 
-  main{padding:22px 26px 40px; min-width:0}
-  .topbar{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:18px; flex-wrap:wrap}
+  main{padding:16px 26px 36px; min-width:0}
+  .topbar{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:13px; flex-wrap:wrap}
   .topbar h1{margin:0; font-size:22px; letter-spacing:-.03em; color:var(--navy); font-weight:800}
   .topbar .sub{font-size:12.6px; color:var(--muted); margin-top:5px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
   .topbar .sub .live{display:inline-flex;align-items:center;gap:5px;color:var(--mint-dark);font-weight:700}
@@ -111,7 +111,7 @@
   .btn svg{width:15px;height:15px}
 
   /* ── KPI ──────────────────────────────────── */
-  .kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:16px}
+  .kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; margin-bottom:13px}
   .kpi{
     background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px 17px 14px;
     box-shadow:var(--sh); position:relative; overflow:hidden;
@@ -580,7 +580,7 @@
   function drawRank(){
     var svg = document.getElementById('chartRank');
     svg.innerHTML = '';
-    var Sz = setup(svg, 272);
+    var Sz = setup(svg, 248);
     var W = Sz.W, H = Sz.H, L = 44, R = 18, T = 14, B = 30;
     var labels = slice(RANK.labels);
     var series = RANK.series.map(function(s){ return {name:s.name, color:s.color, data:slice(s.data)}; });
@@ -659,7 +659,7 @@
   function drawReview(){
     var svg = document.getElementById('chartReview');
     svg.innerHTML = '';
-    var Sz = setup(svg, 272);
+    var Sz = setup(svg, 248);
     var W = Sz.W, H = Sz.H, L = 36, R = 42, T = 14, B = 30;
     var labels = slice(REVIEW.labels);
     var fresh = slice(REVIEW.fresh);
@@ -717,7 +717,7 @@
   function drawShorts(){
     var svg = document.getElementById('chartShorts');
     svg.innerHTML = '';
-    var Sz = setup(svg, 236);
+    var Sz = setup(svg, 232);
     var W = Sz.W, H = Sz.H, L = 56, R = 16, T = 12, B = 30;
     var labels = slice(SHORTS.labels);
     var n = labels.length;
