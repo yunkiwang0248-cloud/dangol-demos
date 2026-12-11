@@ -131,10 +131,12 @@
     box-shadow:0 4px 12px rgba(20,23,27,.18);
   }
   .chip input:focus-visible + span{box-shadow:0 0 0 3px rgba(169,134,63,.28)}
-  .chips.wide .chip span{flex:1 1 auto;text-align:center;min-width:96px}
+  .chips.wide .chip{flex:1 1 auto}
+  .chips.wide .chip span{display:block;width:100%;text-align:center;min-width:96px}
   @media (max-width:520px){
     .chip span{font-size:13px;padding:8px 12px}
-    .chips.wide .chip span{min-width:calc(50% - 8px)}
+    .chips.wide .chip{flex:1 1 calc(50% - 8px)}
+    .chips.wide .chip span{min-width:0}
   }
 
   .consent{display:flex;gap:10px;align-items:flex-start;background:var(--paper-2);
