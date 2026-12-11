@@ -16,17 +16,34 @@
 
 공개 URL 형식: `https://yunkiwang0248-cloud.github.io/dangol-demos/check/` 처럼 `<저장소>/<경로>`.
 
-## 배포 (한 번만 하면 됨)
+**현재 상태 (2026-12-11 12:01 KST): 배포 완료 · 라이브.**
+저장소 `yunkiwang0248-cloud/dangol-demos`(Public) → Settings → Pages → Source: Deploy from a branch → `main` / `(root)` → 상태 `built`.
+8개 경로 전부 HTTP 200, 원본 파일과 바이트 동일 확인.
 
-전제: GitHub 계정에 `dangol-demos` 공개 저장소가 있고, Pickle GitHub 앱이 그 저장소를 볼 수 있어야 합니다.
-(앱 토큰은 사용자 계정의 저장소를 새로 만들 수 없어 이 두 단계는 저장소 소유자만 할 수 있습니다.)
+| 데모 | 백업(GitHub Pages) |
+|---|---|
+| 1분 자가진단 랜딩 | https://yunkiwang0248-cloud.github.io/dangol-demos/check/ |
+| 단골커넥트 상담 데모 | https://yunkiwang0248-cloud.github.io/dangol-demos/demo/ |
+| 당근셀러 판매보고 | https://yunkiwang0248-cloud.github.io/dangol-demos/seller/ |
+| 법인 세무·경정청구 DB | https://yunkiwang0248-cloud.github.io/dangol-demos/db/tax/ |
+| 정책자금 진단 DB | https://yunkiwang0248-cloud.github.io/dangol-demos/db/policy/ |
+| 장기렌트 견적 DB | https://yunkiwang0248-cloud.github.io/dangol-demos/db/rent/ |
+| 인테리어 상담 DB | https://yunkiwang0248-cloud.github.io/dangol-demos/db/interior/ |
+| 전체 목차(내부용) | https://yunkiwang0248-cloud.github.io/dangol-demos/ |
+
+## 배포 (다시 올릴 때)
+
+전제: 공개 저장소 `yunkiwang0248-cloud/dangol-demos` 가 있고, Pickle GitHub 앱이 그 저장소를 볼 수 있어야 합니다.
 
 ```bash
 cd sites/dangol-demos
 ./deploy.sh yunkiwang0248-cloud dangol-demos
 ```
 
-`deploy.sh`가 푸시 → GitHub Pages 활성화 → 8개 URL HTTP 200 확인까지 합니다.
+`deploy.sh`가 푸시 → 8개 URL HTTP 200 확인까지 합니다.
+- Pages는 **이미 켜져 있으므로** 푸시만으로 몇십 초 안에 반영됩니다.
+- Pickle 앱 토큰에는 Pages 관리 권한이 없어(`Resource not accessible by integration`) API로는 Pages를 새로 켜지 못합니다.
+  새 저장소에 처음 켜야 할 때는 저장소 → **Settings → Pages → Source: Deploy from a branch → main / (root) → Save** 를 소유자가 한 번 눌러야 합니다(2026-12-11 이렇게 켰습니다).
 
 ## 주의 (기능 차이)
 
