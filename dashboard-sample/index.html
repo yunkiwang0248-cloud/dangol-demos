@@ -592,7 +592,7 @@
     var yAt = function(v){ return T + ih * (v-1) / (maxRank-1); };
 
     // 그리드 & y축 (순위)
-    for(var g=1; g<=maxRank; g+=5){
+    for(var g=1; g<=maxRank; g+=10){
       var y = yAt(g);
       el('line', {x1:L, y1:y, x2:W-R, y2:y, class:'grid-line'}, svg);
       textEl(svg, L-10, y+3.5, g+'위', 'axis', 'end');
@@ -667,17 +667,19 @@
     var baseOffset = REVIEW.fresh.slice(0, REVIEW.fresh.length - n).reduce(function(a,b){return a+b;}, 0);
     var cum = [], run = REVIEW.base + baseOffset;
     fresh.forEach(function(v){ run += v; cum.push(run); });
-    var maxF = Math.max.apply(null, fresh) * 1.25;
+    var fPeak = Math.max.apply(null, fresh);
+    var fStep = niceStep(fPeak * 1.15);
+    var maxF = fStep * Math.ceil(fPeak * 1.04 / fStep);
     var maxC = Math.max.apply(null, cum) * 1.12;
     var minC = Math.min.apply(null, cum) * 0.86;
     var iw = W - L - R, ih = H - T - B;
     var bw = Math.min(18, iw / n * 0.56);
     var xAt = function(i){ return L + iw * (i + 0.5) / n; };
 
-    for(var g=0; g<=4; g++){
-      var y = T + ih * g / 4;
+    for(var v1 = 0; v1 <= maxF + 0.1; v1 += fStep){
+      var y = T + ih * (1 - v1/maxF);
       el('line', {x1:L, y1:y, x2:W-R, y2:y, class:'grid-line'}, svg);
-      textEl(svg, L-8, y+3.5, Math.round(maxF * (1 - g/4)), 'axis', 'end');
+      textEl(svg, L-8, y+3.5, Math.round(v1), 'axis', 'end');
     }
     labels.forEach(function(m,i){ textEl(svg, xAt(i), H-8, m, 'axis', 'middle'); });
 
