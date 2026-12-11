@@ -5,8 +5,9 @@
 <iframe id="f" src="index.html" scrolling="no"></iframe>
 <script>
 var f=document.getElementById('f');
-function fit(){ try{ var d=f.contentDocument; f.style.height=d.documentElement.scrollHeight+'px'; d.documentElement.style.overflow='hidden'; }catch(e){} }
-f.addEventListener('load', function(){ setTimeout(fit,300); setTimeout(fit,1200); });
-setInterval(fit, 800);
+function fit(){ try{ var d=f.contentDocument; var h=d.documentElement.scrollHeight; if(h>500){ f.style.height=h+'px'; d.documentElement.style.overflow='hidden'; } }catch(e){} }
+function place(){ fit(); var y=parseInt(location.hash.slice(1),10); window.scrollTo(0, isNaN(y)?0:y); }
+f.addEventListener('load', function(){ setTimeout(place,250); setTimeout(place,1000); });
+window.addEventListener('hashchange', place);
 </script>
 </body></html>
