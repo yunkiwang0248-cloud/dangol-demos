@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장기렌트·리스 견적 요청 DB — 파트너 데모 | 단골커넥트</title>
+<meta name="description" content="개인·법인 구분, 희망 차종·예산·계약기간·초기비용·주행거리를 입력하면 비교 견적 조건이 정리된 상담 리드를 렌트·리스 파트너에게 전달하는 데모.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --navy:#0e1c30; --navy-2:#16283f; --navy-3:#1f3550;
+    --gold:#c19a52; --gold-soft:#f3e8d2;
+    --ink:#1b2430; --muted:#61707f; --line:#e3e0d8; --bg:#f6f4ef; --card:#fff;
+    --ok:#1f7a55; --warn:#a8611a; --low:#6b7280; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.62;-webkit-font-smoothing:antialiased;}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  header.site{position:sticky;top:0;z-index:50;background:rgba(14,28,48,.96);color:#fff;
+    backdrop-filter:blur(8px);border-bottom:1px solid rgba(193,154,82,.25);}
+  .nav{display:flex;align-items:center;gap:18px;height:62px}
+  .brand{display:flex;flex-direction:column;line-height:1.15}
+  .brand b{font-size:15px;letter-spacing:.2px}
+  .brand span{font-size:11px;color:#b9c4d2;letter-spacing:.4px}
+  .nav .spacer{flex:1}
+  .nav-links{display:flex;gap:16px;font-size:13.5px;color:#cfd8e3}
+  .nav-links a{text-decoration:none}
+  .nav-links a:hover{color:#fff}
+  .badge-demo{font-size:11px;border:1px solid var(--gold);color:var(--gold);padding:4px 9px;border-radius:999px;white-space:nowrap}
+  @media (max-width:820px){.nav-links{display:none}}
+  .hero{background:linear-gradient(165deg,var(--navy) 0%,var(--navy-2) 62%,#20405f 100%);color:#fff;padding:58px 0 46px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(193,154,82,.18),transparent 68%)}
+  .hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.14em;color:var(--gold);
+    border:1px solid rgba(193,154,82,.45);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(26px,4vw,42px);line-height:1.28;margin:0 0 14px;letter-spacing:-.6px;font-weight:800}
+  .hero h1 em{font-style:normal;color:#f0d9a8}
+  .hero p.lead{font-size:clamp(14.5px,1.6vw,17px);color:#d3dbe6;max-width:740px;margin:0 0 26px}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;
+    padding:12px 20px;font-size:14.5px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid transparent;
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:var(--gold);color:#1a1408;box-shadow:0 6px 18px rgba(193,154,82,.28)}
+  .btn-gold:hover{background:#cfa961}
+  .btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.04)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative;z-index:2}
+  .kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}
+  .kpi b{display:block;font-size:15px;color:#fff}
+  .kpi span{font-size:12px;color:#b9c6d6}
+  @media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  section.blk{padding:52px 0}
+  .sec-head{margin-bottom:24px}
+  .sec-head .num{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--gold)}
+  .sec-head h2{font-size:clamp(21px,2.6vw,28px);margin:6px 0 8px;letter-spacing:-.4px}
+  .sec-head p{color:var(--muted);margin:0;font-size:14.5px;max-width:780px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  @media (max-width:900px){.grid-2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .card-pad{padding:22px}
+  label.f{display:block;font-size:12.5px;font-weight:700;color:#3a4757;margin:0 0 6px}
+  .field{margin-bottom:14px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:520px){.two{grid-template-columns:1fr}}
+  input[type=text],input[type=tel],input[type=email],select,textarea{
+    width:100%;padding:11px 12px;border:1px solid #d6d2c8;border-radius:9px;background:#fff;font-size:14px;
+    font-family:inherit;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(193,154,82,.45);border-color:var(--gold)}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .checks.three{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:520px){.checks,.checks.three{grid-template-columns:1fr}}
+  .chk{display:flex;gap:9px;align-items:flex-start;border:1px solid #ddd8cd;border-radius:10px;padding:10px 11px;cursor:pointer;background:#fdfcf9}
+  .chk input{margin-top:3px;accent-color:var(--gold)}
+  .chk b{font-size:13.5px;display:block}
+  .chk small{font-size:11.5px;color:var(--muted);display:block;line-height:1.4}
+  .chk.on{border-color:var(--gold);background:var(--gold-soft)}
+  .hint{font-size:11.5px;color:#7b8794;font-weight:500}
+  .notice{font-size:12px;color:var(--muted);background:#f4f1ea;border:1px dashed #d8d1c2;border-radius:10px;padding:10px 12px;margin:4px 0 14px}
+  .consent{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#4b5866;margin-bottom:14px}
+  .consent input{margin-top:3px;accent-color:var(--gold)}
+  .form-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy-3)}
+  .btn-line{border-color:#cfc9bb;color:#3a4757;background:#fff}
+  .leadcard{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+  .leadcard .lc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;
+    background:linear-gradient(90deg,#0e1c30,#1b3350);color:#fff}
+  .lc-top .who{font-size:15px;font-weight:800}
+  .lc-top .where{font-size:11.5px;color:#bcc8d6;line-height:1.5}
+.score{text-align:right;line-height:1.1;flex-shrink:0}
+  .score b{display:block;font-size:21px;color:#f0d9a8}
+  .score span{font-size:11px;color:#cfd8e3}
+  .lc-body{padding:14px 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+  .chip{font-size:11.5px;padding:4px 9px;border-radius:999px;border:1px solid #ddd8cd;background:#faf8f4;color:#4b5866;white-space:nowrap}
+  .chip.gold{border-color:#e0cfa8;background:var(--gold-soft);color:#6b4d13;font-weight:700}
+  .chip.ok{border-color:#bfe0cf;background:#eef8f2;color:var(--ok);font-weight:700}
+  .chip.no{border-color:#e6d2d2;background:#fbf1f1;color:#9b4a4a;font-weight:700}
+  .kv{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;font-size:13px;margin:0 0 10px}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0}
+  .diag{border-top:1px dashed #e0dbd0;padding-top:12px;margin-top:4px}
+  .diag h4{margin:0 0 6px;font-size:12.5px;letter-spacing:.04em;color:var(--gold);font-weight:800}
+  .diag ul{margin:0;padding-left:18px;font-size:13px;color:#33404f}
+  .diag li{margin-bottom:3px}
+  .next{margin-top:12px;background:#f7f5ef;border:1px solid #e7e2d6;border-radius:10px;padding:11px 12px;font-size:12.5px;color:#3d4a59}
+  .next b{color:var(--navy)}
+  .empty{border:1px dashed #d8d1c2;border-radius:14px;padding:30px 18px;text-align:center;color:var(--muted);font-size:13.5px;background:#fbfaf7}
+  .board-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .tool{font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid #d7d2c6;background:#fff;color:#51606f}
+  .tool.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .board{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+  @media (max-width:900px){.board{grid-template-columns:1fr}}
+  .leadlist{display:flex;flex-direction:column;gap:10px}
+  .rowlead{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .rowlead .tier{font-size:11px;font-weight:800;text-align:center;border-radius:8px;padding:6px 4px;color:#fff;background:var(--low)}
+  .rowlead .tier.a{background:var(--ok)}
+  .rowlead .tier.b{background:var(--warn)}
+  .rowlead .nm{font-size:14px;font-weight:700}
+  .rowlead .meta{font-size:11.5px;color:var(--muted)}
+  .rowlead .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+  .rowlead .tags span{font-size:10.5px;border:1px solid #e2ddd2;border-radius:999px;padding:2px 7px;color:#5a6775;background:#faf8f4}
+  .rowlead.dim{opacity:.55;filter:grayscale(.4)}
+  .rowlead .sc{font-size:16px;font-weight:800;color:var(--navy)}
+  .rowlead .sc small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;text-align:right}
+  .phone{background:#0e1c30;border-radius:18px;padding:12px;color:#fff}
+  .phone .ph-top{font-size:11px;color:#9fb0c4;display:flex;justify-content:space-between;margin-bottom:8px;padding:0 4px}
+  .kakao{background:#f6e7c9;color:#2a2113;border-radius:14px;border-top-left-radius:4px;padding:12px 13px;font-size:12.5px;line-height:1.6}
+  .kakao b{display:block;font-size:12px;color:#8a6420;margin-bottom:5px;letter-spacing:.02em}
+  .kakao .link{margin-top:8px;border-top:1px solid #e4d2ac;padding-top:8px;font-size:11.5px;color:#6b5a35}
+  .digest{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
+  .digest h4{margin:0 0 8px;font-size:13px}
+  .digest table{width:100%;border-collapse:collapse;font-size:12px}
+  .digest th,.digest td{padding:6px 4px;border-bottom:1px solid #eee9df;text-align:left}
+  .digest th{color:var(--muted);font-weight:600;font-size:11px}
+  .digest td b{color:var(--navy)}
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:900px){.flow{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .step .n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .step h3{margin:0 0 6px;font-size:15.5px}
+  .step p{margin:0;font-size:13px;color:var(--muted)}
+  .table-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+  table.plans{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+  table.plans th,table.plans td{padding:13px 14px;border-bottom:1px solid #eee9df;vertical-align:top;text-align:left}
+  table.plans thead th{background:#f7f5ef;font-size:12.5px;color:#3a4757}
+  table.plans tbody tr:last-child th,table.plans tbody tr:last-child td{border-bottom:none}
+  table.plans th[scope=row]{color:#51606f;font-weight:700;width:22%;background:#fcfbf8}
+  .okmark{color:var(--ok);font-weight:800}
+  .cautions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  @media (max-width:900px){.cautions{grid-template-columns:1fr}}
+  .caution{background:#fff;border-left:3px solid var(--gold);border-radius:10px;padding:14px 16px;font-size:12.5px;color:#4b5866}
+  .caution b{display:block;font-size:13px;color:var(--ink);margin-bottom:4px}
+  footer.site{background:var(--navy);color:#c4cedb;padding:30px 0;font-size:12.5px}
+  footer.site .fl{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
+  footer.site b{color:#fff}
+  footer.site a{color:#e7d7b4;text-decoration:none}
+  .fine{font-size:11px;color:#8fa0b4;margin-top:14px;line-height:1.7}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    background:#0e1c30;color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.25);
+    transition:opacity .2s ease,transform .2s ease;z-index:90;max-width:calc(100vw - 40px);text-align:center;}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="brand">
+      <b>단골커넥트</b>
+      <span>이엔컴퍼니 · B2B 상담 DB</span>
+    </div>
+    <span class="badge-demo">파트너 데모</span>
+    <div class="spacer"></div>
+    <nav class="nav-links">
+      <a href="#form">진단 폼</a>
+      <a href="#board">리드 카드</a>
+      <a href="#flow">진행 방식</a>
+      <a href="#contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">장기렌트 · 리스 에이전시 · 비교견적 파트너용</span>
+    <h1>장기렌트·리스<br><em>견적 요청 DB</em></h1>
+    <p class="lead">개인·법인 구분, 희망 차종, 월 예산, 계약기간(36/48/60개월), 초기비용(무보증·선납금), 주행거리를 한 번에 받고 조건이 정리된 견적 요청만 파트너에게 전달합니다. 폼을 직접 눌러 보고 파트너가 받는 카드까지 확인하실 수 있습니다.</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="#form">진단 폼 체험하기</a>
+      <a class="btn btn-ghost" href="#board">리드 카드 미리보기</a>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>8개 조건 입력</b><span>구분·차종·예산·기간</span></div><div class="kpi"><b>개인·법인 구분</b><span>법인 다대수 리드 포함</span></div><div class="kpi"><b>단건 / 월정액</b><span>필요한 만큼만 테스트</span></div><div class="kpi"><b>초기비용 · 선매입 0</b><span>세팅비 없이 시작</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="form">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">01 — 무료 진단 폼</div>
+      <h2>고객이 직접 입력하는 견적 조건</h2>
+      <p>차종·예산·기간·초기비용·주행거리를 고르면 1분 안에 끝납니다. 입력한 값은 이 데모 페이지 안에서만 쓰이고 서버로 전송되지 않습니다.</p>
+    </div>
+
+    <div class="grid-2">
+      <form class="card card-pad" id="diagForm" autocomplete="off">
+        <div class="field"><label class="f">고객 구분</label><div class="checks"><label class="chk"><input type="radio" name="who" value="개인"><span><b>개인</b><small>개인 명의 계약</small></span></label><label class="chk"><input type="radio" name="who" value="개인사업자"><span><b>개인사업자</b><small>사업자 명의</small></span></label><label class="chk on"><input type="radio" name="who" value="법인" checked><span><b>법인</b><small>법인 명의·다대수</small></span></label></div></div><div class="field"><label class="f" for="f_cartype">희망 차종</label><select id="f_cartype"><option value="경차·소형">경차·소형</option><option value="세단(중형)">세단(중형)</option><option value="SUV·RV">SUV·RV</option><option value="승합(카니발·스타리아)" selected>승합(카니발·스타리아)</option><option value="수입차">수입차</option><option value="화물·밴">화물·밴</option><option value="any">아직 미정</option></select></div><div class="field"><label class="f" for="f_budget">월 예산</label><select id="f_budget"><option value="~30만 원">30만 원 이하</option><option value="30~50만 원" selected>30~50만 원</option><option value="50~80만 원">50~80만 원</option><option value="80~120만 원">80~120만 원</option><option value="120만 원 이상">120만 원 이상</option><option value="any">미정 · 상담 후 결정</option></select></div><div class="field"><label class="f">계약기간</label><div class="checks"><label class="chk"><input type="radio" name="term" value="36개월"><span><b>36개월</b><small>짧은 기간</small></span></label><label class="chk on"><input type="radio" name="term" value="48개월" checked><span><b>48개월</b><small>가장 일반적</small></span></label><label class="chk"><input type="radio" name="term" value="60개월"><span><b>60개월</b><small>월 납입 낮음</small></span></label></div></div><div class="field"><label class="f">초기비용</label><div class="checks"><label class="chk on"><input type="radio" name="init" value="무보증" checked><span><b>무보증</b><small>초기비용 없음</small></span></label><label class="chk"><input type="radio" name="init" value="선납금 10~20%"><span><b>선납금 10~20%</b><small>일부 선납</small></span></label><label class="chk"><input type="radio" name="init" value="선납금 20~30%"><span><b>선납금 20~30%</b><small>선납 확대</small></span></label><label class="chk"><input type="radio" name="init" value="최소화 상담"><span><b>초기비용 최소화 상담</b><small>조건 조정</small></span></label></div></div><div class="field"><label class="f" for="f_km">연 주행거리</label><select id="f_km"><option value="연 1만 km">연 1만 km</option><option value="연 2만 km" selected>연 2만 km</option><option value="연 3만 km">연 3만 km</option><option value="무관">주행거리 무관</option></select></div><div class="field"><label class="f" for="f_qty">차량 대수</label><select id="f_qty"><option value="1대">1대</option><option value="2~3대" selected>2~3대</option><option value="5대 이상">5대 이상</option></select></div><div class="field"><label class="f" for="f_when">계약 희망 시기</label><select id="f_when"><option value="즉시">즉시 출고</option><option value="1개월 내" selected>1개월 내</option><option value="3개월 내">3개월 내</option><option value="미정">미정</option></select></div><div class="field"><label class="f" for="f_region">지역</label><select id="f_region"><option value="서울">서울</option><option value="경기·인천">경기·인천</option><option value="전북·전주" selected>전북·전주</option><option value="광주·전남">광주·전남</option><option value="대전·충청">대전·충청</option><option value="대구·경북">대구·경북</option><option value="부산·경남">부산·경남</option><option value="기타">기타</option></select></div>
+        <div class="two">
+          <div class="field">
+            <label class="f" for="f_name">담당자 성함</label>
+            <input type="text" id="f_name" placeholder="예) 김대표" value="">
+          </div>
+          <div class="field">
+            <label class="f" for="f_tel">연락처</label>
+            <input type="tel" id="f_tel" placeholder="010-0000-0000" value="">
+          </div>
+        </div>
+        <div class="field">
+          <label class="f" for="f_time">상담 가능 시간 <span class="hint">(선택)</span></label>
+          <select id="f_time">
+            <option>평일 오전</option>
+            <option selected>평일 오후</option>
+            <option>평일 저녁</option>
+            <option>토요일</option>
+            <option>시간 무관 · 문자 먼저</option>
+          </select>
+        </div>
+
+        <div class="notice">이 화면은 <b>파트너용 데모</b>입니다. 입력한 정보는 전송·저장되지 않고, 아래 미리보기 카드에만 표시됩니다.</div>
+
+        <label class="consent"><input type="checkbox" id="agree"> <span>개인정보 수집·이용(성함·연락처) 및 상담 안내 연락에 동의합니다. 데모에서는 실제 수집이 없습니다.</span></label>
+
+        <div class="form-actions">
+          <button class="btn btn-navy" type="submit">진단 결과 보기</button>
+          <button class="btn btn-line" type="button" id="fillSample">예시 값 채우기</button>
+        </div>
+      </form>
+
+      <div>
+        <div id="resultArea">
+          <div class="empty" id="emptyState">
+            왼쪽 폼을 채우고 <b>진단 결과 보기</b>를 누르면,<br>파트너에게 전달되는 리드 카드가 여기에 만들어집니다.
+          </div>
+        </div>
+        <div class="card card-pad" style="margin-top:14px;background:#fbfaf6">
+          <div style="font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--gold);margin-bottom:6px">리드 카드에 담기는 것</div>
+          <div style="font-size:13px;color:#4b5866">고객 구분 · 희망 차종 · 예산 · 계약기간 · 초기비용 · 주행거리 · 대수 · 계약 시기가 한 장으로 정리됩니다. 파트너는 조건이 확정된 리드를 점수 순으로 보고, 견적 산출이 바로 가능한 건부터 받아 갑니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)" id="board">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">02 — 파트너 화면</div>
+      <h2>파트너가 받아 보는 리드 보드</h2>
+      <p>아래는 예시 데이터입니다. <b>차종·예산 확정</b> 조건을 켜면 상담 가능성이 낮은 리드는 흐리게 빠지고, 조건을 통과한 리드만 점수 순으로 남습니다.</p>
+    </div>
+
+    <div class="board-tools">
+      <span class="tool on">차종 확정</span><span class="tool on">예산 확정</span><span class="tool">법인</span><span class="tool">무보증</span><span class="tool">5대 이상</span>
+      <span style="font-size:12px;color:#7b8794;margin-left:auto">필터 예시 · 실제 화면에서는 파트너가 직접 조정</span>
+    </div>
+
+    <div class="board">
+      <div class="leadlist">
+        <div class="rowlead"><div class="tier a">우선</div><div><div class="nm">(주)대성물산 · 박O수 총무팀</div><div class="meta">법인 · 승합(카니발) · 48개월 · 무보증 · 연 2만 km · 5대</div><div class="tags"><span>예산 50~80만</span><span>1개월 내</span><span>전북</span></div></div><div class="sc">96<small>진단점수</small></div></div><div class="rowlead"><div class="tier a">우선</div><div><div class="nm">이O현 · 개인사업자</div><div class="meta">개인사업자 · SUV · 60개월 · 선납금 20~30% · 연 3만 km · 1대</div><div class="tags"><span>예산 30~50만</span><span>즉시 출고</span><span>경기</span></div></div><div class="sc">78<small>진단점수</small></div></div><div class="rowlead"><div class="tier b">검토</div><div><div class="nm">김O수 · 개인</div><div class="meta">개인 · 세단(중형) · 36개월 · 무보증 · 연 1만 km · 1대</div><div class="tags"><span>예산 50~80만</span><span>3개월 내</span><span>서울</span></div></div><div class="sc">61<small>진단점수</small></div></div><div class="rowlead dim"><div class="tier">제외</div><div><div class="nm">정O아 · 개인</div><div class="meta">개인 · 차종 미정 · 예산 미정 · 60개월 · 1대</div><div class="tags"><span>예산 미정</span><span>필터 제외: 차종·예산 미확정</span></div></div><div class="sc">34<small>진단점수</small></div></div>
+      </div>
+      <div>
+        <div class="phone">
+          <div class="ph-top"><span>카카오톡 알림톡 미리보기</span><span>오후 2:14</span></div>
+          <div class="kakao">
+            <b>[단골커넥트] 새 렌트 견적 요청 1건</b>
+            (주)대성물산 · 박O수 총무팀<br>
+법인 / 카니발 · 48개월 / 무보증<br>
+연 2만 km · 5대 · 1개월 내<br>
+예산 50~80만 원 · 전북<br>
+→ 진단점수 96 · 견적 비교 권장
+            <div class="link">리드 카드 열기 · 상담 배정하기</div>
+          </div>
+        </div>
+        <div class="digest">
+          <h4>오늘의 리드 요약 (예시)</h4>
+          <table>
+            <tr><th>구분</th><th>건수</th></tr>
+            <tr><td>신규 견적 요청</td><td><b>18</b></td></tr><tr><td>필터 통과(차종·예산 확정)</td><td><b>11</b></td></tr><tr><td>우선 상담(점수 70↑)</td><td><b>5</b></td></tr><tr><td>법인·다대수</td><td><b>3</b></td></tr>
+          </table>
+          <div style="font-size:11px;color:#7b8794;margin-top:8px">숫자는 화면 설명용 예시이며 실제 성과가 아닙니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="flow">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">03 — 상담 전환 시나리오</div>
+      <h2>선매입·초기 세팅비 없이, 적은 건수로 먼저 확인</h2>
+      <p>리드 품질은 파트너가 먼저 확인해야 믿을 수 있습니다. 그래서 단건 테스트로 시작하고, 회신이 붙으면 월정액으로 넓히는 순서를 제안드립니다.</p>
+    </div>
+
+    <div class="flow"><div class="step"><div class="n">1</div><h3>파트너 전용 견적 폼 링크</h3><p>파트너 이름·연락처가 붙은 견적 요청서 주소를 드립니다. 블로그·문자·명함 QR 어디에 붙여도 되고, 어느 링크로 들어온 요청인지 구분됩니다.</p></div><div class="step"><div class="n">2</div><h3>조건이 확정된 요청만 전달</h3><p>차종·예산·기간·초기비용이 확정된 요청만 카드로 넘깁니다. 견적을 바로 산출할 수 있는 건부터 단건(10건 단위)으로 테스트합니다.</p></div><div class="step"><div class="n">3</div><h3>회신 확인 후 정산·확장</h3><p>상담·계약 성사 여부를 함께 확인하고, 회신률이 맞으면 월정액(월 리드 수·차종·지역 지정)으로 넓힙니다. 성과는 보장하지 않고 조건만 투명하게 적습니다.</p></div></div>
+
+    <div class="table-wrap">
+      <table class="plans">
+        <thead><tr><th></th><th>단건 테스트</th><th>월정액</th></tr></thead>
+        <tbody><tr><th scope="row">제공 범위</th><td>차종·예산이 확정된 견적 요청 10건 단위</td><td>월 단위 리드 수·차종·지역 지정</td></tr><tr><th scope="row">시작 비용</th><td><span class="okmark">0원</span> (세팅비·선매입 없음)</td><td><span class="okmark">0원</span> (세팅비 없음)</td></tr><tr><th scope="row">정산</th><td>전달 건수 기준, 상담 결과 확인 후</td><td>월 단위, 중간 점검 후 조정</td></tr><tr><th scope="row">리드 기준</th><td colspan="2"><span>차종·예산 확정 · 계약기간·초기비용 입력 완료 · 연락 가능 연락처 · 중복 리드 제외</span></td></tr><tr><th scope="row">금액</th><td colspan="2">건수·지역·차종에 따라 상담에서 확정합니다. (이 페이지에는 금액을 표시하지 않습니다)</td></tr><tr><th scope="row">성과</th><td colspan="2">상담 전환·계약을 보장하지 않습니다. 리드 조건과 전달 기준만 문서로 약속합니다.</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="cautions"><div class="caution"><b>견적은 렌트사 심사</b>월 납입·보증금·잔가는 렌트·리스사의 심사와 차량 재고에 따라 달라집니다. 이 페이지는 조건 접수·분류까지입니다.</div><div class="caution"><b>중도해지·주행거리 조건</b>중도해지 위약금과 주행거리 초과 요율은 계약서에 명시된 조건을 먼저 확인하도록 안내합니다.</div><div class="caution"><b>중복 리드 없음</b>같은 연락처·같은 차량 조건은 한 파트너에게만 전달하고, 수신거부는 즉시 제외합니다.</div></div>
+  </div>
+</section>
+
+<footer class="site" id="contact">
+  <div class="wrap">
+    <div class="fl">
+      <div>
+        <b>이엔컴퍼니 · 단골커넥트</b><br>
+        담당 김석진 · 010-5046-2211 · 카카오톡 kkiddf0248<br>
+        <a href="mailto:contact@dangolconnect.kr">contact@dangolconnect.kr</a>
+      </div>
+      <div style="text-align:right;min-width:230px">
+        사업자등록번호 751-08-01840<br>
+        장기렌트·리스 견적 요청 DB<br>
+        파트너 문의 환영
+      </div>
+    </div>
+    <div class="fine">
+      이 페이지는 파트너 설명용 데모입니다. 폼에 입력한 값은 서버로 전송·저장되지 않으며, 화면의 리드·수치는 예시입니다.
+      실제 서비스에서는 개인정보 수집·이용 동의를 받은 정보만 상담 목적으로 사용하고, 수신거부 요청 시 즉시 제외합니다.
+      상담 전환·매출을 보장하지 않습니다. 차량 견적·승인 조건은 렌트·리스사의 심사 결과에 따르며, 이 페이지는 견적을 보장하지 않습니다.
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var FIELDS = [{"key": "who", "kind": "radio", "label": "고객 구분", "opts": [{"v": "개인", "l": "개인", "w": 12, "p": ["개인 신용·보험 경력 기준 심사 안내"]}, {"v": "개인사업자", "l": "개인사업자", "w": 14, "p": ["사업자 명의 시 비용처리 범위 확인"]}, {"v": "법인", "l": "법인", "w": 18, "p": ["법인세 비용처리·리스료 손금 여부 정리", "운전자·사고 이력 조건 확인"]}]}, {"key": "cartype", "kind": "select", "label": "희망 차종", "opts": [{"v": "경차·소형", "l": "경차·소형", "w": 8}, {"v": "세단(중형)", "l": "세단(중형)", "w": 12}, {"v": "SUV·RV", "l": "SUV·RV", "w": 16}, {"v": "승합(카니발·스타리아)", "l": "승합(카니발·스타리아)", "w": 18}, {"v": "수입차", "l": "수입차", "w": 14}, {"v": "화물·밴", "l": "화물·밴", "w": 12}, {"v": "any", "l": "아직 미정", "w": 8}]}, {"key": "budget", "kind": "select", "label": "월 예산", "opts": [{"v": "~30만 원", "l": "30만 원 이하", "w": 8}, {"v": "30~50만 원", "l": "30~50만 원", "w": 12}, {"v": "50~80만 원", "l": "50~80만 원", "w": 16}, {"v": "80~120만 원", "l": "80~120만 원", "w": 14}, {"v": "120만 원 이상", "l": "120만 원 이상", "w": 10}, {"v": "any", "l": "미정 · 상담 후 결정", "w": 6}]}, {"key": "term", "kind": "radio", "label": "계약기간", "opts": [{"v": "36개월", "l": "36개월", "w": 12, "p": ["기간이 짧을수록 월 납입이 높아 총비용 비교 필요"]}, {"v": "48개월", "l": "48개월", "w": 16, "p": ["잔가·중도해지 조건 함께 확인"]}, {"v": "60개월", "l": "60개월", "w": 14, "p": ["장기 계약 시 중도해지 위약금·주행거리 초과 요율 확인"]}]}, {"key": "init", "kind": "radio", "label": "초기비용", "opts": [{"v": "무보증", "l": "무보증", "w": 18, "p": ["무보증은 월 납입이 높아 총비용 비교가 필요"]}, {"v": "선납금 10~20%", "l": "선납금 10~20%", "w": 14, "p": ["선납금 조건별 총비용 비교"]}, {"v": "선납금 20~30%", "l": "선납금 20~30%", "w": 10, "p": ["선납금 20%↑ 시 총비용·중도해지 환급 조건 확인"]}, {"v": "최소화 상담", "l": "초기비용 최소화 상담", "w": 16, "p": ["보증금·선납금 대신 보증보험 가능 여부 확인"]}]}, {"key": "km", "kind": "select", "label": "연 주행거리", "opts": [{"v": "연 1만 km", "l": "연 1만 km", "w": 10}, {"v": "연 2만 km", "l": "연 2만 km", "w": 16}, {"v": "연 3만 km", "l": "연 3만 km", "w": 14}, {"v": "무관", "l": "주행거리 무관", "w": 8}]}, {"key": "qty", "kind": "select", "label": "차량 대수", "opts": [{"v": "1대", "l": "1대", "w": 8}, {"v": "2~3대", "l": "2~3대", "w": 14}, {"v": "5대 이상", "l": "5대 이상", "w": 16}]}, {"key": "when", "kind": "select", "label": "계약 희망 시기", "opts": [{"v": "즉시", "l": "즉시 출고", "w": 18}, {"v": "1개월 내", "l": "1개월 내", "w": 16}, {"v": "3개월 내", "l": "3개월 내", "w": 12}, {"v": "미정", "l": "미정", "w": 6}]}, {"key": "region", "kind": "select", "label": "지역", "opts": [{"v": "서울", "l": "서울", "w": 8}, {"v": "경기·인천", "l": "경기·인천", "w": 8}, {"v": "전북·전주", "l": "전북·전주", "w": 8}, {"v": "광주·전남", "l": "광주·전남", "w": 6}, {"v": "대전·충청", "l": "대전·충청", "w": 6}, {"v": "대구·경북", "l": "대구·경북", "w": 6}, {"v": "부산·경남", "l": "부산·경남", "w": 6}, {"v": "기타", "l": "기타", "w": 4}]}];
+  var CFG = {
+    factor: 0.58,
+    passExpr: "C.budget !== 'any' && C.cartype !== 'any'",
+    metaKeys: ["who", "cartype", "term", "init"],
+    chipKeys: ["budget", "km", "qty", "when"],
+    pointKeys: ["cartype", "term", "init", "km", "who"],
+    nextText: "견적 3곳 비교 발송 권장 · 당일 연락",
+    sample: {"who": "법인", "cartype": "승합(카니발·스타리아)", "budget": "50~80만 원", "term": "48개월", "init": "무보증", "km": "연 2만 km", "qty": "5대 이상", "when": "1개월 내", "region": "전북·전주", "__name": "박총무", "__tel": "010-0000-0000", "__time": "평일 오전"}
+  };
+  var form = document.getElementById('diagForm');
+  var resultArea = document.getElementById('resultArea');
+  var emptyState = document.getElementById('emptyState');
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function optOf(f, v){
+    for (var i=0;i<f.opts.length;i++){ if(f.opts[i].v === v) return f.opts[i]; }
+    return {v:v,l:v,w:0};
+  }
+  function labelOf(f, v){ return optOf(f, v).l; }
+
+  document.querySelectorAll('.chk').forEach(function(label){
+    var input = label.querySelector('input');
+    function sync(){
+      if(input.type === 'radio'){
+        document.querySelectorAll('input[name="'+input.name+'"]').forEach(function(r){
+          r.closest('.chk').classList.toggle('on', r.checked);
+        });
+      } else {
+        label.classList.toggle('on', input.checked);
+      }
+    }
+    input.addEventListener('change', sync);
+    sync();
+  });
+
+  document.getElementById('fillSample').addEventListener('click', function(){
+    FIELDS.forEach(function(f){
+      var v = CFG.sample[f.key];
+      if(f.kind === 'check'){
+        document.querySelectorAll('input[name="'+f.key+'"]').forEach(function(i){
+          i.checked = (v || []).indexOf(i.value) !== -1;
+          i.closest('.chk').classList.toggle('on', i.checked);
+        });
+      } else if (f.kind === 'radio'){
+        document.querySelectorAll('input[name="'+f.key+'"]').forEach(function(i){
+          i.checked = (i.value === v);
+          i.closest('.chk').classList.toggle('on', i.checked);
+        });
+      } else {
+        var el = document.getElementById('f_'+f.key);
+        if(el) el.value = v;
+      }
+    });
+    document.getElementById('f_name').value = CFG.sample.__name || '';
+    document.getElementById('f_tel').value = CFG.sample.__tel || '';
+    document.getElementById('f_time').value = CFG.sample.__time || '평일 오후';
+    showToast('예시 값을 채웠습니다. 진단 결과 보기를 눌러 보세요.');
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var C = {}, raw = 0;
+    FIELDS.forEach(function(f){
+      if(f.kind === 'check'){
+        var vals = [];
+        document.querySelectorAll('input[name="'+f.key+'"]:checked').forEach(function(i){ vals.push(i.value); });
+        C[f.key] = vals;
+        vals.forEach(function(v){ raw += optOf(f, v).w; });
+      } else if (f.kind === 'radio') {
+        var r = document.querySelector('input[name="'+f.key+'"]:checked');
+        C[f.key] = r ? r.value : '';
+        if(r) raw += optOf(f, r.value).w;
+      } else {
+        var el = document.getElementById('f_'+f.key);
+        C[f.key] = el.value;
+        raw += optOf(f, el.value).w;
+      }
+    });
+    var name = document.getElementById('f_name').value.trim();
+    var tel = document.getElementById('f_tel').value.trim();
+    var time = document.getElementById('f_time').value;
+    var telOk = tel.replace(/[^0-9]/g,'').length >= 9;
+
+    if(!document.getElementById('agree').checked){
+      showToast('데모용 동의 체크를 눌러 주세요. (실제 수집은 없습니다)');
+      return;
+    }
+
+    var score = Math.min(99, Math.round(raw * CFG.factor) + (telOk ? 5 : 0));
+    var passed = false;
+    try { passed = new Function('C', 'return (' + CFG.passExpr + ')')(C); } catch(err) { passed = false; }
+
+    var tier, tierClass, tierNote;
+    if(!passed && score < 45){ tier='후순위'; tierNote='추가 정보 확인 후 재분류'; }
+    else if(score >= 70){ tier='우선 상담'; tierNote=CFG.nextText; }
+    else if(score >= 45){ tier='검토'; tierNote='자료 확인 후 상담 일정 제안'; }
+    else { tier='후순위'; tierNote='추가 정보 확인 후 재분류'; }
+
+    var chips = [];
+    CFG.chipKeys.forEach(function(k, idx){
+      var f = FIELDS.filter(function(x){return x.key===k;})[0];
+      if(!f) return;
+      var val = C[k];
+      var text = Array.isArray(val) ? val.map(function(v){return labelOf(f, v);}).join(' · ') : labelOf(f, val);
+      if(!text) return;
+      chips.push('<span class="chip' + (idx === 0 ? ' gold' : '') + '">' + esc(text) + '</span>');
+    });
+    chips.push('<span class="chip ' + (passed ? 'ok' : 'no') + '">' + (passed ? '필터 통과' : '필터 미달') + '</span>');
+
+    var meta = CFG.metaKeys.map(function(k){
+      var f = FIELDS.filter(function(x){return x.key===k;})[0];
+      if(!f) return '';
+      var val = C[k];
+      return Array.isArray(val) ? val.map(function(v){return labelOf(f, v);}).join(' · ') : labelOf(f, val);
+    }).filter(Boolean).join(' · ');
+
+    var points = [];
+    CFG.pointKeys.forEach(function(k){
+      var f = FIELDS.filter(function(x){return x.key===k;})[0];
+      if(!f) return;
+      var vals = Array.isArray(C[k]) ? C[k] : [C[k]];
+      var local = [];
+      vals.forEach(function(v){
+        var o = optOf(f, v);
+        if(o.p) o.p.forEach(function(p){ local.push(o.l + ' — ' + p); });
+      });
+      local.slice(0, 3).forEach(function(p){ points.push(p); });
+    });
+    points = points.slice(0, 6);
+    if(points.length === 0) points.push('입력 조건 기준 추가 확인 필요');
+
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2,'0');
+    var mm = String(now.getMinutes()).padStart(2,'0');
+
+    resultArea.innerHTML =
+      '<div class="leadcard">' +
+        '<div class="lc-top">' +
+          '<div><div class="who">' + esc(name || '성함 미입력') + '</div>' +
+          '<div class="where">' + esc(meta) + '</div></div>' +
+          '<div class="score"><b>' + score + '</b><span>' + esc(tier) + '</span></div>' +
+        '</div>' +
+        '<div class="lc-body">' +
+          '<div class="chips">' + chips.join('') + '</div>' +
+          '<dl class="kv">' +
+            '<dt>접수</dt><dd>오늘 ' + hh + ':' + mm + '</dd>' +
+            '<dt>연락처</dt><dd>' + esc(tel || '미입력') + '</dd>' +
+            '<dt>상담 시간</dt><dd>' + esc(time) + '</dd>' +
+            '<dt>상태</dt><dd>' + (passed ? '파트너 전달 가능' : '필터 미달 · 보류') + '</dd>' +
+          '</dl>' +
+          '<div class="diag"><h4>검토 포인트</h4><ul>' +
+            points.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('') +
+          '</ul></div>' +
+          '<div class="next"><b>다음 액션</b> · ' + esc(tierNote) + '</div>' +
+        '</div>' +
+      '</div>';
+
+    showToast('리드 카드가 만들어졌습니다. (데모 — 실제 전송 없음)');
+    resultArea.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+})();
+</script>
+</body>
+</html>

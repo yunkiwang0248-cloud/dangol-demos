@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단골커넥트 · 이엔컴퍼니 — 상담 접수 데모</title>
+<meta name="description" content="단골커넥트(이엔컴퍼니) 상담 DB 접수 화면과 동네 매장 플레이스 진단 예시를 직접 눌러 보는 데모 페이지입니다.">
+<meta property="og:title" content="단골커넥트 · 이엔컴퍼니 — 상담 접수 데모">
+<meta property="og:description" content="고단가 상담 DB 1회 진입 테스트와 플레이스 무료 진단 예시를 화면으로 확인해 보세요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e2a47">
+<style>
+  :root{
+    --navy:#0e2a47;
+    --navy-soft:#173c62;
+    --ink:#16202b;
+    --body:#3c4a58;
+    --muted:#6b7885;
+    --line:#e2e8ef;
+    --bg:#f6f8fb;
+    --card:#ffffff;
+    --accent:#0f6b5c;
+    --accent-soft:#e7f4f1;
+    --gold:#b07d33;
+    --gold-soft:#fbf3e6;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(16,32,52,.04), 0 8px 24px rgba(16,32,52,.06);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--body);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.7;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+  }
+  h1,h2,h3,h4{color:var(--ink);margin:0;line-height:1.35;letter-spacing:-0.02em}
+  p{margin:0}
+  a{color:var(--navy-soft)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .section{padding:72px 0}
+  .section + .section{border-top:1px solid var(--line)}
+  .section-head{max-width:720px;margin-bottom:32px}
+  .eyebrow{
+    display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;
+    color:var(--accent);background:var(--accent-soft);
+    padding:5px 10px;border-radius:999px;margin-bottom:14px;
+  }
+  .section-head h2{font-size:26px;margin-bottom:12px}
+  .section-head p{color:var(--muted);font-size:15.5px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* header */
+  header.site{
+    background:linear-gradient(160deg,#0e2a47 0%,#123a5f 62%,#16506f 100%);
+    color:#e9f0f7;
+    padding:44px 0 0;
+  }
+  .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .mark{
+    width:38px;height:38px;border-radius:10px;background:#ffffff1a;
+    border:1px solid #ffffff33;display:grid;place-items:center;
+    font-weight:800;font-size:16px;color:#fff;letter-spacing:0
+  }
+  .brand-name{font-size:19px;font-weight:800;color:#fff;letter-spacing:-0.02em}
+  .brand-sub{font-size:12.5px;color:#a9c2d8;letter-spacing:.02em}
+  header.site h1{
+    color:#fff;font-size:31px;line-height:1.34;margin:24px 0 14px;max-width:640px;
+  }
+  header.site .lead{color:#c3d6e6;font-size:16px;max-width:600px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+  .badges li{
+    font-size:13px;color:#dbe8f2;background:#ffffff14;border:1px solid #ffffff26;
+    border-radius:999px;padding:6px 12px;
+  }
+  .contact-bar{
+    margin-top:34px;background:#ffffff;border-radius:var(--radius) var(--radius) 0 0;
+    padding:18px 20px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;
+    box-shadow:0 -6px 20px rgba(6,20,36,.18);
+  }
+  .contact-bar dl{margin:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13.5px;color:var(--body)}
+  .contact-bar dt{display:inline;color:var(--muted);font-weight:600;margin-right:5px}
+  .contact-bar dd{display:inline;margin:0}
+  .contact-bar a{color:var(--navy);text-decoration:none;font-weight:600;border-bottom:1px solid #cfd9e3}
+  .contact-bar a:hover{border-bottom-color:var(--navy)}
+  .contact-actions{margin-left:auto;display:flex;gap:8px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    font:inherit;font-size:14.5px;font-weight:700;line-height:1.2;
+    padding:12px 18px;border-radius:10px;border:1px solid transparent;
+    text-decoration:none;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(15,107,92,.24)}
+  .btn-primary:hover{background:#0c5d50}
+  .btn-ghost{background:#fff;color:var(--navy);border-color:#cfd9e3}
+  .btn-ghost:hover{background:#f2f6fa}
+  .btn-quiet{background:#f1f5f9;color:#2c3e50;border-color:#dde6ee}
+
+  /* generic cards */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .grid{display:grid;gap:18px}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .note{
+    font-size:13px;color:var(--muted);background:#fff;border:1px dashed #d6e0ea;
+    border-radius:10px;padding:12px 14px;
+  }
+  .note strong{color:#33475b}
+
+  /* demo form */
+  .demo-shell{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .demo-card{padding:22px}
+  .demo-card .cap{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--line);
+  }
+  .cap h3{font-size:16.5px}
+  .cap span{font-size:12px;color:var(--muted)}
+  .field{margin-bottom:15px}
+  .field > label,.field > .label{display:block;font-size:13.5px;font-weight:700;color:#2d3f52;margin-bottom:7px}
+  .field .hint{font-weight:500;color:var(--muted);font-size:12.5px;margin-left:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font:inherit;font-size:14px;font-weight:600;color:#3f5266;background:#fff;
+    border:1px solid #d6e0ea;border-radius:9px;padding:9px 14px;cursor:pointer;
+    transition:all .12s ease;
+  }
+  .chip:hover{border-color:#b7c7d8;background:#f8fbfd}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  input[type=text],input[type=tel],input[type=month],textarea,select{
+    width:100%;font:inherit;font-size:15px;color:var(--ink);
+    background:#fff;border:1px solid #d6e0ea;border-radius:9px;padding:11px 13px;
+    transition:border-color .12s ease, box-shadow .12s ease;
+  }
+  input:focus,textarea:focus,select:focus{
+    outline:none;border-color:#8fb4d6;box-shadow:0 0 0 3px rgba(29,102,163,.13);
+  }
+  textarea{min-height:88px;resize:vertical}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .agree{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin:4px 0 16px}
+  .agree input{margin-top:3px;width:16px;height:16px;accent-color:var(--accent);flex:0 0 auto}
+  .form-msg{
+    font-size:13px;color:#b03a2e;background:#fdf1ef;border:1px solid #f6d5cf;
+    border-radius:9px;padding:9px 12px;margin-bottom:14px;display:none;
+  }
+  .form-msg.show{display:block}
+  .demo-btn{width:100%}
+
+  /* result / phone preview */
+  .phone{
+    background:#eef3f8;border:1px solid var(--line);border-radius:18px;padding:14px;
+    position:sticky;top:20px;
+  }
+  .phone-top{
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:11.5px;color:#7c8b99;padding:0 4px 10px;
+  }
+  .alimtalk{background:#f2f4f7;border-radius:14px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .alimtalk-head{display:flex;gap:9px;align-items:center;margin-bottom:10px}
+  .alimtalk-badge{
+    width:30px;height:30px;border-radius:9px;background:#ffe9a8;color:#7a5b00;
+    display:grid;place-items:center;font-size:11px;font-weight:800;flex:0 0 auto;
+  }
+  .alimtalk-head b{font-size:12.5px;color:#2b3a48;display:block;line-height:1.3}
+  .alimtalk-head small{font-size:11px;color:#8794a1}
+  .bubble{
+    background:#fff;border-radius:12px;border-top-left-radius:4px;padding:14px;
+    font-size:13px;line-height:1.65;color:#2c3a47;box-shadow:0 1px 1px rgba(0,0,0,.05);
+  }
+  .bubble .ttl{font-weight:800;color:#0f2a47;font-size:13.5px;display:block;margin-bottom:8px}
+  .kv{margin:0;font-size:12.5px;color:#3a4a59}
+  .kv div{display:flex;gap:8px;padding:3px 0;border-bottom:1px dashed #eef1f4}
+  .kv div:last-child{border-bottom:0}
+  .kv dt{flex:0 0 62px;color:#8494a3;font-weight:600}
+  .kv dd{margin:0;flex:1;word-break:break-all}
+  .bubble .foot{margin-top:10px;padding-top:9px;border-top:1px solid #f0f3f6;font-size:11.5px;color:#8c9aa7}
+  .empty-hint{
+    text-align:center;color:#7c8b99;font-size:13px;padding:30px 10px;line-height:1.7;
+  }
+  .empty-hint b{display:block;color:#41586d;font-size:14px;margin-bottom:4px}
+  .sent-note{
+    margin-top:12px;font-size:12px;color:#5c6f80;background:#fff;border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;
+  }
+  .sent-note b{color:#0f2a47}
+
+  /* checklist */
+  .checks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .check{padding:20px}
+  .check .no{
+    display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;
+    background:var(--gold-soft);color:var(--gold);font-size:12.5px;font-weight:800;margin-bottom:11px;
+  }
+  .check h3{font-size:16px;margin-bottom:8px}
+  .check p{font-size:14px;color:var(--body)}
+  .check .how{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);padding-top:10px;border-top:1px dashed var(--line)}
+  .check .how b{color:#42586c}
+
+  /* flow */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px;position:relative}
+  .step .num{
+    font-size:11.5px;font-weight:800;color:var(--accent);letter-spacing:.04em;
+  }
+  .step h4{font-size:14px;margin:6px 0 6px}
+  .step p{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .step:not(:last-child)::after{
+    content:"";position:absolute;right:-9px;top:50%;width:8px;height:8px;
+    border-top:1.5px solid #c4d2e0;border-right:1.5px solid #c4d2e0;transform:translateY(-50%) rotate(45deg);
+    background:transparent;
+  }
+
+  /* QR POP mock */
+  .pop-wrap{margin-top:26px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center}
+  .pop{
+    background:#fff;border:1px solid #dbe4ee;border-radius:12px;padding:20px;
+    box-shadow:0 10px 30px rgba(16,32,52,.09);
+  }
+  .pop .kicker{font-size:10.5px;letter-spacing:.14em;color:var(--gold);font-weight:800}
+  .pop h4{font-size:19px;margin:6px 0 4px;letter-spacing:-0.03em}
+  .pop .sub{font-size:12.5px;color:var(--muted)}
+  .qr{
+    margin:14px 0;height:130px;border:1px dashed #c9d6e2;border-radius:8px;
+    display:grid;place-items:center;text-align:center;color:#8b9aa8;font-size:11.5px;line-height:1.5;
+    background:
+      linear-gradient(90deg,#eef3f8 1px,transparent 1px) 0 0/12px 12px,
+      linear-gradient(0deg,#eef3f8 1px,transparent 1px) 0 0/12px 12px,
+      #fbfdff;
+  }
+  .qr span{padding:0 16px}
+  .pop .foot{font-size:11px;color:#9aa8b5;border-top:1px solid #eef2f6;padding-top:9px}
+  .pop-copy ul{margin:0;padding-left:18px;font-size:14px;line-height:1.85}
+  .pop-copy li::marker{color:var(--accent)}
+
+  /* progress / terms */
+  .terms{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .term{padding:22px}
+  .term .tno{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.06em}
+  .term h3{font-size:16.5px;margin:8px 0 8px}
+  .term p{font-size:14px}
+  .term .small{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);padding-top:10px;border-top:1px dashed var(--line)}
+  .price-card{
+    margin-top:20px;padding:22px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
+    background:linear-gradient(120deg,#0e2a47,#164a63);color:#eaf3f9;border-radius:var(--radius);
+  }
+  .price-card .pl{font-size:13px;color:#a9c9dd;font-weight:600}
+  .price-card .pv{font-size:24px;font-weight:800;color:#fff;letter-spacing:-0.02em;line-height:1.3}
+  .price-card .pd{font-size:12.5px;color:#b9d2e4;max-width:360px}
+  .price-card .btn{background:#fff;color:var(--navy)}
+
+  /* honesty box */
+  .honest{
+    margin-top:26px;background:#fff;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;
+    padding:16px 18px;font-size:13.5px;color:#4a5b6b;
+  }
+  .honest b{color:#2c3d4d}
+
+  /* contact section */
+  .contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+  .cbox{padding:24px}
+  .cbox h3{font-size:18px;margin-bottom:10px}
+  .cbox p{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .cways{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .cways li a{
+    display:flex;justify-content:space-between;gap:12px;align-items:center;
+    padding:13px 15px;border:1px solid var(--line);border-radius:10px;
+    text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;background:#fbfcfe;
+  }
+  .cways li a:hover{background:#f2f7fb;border-color:#cfdce8}
+  .cways small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:1px}
+  .cways .val{font-size:13.5px;color:var(--navy-soft);font-weight:700;white-space:nowrap}
+  .biz{font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:16px}
+  .biz b{color:#42586c;font-weight:700}
+  footer{padding:28px 0 40px;border-top:1px solid var(--line);background:#fff}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+
+  @media (max-width:860px){
+    .demo-shell{grid-template-columns:1fr}
+    .phone{position:static}
+    .flow{grid-template-columns:1fr 1fr}
+    .step:nth-child(2)::after{display:none}
+    .checks{grid-template-columns:1fr}
+    .terms{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .pop-wrap{grid-template-columns:1fr}
+    .pop{max-width:320px;margin:0 auto}
+  }
+  @media (max-width:620px){
+    body{font-size:15.5px}
+    .section{padding:52px 0}
+    header.site{padding-top:32px}
+    header.site h1{font-size:25px;margin-top:18px}
+    .section-head h2{font-size:22px}
+    .contact-bar{padding:16px}
+    .contact-actions{margin-left:0;width:100%}
+    .contact-actions .btn{flex:1}
+    .row-2{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr}
+    .step:not(:last-child)::after{display:none}
+    .price-card .btn{width:100%}
+    .demo-card{padding:18px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">단</div>
+      <div>
+        <div class="brand-name">단골커넥트</div>
+        <div class="brand-sub">이엔컴퍼니 · 매장 상담 접수와 재방문 관리</div>
+      </div>
+    </div>
+
+    <h1>상담 접수도, 단골 다시 부르는 일도<br>사장님 손을 거치지 않게.</h1>
+    <p class="lead">웨딩·인테리어처럼 상담 한 건의 계약이 큰 업종과, 동네 매장의 재방문 관리를 위한 실행 도구입니다. 아래 화면은 실제로 눌러 보실 수 있는 데모입니다.</p>
+
+    <ul class="badges">
+      <li>장기 약정 없음</li>
+      <li>1회 테스트부터</li>
+      <li>광고비·계정 내역 공개</li>
+      <li>세금계산서 발행</li>
+    </ul>
+
+    <div class="contact-bar">
+      <dl>
+        <div><dt>대표</dt><dd>김석진</dd></div>
+        <div><dt>이메일</dt><dd><a href="mailto:contact@dangolconnect.kr">contact@dangolconnect.kr</a></dd></div>
+        <div><dt>전화</dt><dd><a href="tel:+821050462211">010-5046-2211</a></dd></div>
+        <div><dt>카카오톡</dt><dd>kkiddf0248</dd></div>
+      </dl>
+      <div class="contact-actions">
+        <a class="btn btn-ghost" href="#contact">상담 문의</a>
+        <a class="btn btn-primary" href="#demo">데모 먼저 보기</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== 1. 상담 DB 접수 데모 ===== -->
+  <section class="section" id="demo">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">고단가 상담 DB · 1회 진입 테스트</span>
+        <h2>고객이 직접 누르는 상담 접수 화면</h2>
+        <p>광고로 들어온 고객이 모바일에서 상담을 신청하면, 접수 내용이 정리되어 사장님께 알림으로 도착하는 구조입니다. 아래에서 실제 고객처럼 입력해 보세요. <strong>입력한 내용은 전송되지 않고, 이 화면 안에서만 미리보기로 나타납니다.</strong></p>
+      </div>
+
+      <div class="demo-shell">
+        <!-- form -->
+        <div class="card demo-card">
+          <div class="cap">
+            <h3>상담 신청서</h3>
+            <span>약 30초</span>
+          </div>
+
+          <form id="demoForm" novalidate>
+            <div class="field">
+              <span class="label" id="bizLabel">업종 선택</span>
+              <div class="chips" role="group" aria-labelledby="bizLabel">
+                <button type="button" class="chip" data-biz="웨딩" aria-pressed="false">웨딩</button>
+                <button type="button" class="chip" data-biz="인테리어" aria-pressed="false">인테리어</button>
+                <button type="button" class="chip" data-biz="기타" aria-pressed="false">기타</button>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="f-name">이름</label>
+                <input type="text" id="f-name" name="name" placeholder="홍길동" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="f-phone">연락처</label>
+                <input type="tel" id="f-phone" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-when">희망 시기 <span class="hint">예: 2027년 5월, 상담 후 결정</span></label>
+              <input type="text" id="f-when" name="when" placeholder="2027년 5월">
+            </div>
+
+            <div class="field">
+              <label for="f-msg">문의 내용</label>
+              <textarea id="f-msg" name="message" placeholder="예) 200명 규모 예식 견적을 알고 싶습니다. 주말 가능 여부도 궁금합니다."></textarea>
+            </div>
+
+            <div class="agree">
+              <input type="checkbox" id="f-agree">
+              <label for="f-agree">전화·문자 상담을 위한 개인정보 수집·이용에 동의합니다. (데모 화면이므로 실제 수집되지 않습니다)</label>
+            </div>
+
+            <div class="form-msg" id="formMsg" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary demo-btn">데모 접수 확인하기</button>
+          </form>
+        </div>
+
+        <!-- preview -->
+        <div class="phone" aria-live="polite" id="previewPhone">
+          <div class="phone-top">
+            <span>사장님 알림 미리보기</span>
+            <span>카카오 알림톡</span>
+          </div>
+
+          <div class="empty-hint" id="emptyHint">
+            <b>아직 접수된 상담이 없습니다</b>
+            왼쪽 신청서를 채우고<br>‘데모 접수 확인하기’를 눌러 보세요.
+          </div>
+
+          <div class="alimtalk" id="alimtalk" hidden>
+            <div class="alimtalk-head">
+              <div class="alimtalk-badge" aria-hidden="true">알림</div>
+              <div>
+                <b>단골커넥트 상담 접수</b>
+                <small id="alimTime">방금 전</small>
+              </div>
+            </div>
+            <div class="bubble">
+              <span class="ttl" id="alimTitle">새 상담이 접수되었습니다</span>
+              <dl class="kv">
+                <div><dt>업종</dt><dd id="k-biz">—</dd></div>
+                <div><dt>이름</dt><dd id="k-name">—</dd></div>
+                <div><dt>연락처</dt><dd id="k-phone">—</dd></div>
+                <div><dt>희망 시기</dt><dd id="k-when">—</dd></div>
+                <div><dt>문의</dt><dd id="k-msg">—</dd></div>
+                <div><dt>유입 경로</dt><dd id="k-src">네이버 플레이스 · 모바일</dd></div>
+              </dl>
+              <div class="foot">접수 즉시 사장님 알림 + 고객 자동 회신 문자 발송</div>
+            </div>
+          </div>
+
+          <div class="sent-note" id="sentNote" hidden>
+            <b>고객에게 자동 발송되는 문자</b><br>
+            <span id="autoSms">안녕하세요, 문의 감사합니다. 담당자가 24시간 안에 연락드리겠습니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="note" style="margin-top:20px">
+        <strong>이 화면은 영업 제안용 데모입니다.</strong> 입력하신 값은 서버로 보내지 않고 브라우저 안에서만 미리보기로 표시됩니다. 실제 도입 시에는 알림이 사장님 카카오톡·문자로 발송되고, 접수 내역이 표로 쌓입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== 2. 플레이스 진단 & QR POP ===== -->
+  <section class="section" id="diagnosis">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">동네 매장 · 무료 진단</span>
+        <h2>플레이스 4가지 먼저 보고, 무료로 진단표 드립니다</h2>
+        <p>비용을 받기 전에 매장 상황을 먼저 점검합니다. 아래 네 항목은 진단표에 실제로 담기는 내용이고, 매장마다 한 줄씩 다르게 적어 드립니다.</p>
+      </div>
+
+      <div class="grid checks">
+        <article class="card check">
+          <span class="no">01</span>
+          <h3>예약</h3>
+          <p>네이버 예약·전화·톡톡 중 어디로 문의가 들어오는지, 예약 가능 시간대와 노쇼 안내가 화면에 보이는지 확인합니다.</p>
+          <span class="how"><b>확인 방법</b> — 손님 휴대폰으로 매장을 검색해 예약 버튼까지 몇 번 눌러야 하는지 세어 봅니다.</span>
+        </article>
+
+        <article class="card check">
+          <span class="no">02</span>
+          <h3>리뷰 답글</h3>
+          <p>최근 리뷰에 답글이 달려 있는지, 리뷰에 자주 나오는 메뉴·서비스 키워드가 무엇인지 정리합니다.</p>
+          <span class="how"><b>확인 방법</b> — 최근 리뷰 20건의 답글 여부와 반복 키워드를 표로 뽑아 드립니다.</span>
+        </article>
+
+        <article class="card check">
+          <span class="no">03</span>
+          <h3>쿠폰 · 소식</h3>
+          <p>소식글이 마지막으로 언제 올라왔는지, 쿠폰·이벤트가 실제로 손님 화면에 노출되는지 봅니다.</p>
+          <span class="how"><b>확인 방법</b> — 최근 3개월 소식글 주기와 쿠폰 사용 조건을 캡처해 정리합니다.</span>
+        </article>
+
+        <article class="card check">
+          <span class="no">04</span>
+          <h3>사진</h3>
+          <p>대표 사진 수와 최신성, 메뉴판·내부·주차 안내 사진이 갖춰져 있는지 확인합니다.</p>
+          <span class="how"><b>확인 방법</b> — 손님이 헷갈릴 만한 빈 항목(주차·예약·메뉴가격)을 짚어 드립니다.</span>
+        </article>
+      </div>
+
+      <div class="flow" aria-label="재방문·리뷰 연결 흐름">
+        <div class="step">
+          <span class="num">STEP 1</span>
+          <h4>계산대에서 QR</h4>
+          <p>결제할 때 카운터 POP의 QR을 한 번 찍습니다.</p>
+        </div>
+        <div class="step">
+          <span class="num">STEP 2</span>
+          <h4>리뷰 · 단골 등록</h4>
+          <p>리뷰 작성 또는 알림 수신 동의 중 하나를 고릅니다.</p>
+        </div>
+        <div class="step">
+          <span class="num">STEP 3</span>
+          <h4>방문 주기 알림</h4>
+          <p>업종별 주기에 맞춰 “와 주실 때가 됐어요” 안내가 갑니다.</p>
+        </div>
+        <div class="step">
+          <span class="num">STEP 4</span>
+          <h4>다시 방문</h4>
+          <p>재방문 시 다시 QR로 이어져 단골 흐름이 반복됩니다.</p>
+        </div>
+      </div>
+
+      <div class="pop-wrap">
+        <div class="pop" role="img" aria-label="카운터 QR POP 예시 시안">
+          <div class="kicker">DANGOL CONNECT</div>
+          <h4>리뷰 한 줄이<br>다음 손님을 데려옵니다</h4>
+          <p class="sub">오늘 이용하셨다면 30초만 부탁드립니다</p>
+          <div class="qr"><span>매장 리뷰·예약 주소<br>QR 코드 자리<br>(도입 시 매장 전용으로 제작)</span></div>
+          <div class="foot">A6 · 카운터 POP · 매장명 삽입</div>
+        </div>
+        <div class="pop-copy">
+          <h3 style="font-size:17px;margin-bottom:10px">카운터 QR POP은 이렇게 씁니다</h3>
+          <ul>
+            <li>손님이 <b>계산하는 그 자리</b>에서 찍을 수 있게, 테이블·카운터에 세워 둡니다.</li>
+            <li>QR은 <b>매장 리뷰·예약 화면</b>으로 바로 연결되게 만듭니다. 중간 페이지를 두지 않습니다.</li>
+            <li>리뷰를 남긴 손님에게는 <b>다음 방문 안내</b>가 자동으로 이어지게 붙입니다.</li>
+            <li>매장명·업종·사진은 시안 단계에서 <b>무료로 먼저</b> 보여 드리고, 마음에 드실 때 제작합니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 진행 방식 ===== -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">진행 방식</span>
+        <h2>약정 없이, 한 번 해 보고 정하십시오</h2>
+        <p>처음부터 큰 계약을 권하지 않습니다. 비용과 권한이 어디에 쓰이는지 먼저 보여 드리고, 결과를 보신 뒤에 정하시면 됩니다.</p>
+      </div>
+
+      <div class="grid terms">
+        <article class="card term">
+          <span class="tno">01</span>
+          <h3>1회 테스트</h3>
+          <p>기간 약정 없이 1회만 진행합니다. 한 달 뒤에도 이어갈지는 결과를 보시고 정하시면 됩니다.</p>
+          <span class="small">중도 해지·위약금 조건 없음</span>
+        </article>
+        <article class="card term">
+          <span class="tno">02</span>
+          <h3>광고비·계정 공개</h3>
+          <p>광고 계정은 사장님 명의로 두고, 집행 금액과 노출·문의 수치를 그대로 공유합니다. 대행 수수료와 광고비는 따로 적어 드립니다.</p>
+          <span class="small">집행 내역 캡처 제공</span>
+        </article>
+        <article class="card term">
+          <span class="tno">03</span>
+          <h3>무료 샘플 먼저</h3>
+          <p>플레이스 진단표, 카운터 POP 시안, 상담 접수 화면을 먼저 받아 보시고 결정하십시오.</p>
+          <span class="small">샘플만 받고 진행하지 않으셔도 됩니다</span>
+        </article>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <div class="pl">상담 DB 1회 진입 테스트</div>
+          <div class="pv">30만 ~ 50만 원 · 1회</div>
+        </div>
+        <div class="pd">광고 세팅·접수 화면·알림 연결까지 포함한 1회 범위입니다. 업종과 지역, 광고 범위에 따라 금액이 달라지며, 진행 전에 견적을 먼저 적어 드립니다.</div>
+        <a class="btn" href="#contact">견적 문의하기</a>
+      </div>
+
+      <div class="honest">
+        <b>먼저 말씀드립니다.</b> 상담 건수나 계약 성과를 보장하지 않습니다. 광고는 집행 금액과 업종에 따라 결과가 달라지고, 저희가 정할 수 있는 부분이 아닙니다. 저희가 확실히 해 드릴 수 있는 것은 <b>접수 구조를 제대로 만들어 두고, 문의를 놓치지 않게 알림을 붙이고, 집행 내역을 투명하게 보여 드리는 일</b>입니다. 그래서 1회 테스트로 먼저 확인하시는 쪽을 권합니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== contact ===== -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">연락</span>
+        <h2>편한 방법으로 연락 주십시오</h2>
+        <p>전화를 받기 어려우신 시간대에 문자·카카오톡 남겨 주시면 순서대로 회신드립니다.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card cbox">
+          <h3>바로 연락하기</h3>
+          <p>웨딩·인테리어 상담 DB, 매장 플레이스 진단 어느 쪽이든 아래로 문의 주시면 됩니다.</p>
+          <ul class="cways">
+            <li><a href="tel:+821050462211"><span>전화<small>평일 09:00 ~ 20:00</small></span><span class="val">010-5046-2211</span></a></li>
+            <li><a href="mailto:contact@dangolconnect.kr"><span>이메일<small>자료·견적 요청</small></span><span class="val">contact@dangolconnect.kr</span></a></li>
+            <li><a href="#contact"><span>카카오톡<small>아이디로 검색</small></span><span class="val">kkiddf0248</span></a></li>
+          </ul>
+        </div>
+
+        <div class="card cbox">
+          <h3>이엔컴퍼니</h3>
+          <p>상호와 사업자 정보를 그대로 표기합니다. 세금계산서 발행 가능합니다.</p>
+          <div class="biz">
+            <b>상호</b> 이엔컴퍼니<br>
+            <b>대표</b> 김석진<br>
+            <b>사업자등록번호</b> 751-08-01840<br>
+            <b>이메일</b> contact@dangolconnect.kr<br>
+            <b>전화</b> 010-5046-2211<br>
+            <b>카카오톡</b> kkiddf0248
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 이엔컴퍼니 · 단골커넥트</span>
+    <span>이 페이지는 영업 제안용 데모입니다 · 사업자등록번호 751-08-01840</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('demoForm');
+  var msg = document.getElementById('formMsg');
+  var emptyHint = document.getElementById('emptyHint');
+  var alimtalk = document.getElementById('alimtalk');
+  var sentNote = document.getElementById('sentNote');
+  var alimTime = document.getElementById('alimTime');
+  var autoSms = document.getElementById('autoSms');
+  var selectedBiz = '';
+  var bizLabel = {
+    '웨딩': '새 상담이 접수되었습니다 — 웨딩',
+    '인테리어': '새 상담이 접수되었습니다 — 인테리어',
+    '기타': '새 상담이 접수되었습니다'
+  };
+  var bizSms = {
+    '웨딩': '예식 상담 문의 감사합니다. 담당자가 24시간 안에 연락드리고, 희망 날짜의 가능 일정을 함께 안내드리겠습니다.',
+    '인테리어': '상담 문의 감사합니다. 담당자가 24시간 안에 연락드리고, 평수와 공사 범위를 확인한 뒤 견적 일정을 안내드리겠습니다.',
+    '기타': '문의 감사합니다. 담당자가 24시간 안에 연락드리겠습니다.'
+  };
+
+  // 업종 선택
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      selectedBiz = chip.getAttribute('data-biz');
+      hideMessage();
+    });
+  });
+
+  function hideMessage() {
+    msg.className = 'form-msg';
+    msg.textContent = '';
+  }
+  function showMessage(text) {
+    msg.textContent = text;
+    msg.className = 'form-msg show';
+  }
+  function val(id) { return (document.getElementById(id).value || '').trim(); }
+
+  function phoneOk(v) {
+    var digits = v.replace(/[^0-9]/g, '');
+    return digits.length >= 9 && digits.length <= 11;
+  }
+
+  function nowLabel() {
+    var d = new Date();
+    var h = d.getHours();
+    var m = d.getMinutes();
+    var ampm = h < 12 ? '오전' : '오후';
+    var hh = h % 12; if (hh === 0) hh = 12;
+    return ampm + ' ' + hh + ':' + (m < 10 ? '0' + m : m);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    if (!selectedBiz) { showMessage('업종을 먼저 선택해 주세요.'); return; }
+    if (!val('f-name')) { showMessage('이름을 입력해 주세요.'); return; }
+    if (!phoneOk(val('f-phone'))) { showMessage('연락처를 정확히 입력해 주세요. (예: 010-0000-0000)'); return; }
+    if (!document.getElementById('f-agree').checked) {
+      showMessage('상담을 위해 개인정보 수집·이용 동의에 체크해 주세요.');
+      return;
+    }
+    hideMessage();
+
+    document.getElementById('k-biz').textContent = selectedBiz;
+    document.getElementById('k-name').textContent = val('f-name');
+    document.getElementById('k-phone').textContent = val('f-phone');
+    document.getElementById('k-when').textContent = val('f-when') || '상담 후 결정';
+    document.getElementById('k-msg').textContent = val('f-msg') || '문의 내용 없음';
+    document.getElementById('alimTitle').textContent = bizLabel[selectedBiz] || '새 상담이 접수되었습니다';
+    alimTime.textContent = nowLabel() + ' · 방금 접수';
+    autoSms.textContent = bizSms[selectedBiz] || bizSms['기타'];
+
+    emptyHint.hidden = true;
+    alimtalk.hidden = false;
+    sentNote.hidden = false;
+
+    // 알림 도착 느낌만 주는 스크롤 (모바일)
+    if (window.matchMedia('(max-width: 860px)').matches) {
+      alimtalk.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  // 연락처 자동 하이픈 (입력 편의)
+  var phoneInput = document.getElementById('f-phone');
+  phoneInput.addEventListener('input', function () {
+    var d = phoneInput.value.replace(/[^0-9]/g, '').slice(0, 11);
+    var out = d;
+    if (d.length > 7) {
+      out = d.length === 10
+        ? d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6)
+        : d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    } else if (d.length > 3) {
+      out = d.slice(0, 3) + '-' + d.slice(3);
+    }
+    phoneInput.value = out;
+  });
+})();
+</script>
+</body>
+</html>
