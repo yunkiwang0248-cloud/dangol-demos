@@ -131,7 +131,7 @@
   .grid{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:14px}
   .card{
     background:var(--card); border:1px solid var(--line); border-radius:var(--r);
-    box-shadow:var(--sh); padding:17px 18px 14px; min-width:0;
+    box-shadow:var(--sh); padding:15px 17px 12px; min-width:0;
   }
   .c7{grid-column:span 7} .c5{grid-column:span 5} .c12{grid-column:span 12} .c4{grid-column:span 4}
   .card .ch{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:4px}
@@ -580,7 +580,7 @@
   function drawRank(){
     var svg = document.getElementById('chartRank');
     svg.innerHTML = '';
-    var Sz = setup(svg, 248);
+    var Sz = setup(svg, 226);
     var W = Sz.W, H = Sz.H, L = 44, R = 18, T = 14, B = 30;
     var labels = slice(RANK.labels);
     var series = RANK.series.map(function(s){ return {name:s.name, color:s.color, data:slice(s.data)}; });
@@ -659,7 +659,7 @@
   function drawReview(){
     var svg = document.getElementById('chartReview');
     svg.innerHTML = '';
-    var Sz = setup(svg, 248);
+    var Sz = setup(svg, 226);
     var W = Sz.W, H = Sz.H, L = 36, R = 42, T = 14, B = 30;
     var labels = slice(REVIEW.labels);
     var fresh = slice(REVIEW.fresh);
@@ -717,7 +717,7 @@
   function drawShorts(){
     var svg = document.getElementById('chartShorts');
     svg.innerHTML = '';
-    var Sz = setup(svg, 232);
+    var Sz = setup(svg, 208);
     var W = Sz.W, H = Sz.H, L = 56, R = 16, T = 12, B = 30;
     var labels = slice(SHORTS.labels);
     var n = labels.length;
