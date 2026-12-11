@@ -52,5 +52,5 @@ for i in $(seq 1 30); do
   sleep 10
 done
 
-echo "== 5) 8개 경로 검증"
+echo "== 5) 10개 경로 검증"
 "$DIR/verify.sh" "$BASE"

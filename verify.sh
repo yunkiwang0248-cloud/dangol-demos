@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# 배포된 데모 8종이 실제로 열리는지 확인한다.
+# 배포된 페이지(공식 홈페이지·데모 9종)가 실제로 열리는지 확인한다.
 # 사용법: ./verify.sh [base_url]   (기본: https://yunkiwang0248-cloud.github.io/dangol-demos)
 set -uo pipefail
 BASE="${1:-https://yunkiwang0248-cloud.github.io/dangol-demos}"
 BASE="${BASE%/}"
-PATHS=("/" "/check/" "/demo/" "/seller/" "/db/tax/" "/db/policy/" "/db/rent/" "/db/interior/")
+PATHS=("/" "/company/" "/check/" "/demo/" "/seller/" "/db/tax/" "/db/policy/" "/db/rent/" "/db/interior/" "/yoto/")
 fail=0
 for p in "${PATHS[@]}"; do
   url="$BASE$p"

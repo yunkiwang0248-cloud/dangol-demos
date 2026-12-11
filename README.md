@@ -5,6 +5,7 @@
 
 | 경로 | 데모 | 원본(Netlify) |
 |---|---|---|
+| `/company/` | **이엔컴퍼니 공식 홈페이지** (회사 소개·4대 서비스·라이브 데모 7종·문의) | — (직접 제작) |
 | `/` | 데모 모음 목차 (내부용, noindex) | — |
 | `/check/` | 1분 자가진단 랜딩 | https://dangol-check.netlify.app |
 | `/demo/` | 단골커넥트 상담 접수 데모 | https://dangolconnect-demo.netlify.app |
@@ -22,6 +23,7 @@
 
 | 데모 | 백업(GitHub Pages) |
 |---|---|
+| **공식 홈페이지** | https://yunkiwang0248-cloud.github.io/dangol-demos/company/ |
 | 1분 자가진단 랜딩 | https://yunkiwang0248-cloud.github.io/dangol-demos/check/ |
 | 단골커넥트 상담 데모 | https://yunkiwang0248-cloud.github.io/dangol-demos/demo/ |
 | 당근셀러 판매보고 | https://yunkiwang0248-cloud.github.io/dangol-demos/seller/ |
@@ -52,6 +54,12 @@ cd sites/dangol-demos
   브라우저 localStorage `LS_ENDPOINT`에 Apps Script 웹앱 주소를 넣으면 시트 직결 모드로 동작합니다.
 - 그 외 6종은 서버 기능을 쓰지 않아 원본과 동일하게 동작합니다.
 - Netlify 원본은 그대로 두고 병행 운영합니다(이미 발송한 메일 링크 보호).
+
+## 공식 홈페이지 (`/company/`)
+
+- 외부 공개용 1페이지 사이트. 로고는 `company/logo.png`(원본)와 `company/logo-mark-140.png`(투명 마크, 네비·푸터용).
+- 파비콘 `company/favicon-64.png`, 애플터치아이콘 `company/apple-touch-icon.png`, `og:image`는 `company/logo.png`.
+- 회사 정보(상호·대표자·사업자등록번호·주소·연락처)는 `company/index.html` 푸터에서 수정합니다.
 
 ## 수정 방법
 
