@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성과 대시보드 (예시 시연용) | 이엔컴퍼니</title>
+<meta name="description" content="이엔컴퍼니가 도입 시 제공하는 매장 성과 대시보드의 예시 시연 화면입니다. 플레이스 순위, 리뷰 추이, 숏폼 조회수, 유입 상담 DB를 한 화면에서 확인합니다. 표시된 수치는 모두 예시값입니다.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B2233">
+<link rel="icon" href="../company/favicon-64.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#0B2233; --navy2:#12334A; --deep:#071A26;
+    --mint:#2FD3A4; --mint-dark:#0E9A72; --mint-soft:#E8F7F2;
+    --blue:#5B8DEF; --amber:#E8A33D; --amber-soft:#FDF4E6;
+    --violet:#8B7CF6; --rose:#F26D7D;
+    --ink:#0F2430; --body:#41565F; --muted:#7A8D97;
+    --line:#E4EBEF; --bg:#F4F8FA; --card:#FFFFFF;
+    --r:16px; --r-sm:10px;
+    --sh:0 1px 2px rgba(11,34,51,.04), 0 10px 26px rgba(11,34,51,.055);
+    --sh-lg:0 2px 6px rgba(11,34,51,.05), 0 22px 48px rgba(11,34,51,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--body);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-size:14.5px; line-height:1.6; letter-spacing:-.01em; word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+
+  /* ── 샘플 배너 ───────────────────────────── */
+  .sample-bar{
+    position:sticky; top:0; z-index:60;
+    display:flex; align-items:center; gap:10px; justify-content:center;
+    padding:9px 18px; background:linear-gradient(90deg,#0B2233,#123C58 60%,#0E9A72);
+    color:#fff; font-size:12.8px; letter-spacing:-.01em;
+  }
+  .sample-bar b{font-weight:700}
+  .sample-bar .tag{
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(47,211,164,.16); border:1px solid rgba(47,211,164,.5);
+    color:#B6F5E2; padding:2px 9px; border-radius:999px; font-size:11.5px; font-weight:700;
+  }
+  .sample-bar .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(47,211,164,.25)}
+  .sample-bar span.sm{opacity:.78; font-size:11.8px}
+
+  /* ── 레이아웃 ─────────────────────────────── */
+  .app{display:grid; grid-template-columns:236px minmax(0,1fr); min-height:calc(100vh - 40px)}
+  .side{
+    background:#fff; border-right:1px solid var(--line);
+    padding:22px 16px 26px; position:sticky; top:40px; height:calc(100vh - 40px);
+    display:flex; flex-direction:column; gap:22px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; padding:0 6px}
+  .brand img{width:34px;height:34px;border-radius:9px;object-fit:contain;background:#fff}
+  .brand .t1{font-weight:800;color:var(--navy);font-size:14.5px;line-height:1.25}
+  .brand .t2{font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+  .store{
+    display:flex; gap:9px; align-items:center; padding:10px; border:1px solid var(--line);
+    border-radius:12px; background:#FBFDFE;
+  }
+  .store .av{
+    width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#12334A,#0E9A72);
+    color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:none;
+  }
+  .store .n{font-weight:700;color:var(--ink);font-size:12.8px;line-height:1.3}
+  .store .s{font-size:11px;color:var(--muted)}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav .lbl{font-size:10.5px;color:var(--muted);letter-spacing:.1em;font-weight:700;padding:0 10px 6px}
+  .nav a{
+    display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:10px;
+    color:#3C5260; font-size:13.2px; font-weight:600; transition:.15s;
+  }
+  .nav a:hover{background:#F2F7F9; color:var(--navy)}
+  .nav a.on{background:var(--navy); color:#fff; box-shadow:0 6px 16px rgba(11,34,51,.18)}
+  .nav a.on .ico{opacity:1}
+  .ico{width:17px;height:17px;flex:none;opacity:.72;display:block}
+  .nav .badge{margin-left:auto;background:var(--mint-soft);color:var(--mint-dark);font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px}
+  .side .note{
+    margin-top:auto; font-size:11px; color:var(--muted); line-height:1.55;
+    border-top:1px dashed var(--line); padding-top:14px;
+  }
+  .side .note b{color:#4C626E}
+
+  main{padding:22px 26px 40px; min-width:0}
+  .topbar{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:18px; flex-wrap:wrap}
+  .topbar h1{margin:0; font-size:22px; letter-spacing:-.03em; color:var(--navy); font-weight:800}
+  .topbar .sub{font-size:12.6px; color:var(--muted); margin-top:5px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .topbar .sub .live{display:inline-flex;align-items:center;gap:5px;color:var(--mint-dark);font-weight:700}
+  .topbar .sub .live i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:block}
+  .tools{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .seg{display:inline-flex; background:#fff; border:1px solid var(--line); border-radius:11px; padding:3px; box-shadow:var(--sh)}
+  .seg button{
+    border:0; background:transparent; padding:7px 13px; border-radius:8px; font-size:12.6px;
+    font-weight:700; color:#5A6E79; cursor:pointer; transition:.15s;
+  }
+  .seg button.on{background:var(--navy); color:#fff}
+  .btn{
+    display:inline-flex; align-items:center; gap:7px; background:#fff; border:1px solid var(--line);
+    padding:9px 14px; border-radius:11px; font-size:12.8px; font-weight:700; color:#314855;
+    cursor:pointer; box-shadow:var(--sh); transition:.15s;
+  }
+  .btn:hover{border-color:#C9DAE2; transform:translateY(-1px)}
+  .btn.primary{background:var(--navy); border-color:var(--navy); color:#fff}
+  .btn.primary:hover{background:#12334A}
+  .btn svg{width:15px;height:15px}
+
+  /* ── KPI ──────────────────────────────────── */
+  .kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:16px}
+  .kpi{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px 17px 14px;
+    box-shadow:var(--sh); position:relative; overflow:hidden;
+  }
+  .kpi::after{content:"";position:absolute;left:0;top:0;height:3px;width:42px;background:var(--mint);border-radius:0 3px 3px 0;opacity:.9}
+  .kpi .h{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12.4px; color:var(--muted); font-weight:700}
+  .kpi .h .m{font-size:10px; font-weight:800; color:#9AAEB8; border:1px solid var(--line); border-radius:6px; padding:1px 5px; letter-spacing:.04em}
+  .kpi .v{display:flex; align-items:baseline; gap:6px; margin-top:10px}
+  .kpi .v b{font-size:27px; letter-spacing:-.04em; color:var(--navy); font-weight:800; line-height:1}
+  .kpi .v .u{font-size:12.5px; color:var(--muted); font-weight:700}
+  .kpi .d{display:flex; align-items:center; gap:6px; margin-top:9px; font-size:11.8px; color:var(--muted)}
+  .pill-up{color:var(--mint-dark); background:var(--mint-soft); font-weight:800; padding:1.5px 7px; border-radius:7px}
+  .pill-down{color:#C0576A; background:#FDEDF0; font-weight:800; padding:1.5px 7px; border-radius:7px}
+  .kpi .spark{position:absolute; right:0; bottom:0; width:112px; height:44px; opacity:.9}
+
+  /* ── 카드 / 그리드 ────────────────────────── */
+  .grid{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:14px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+    box-shadow:var(--sh); padding:17px 18px 14px; min-width:0;
+  }
+  .c7{grid-column:span 7} .c5{grid-column:span 5} .c12{grid-column:span 12} .c4{grid-column:span 4}
+  .card .ch{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:4px}
+  .card h2{margin:0; font-size:14.6px; color:var(--navy); font-weight:800; letter-spacing:-.02em; display:flex; align-items:center; gap:8px}
+  .card .cap{font-size:11.6px; color:var(--muted); margin-top:3px}
+  .card .ch .right{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .chipset{display:flex; gap:5px; flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--line); background:#fff; border-radius:8px; padding:5px 9px;
+    font-size:11.6px; font-weight:700; color:#5C7280; cursor:pointer; transition:.15s;
+  }
+  .chip:hover{border-color:#C6D8E1}
+  .chip.on{background:var(--mint-soft); border-color:#BFEBDD; color:var(--mint-dark)}
+  .legend{display:flex; gap:12px; flex-wrap:wrap; margin:8px 0 2px}
+  .legend span{display:inline-flex; align-items:center; gap:6px; font-size:11.4px; color:#5B707B; font-weight:600}
+  .legend i{width:9px;height:9px;border-radius:3px;display:block}
+  .legend i.ln{width:14px;height:3px;border-radius:2px}
+
+  .chart-wrap{position:relative; margin-top:6px}
+  svg.chart{display:block; width:100%; height:auto; overflow:visible}
+  .tip{
+    position:absolute; pointer-events:none; z-index:20; min-width:118px;
+    background:#0B2233; color:#fff; border-radius:10px; padding:8px 10px; font-size:11.6px;
+    box-shadow:0 10px 26px rgba(11,34,51,.28); opacity:0; transform:translate(-50%,-118%);
+    transition:opacity .12s; line-height:1.5; white-space:nowrap;
+  }
+  .tip b{display:block; font-size:11px; color:#9FC0D2; font-weight:600; margin-bottom:2px}
+  .tip .row{display:flex; align-items:center; gap:6px}
+  .tip .row i{width:7px;height:7px;border-radius:2px;display:block}
+  .tip .row span{font-weight:700}
+  .axis{font-size:10.6px; fill:#93A6B0; font-weight:600}
+  .grid-line{stroke:#EDF3F6; stroke-width:1}
+
+  /* ── 표 ───────────────────────────────────── */
+  .tbl-tools{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:12px 0 10px}
+  .search{
+    display:flex; align-items:center; gap:7px; background:#F7FAFB; border:1px solid var(--line);
+    border-radius:10px; padding:8px 11px; min-width:210px; flex:1; max-width:290px;
+  }
+  .search input{border:0;background:transparent;outline:none;font-size:12.8px;width:100%;color:var(--ink);font-family:inherit}
+  .search svg{width:15px;height:15px;color:#96A9B3;flex:none}
+  .table-wrap{overflow:auto; border:1px solid var(--line); border-radius:12px}
+  table{width:100%; border-collapse:collapse; font-size:12.8px; min-width:860px}
+  thead th{
+    background:#F7FAFB; color:#5D7480; font-weight:800; font-size:11.6px; text-align:left;
+    padding:11px 12px; border-bottom:1px solid var(--line); white-space:nowrap; cursor:pointer; user-select:none;
+    position:sticky; top:0;
+  }
+  thead th:hover{color:var(--navy)}
+  thead th .ar{opacity:.35; font-size:9px; margin-left:4px}
+  thead th.sorted .ar{opacity:1; color:var(--mint-dark)}
+  tbody td{padding:11px 12px; border-bottom:1px solid #F0F5F7; color:#40555F; white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr{transition:.12s; cursor:pointer}
+  tbody tr:hover{background:#FAFDFE}
+  tbody tr.open{background:#F4FBF9}
+  td .who{display:flex; align-items:center; gap:8px}
+  td .av{width:24px;height:24px;border-radius:8px;background:#EDF3F6;color:#4C6472;display:grid;place-items:center;font-size:10.5px;font-weight:800;flex:none}
+  td .ch-src{display:inline-flex; align-items:center; gap:5px; font-size:11.6px; color:#5B707B; font-weight:700}
+  td .ch-src i{width:6px;height:6px;border-radius:50%;display:block}
+  .st{display:inline-flex; align-items:center; gap:5px; font-size:11.4px; font-weight:800; padding:3px 9px; border-radius:999px}
+  .st i{width:6px;height:6px;border-radius:50%;display:block}
+  .st.new{background:#EAF1FF;color:#3C6BD1} .st.new i{background:#3C6BD1}
+  .st.talk{background:var(--amber-soft);color:#B47818} .st.talk i{background:#E8A33D}
+  .st.done{background:var(--mint-soft);color:var(--mint-dark)} .st.done i{background:var(--mint-dark)}
+  .st.hold{background:#F1F4F6;color:#6C808A} .st.hold i{background:#93A6B0}
+  .money{font-weight:800; color:var(--navy); text-align:right}
+  .detail td{background:#F7FBFC; padding:0}
+  .detail .inner{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; padding:14px 16px 16px}
+  .detail .k{font-size:10.8px; color:var(--muted); font-weight:800; letter-spacing:.03em}
+  .detail .val{font-size:12.6px; color:#334B57; margin-top:3px; font-weight:600}
+  .empty{padding:26px; text-align:center; color:var(--muted); font-size:12.8px}
+  .tbl-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; font-size:11.8px; color:var(--muted); flex-wrap:wrap}
+
+  footer.dash-foot{
+    margin-top:22px; border-top:1px solid var(--line); padding-top:16px;
+    display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    font-size:11.4px; color:var(--muted); line-height:1.7;
+  }
+  footer.dash-foot b{color:#4B6270}
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%,14px); z-index:90;
+    background:#0B2233; color:#fff; padding:11px 16px; border-radius:12px; font-size:12.8px;
+    box-shadow:var(--sh-lg); opacity:0; pointer-events:none; transition:.22s;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:1180px){
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .c7,.c5,.c4{grid-column:span 12}
+  }
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr}
+    .side{display:none}
+    main{padding:16px 14px 32px}
+  }
+  @media (max-width:620px){
+    .kpis{grid-template-columns:1fr}
+    .sample-bar{font-size:11.4px; padding:8px 12px}
+    .sample-bar .sm{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="sample-bar">
+  <span class="tag"><span class="dot"></span>SAMPLE</span>
+  <b>예시 시연용 샘플 대시보드 · 도입 시 제공 화면 예시</b>
+  <span class="sm">· 표시된 모든 수치는 예시값이며 실제 매장 실적이 아닙니다</span>
+</div>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <img src="../company/logo-mark.png" alt="이엔컴퍼니 로고">
+      <div>
+        <div class="t1">이엔컴퍼니</div>
+        <div class="t2">EN COMPANY</div>
+      </div>
+    </div>
+
+    <div class="store">
+      <div class="av">예시</div>
+      <div>
+        <div class="n">전주 삼천동 · OO헤어 <span style="font-weight:600;color:#98ABB5">(예시)</span></div>
+        <div class="s">미용실 · 네이버 플레이스 운영</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="lbl">DASHBOARD</div>
+      <a href="#top" class="on">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.6"/><rect x="14" y="3" width="7" height="5" rx="1.6"/><rect x="14" y="12" width="7" height="9" rx="1.6"/><rect x="3" y="16" width="7" height="5" rx="1.6"/></svg>
+        성과 대시보드
+      </a>
+      <a href="#place">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        플레이스 순위
+      </a>
+      <a href="#review">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg>
+        리뷰 관리
+      </a>
+      <a href="#shorts">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg>
+        숏폼 성과
+      </a>
+      <a href="#leads">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+        유입 상담 DB
+        <span class="badge" id="navLeadCount">14</span>
+      </a>
+      <a href="#leads">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 3h0a2 2 0 1 1 4 0h0a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 9h0a2 2 0 1 1 0 4h0a1.7 1.7 0 0 0-1.6 1z" transform="scale(.86) translate(2,2)"/></svg>
+        설정
+      </a>
+    </nav>
+
+    <div class="note">
+      <b>이 화면은 예시입니다.</b><br>
+      실제 도입 시 매장명·채널·기간을 맞춰 다시 세팅하고, 데이터는 고객사 계정에서 불러옵니다.<br><br>
+      문의 010-5046-2211
+    </div>
+  </aside>
+
+  <main id="top">
+    <div class="topbar">
+      <div>
+        <h1>매장 성과 대시보드</h1>
+        <div class="sub">
+          <span class="live"><i></i>예시 데이터</span>
+          <span>·</span>
+          <span>2026. 12. 11 기준</span>
+          <span>·</span>
+          <span id="rangeLabel">최근 12개월</span>
+          <span>·</span>
+          <span>네이버 플레이스 · 인스타그램 · 유튜브</span>
+        </div>
+      </div>
+      <div class="tools">
+        <div class="seg" id="rangeSeg">
+          <button data-r="3">3개월</button>
+          <button data-r="6">6개월</button>
+          <button data-r="12" class="on">12개월</button>
+        </div>
+        <button class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M4 20h16"/></svg>
+          리포트 받기
+        </button>
+        <button class="btn primary" id="toastBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          상담 신청
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI -->
+    <section class="kpis">
+      <div class="kpi">
+        <div class="h">플레이스 평균 순위 <span class="m">예시</span></div>
+        <div class="v"><b id="kpiRank">4.7</b><span class="u">위</span></div>
+        <div class="d"><span class="pill-up">▲ 12.3</span> 12개월 전 대비</div>
+        <svg class="spark" id="spark1" viewBox="0 0 112 44" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="kpi">
+        <div class="h">이번 달 신규 리뷰 <span class="m">예시</span></div>
+        <div class="v"><b id="kpiReview">21</b><span class="u">건</span></div>
+        <div class="d"><span class="pill-up">▲ 16.7%</span> 지난달 18건</div>
+        <svg class="spark" id="spark2" viewBox="0 0 112 44" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="kpi">
+        <div class="h">월간 숏폼 조회수 <span class="m">예시</span></div>
+        <div class="v"><b id="kpiView">4.9</b><span class="u">만회</span></div>
+        <div class="d"><span class="pill-up">▲ 34.2%</span> 3개 채널 합계</div>
+        <svg class="spark" id="spark3" viewBox="0 0 112 44" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="kpi">
+        <div class="h">상담 DB 유입 <span class="m">예시</span></div>
+        <div class="v"><b id="kpiLead">14</b><span class="u">건</span></div>
+        <div class="d"><span class="pill-up">▲ 4건</span> 이번 달 · 계약 3건</div>
+        <svg class="spark" id="spark4" viewBox="0 0 112 44" preserveAspectRatio="none"></svg>
+      </div>
+    </section>
+
+    <section class="grid">
+      <!-- 플레이스 순위 -->
+      <div class="card c7" id="place">
+        <div class="ch">
+          <div>
+            <h2>네이버 플레이스 순위 변화
+              <span class="m" style="font-size:10px;font-weight:800;color:#9AAEB8;border:1px solid var(--line);border-radius:6px;padding:1px 5px">예시</span>
+            </h2>
+            <div class="cap">낮을수록 상위 노출입니다. 키워드를 눌러 비교해 보세요.</div>
+          </div>
+          <div class="right">
+            <div class="chipset" id="kwChips">
+              <button class="chip on" data-k="0">삼천동 미용실</button>
+              <button class="chip" data-k="1">전주 미용실</button>
+              <button class="chip" data-k="2">효자동 헤어샵</button>
+            </div>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i class="ln" style="background:#2FD3A4"></i>선택 키워드</span>
+          <span><i class="ln" style="background:#C9DCE4"></i>다른 키워드</span>
+          <span style="color:#93A6B0">· 1위가 맨 위</span>
+        </div>
+        <div class="chart-wrap">
+          <svg class="chart" id="chartRank" viewBox="0 0 720 268" preserveAspectRatio="none"></svg>
+          <div class="tip" id="tipRank"></div>
+        </div>
+      </div>
+
+      <!-- 리뷰 추이 -->
+      <div class="card c5" id="review">
+        <div class="ch">
+          <div>
+            <h2>리뷰 추이
+              <span class="m" style="font-size:10px;font-weight:800;color:#9AAEB8;border:1px solid var(--line);border-radius:6px;padding:1px 5px">예시</span>
+            </h2>
+            <div class="cap">월 신규 리뷰와 누적 리뷰를 함께 봅니다.</div>
+          </div>
+          <div class="right"><span class="chip on" style="cursor:default">월 단위</span></div>
+        </div>
+        <div class="legend">
+          <span><i style="background:#12334A"></i>신규 리뷰</span>
+          <span><i class="ln" style="background:#2FD3A4"></i>누적 리뷰</span>
+        </div>
+        <div class="chart-wrap">
+          <svg class="chart" id="chartReview" viewBox="0 0 470 268" preserveAspectRatio="none"></svg>
+          <div class="tip" id="tipReview"></div>
+        </div>
+      </div>
+
+      <!-- 숏폼 -->
+      <div class="card c12" id="shorts">
+        <div class="ch">
+          <div>
+            <h2>월간 숏폼 조회수
+              <span class="m" style="font-size:10px;font-weight:800;color:#9AAEB8;border:1px solid var(--line);border-radius:6px;padding:1px 5px">예시</span>
+            </h2>
+            <div class="cap">채널별 조회수를 쌓아서 보여줍니다. 채널을 눌러 켜고 끌 수 있습니다.</div>
+          </div>
+          <div class="right">
+            <div class="chipset" id="channelChips">
+              <button class="chip on" data-c="0">인스타 릴스</button>
+              <button class="chip on" data-c="1">유튜브 쇼츠</button>
+              <button class="chip on" data-c="2">틱톡</button>
+            </div>
+          </div>
+        </div>
+        <div class="legend" id="shortsLegend"></div>
+        <div class="chart-wrap">
+          <svg class="chart" id="chartShorts" viewBox="0 0 1020 250" preserveAspectRatio="none"></svg>
+          <div class="tip" id="tipShorts"></div>
+        </div>
+      </div>
+
+      <!-- 상담 DB -->
+      <div class="card c12" id="leads">
+        <div class="ch">
+          <div>
+            <h2>유입 상담 DB 내역
+              <span class="m" style="font-size:10px;font-weight:800;color:#9AAEB8;border:1px solid var(--line);border-radius:6px;padding:1px 5px">예시</span>
+            </h2>
+            <div class="cap">채널별로 들어온 상담을 한 줄로 정리했습니다. 행을 누르면 상세가 열립니다.</div>
+          </div>
+          <div class="right">
+            <div class="chipset" id="statusChips">
+              <button class="chip on" data-s="all">전체</button>
+              <button class="chip" data-s="new">신규</button>
+              <button class="chip" data-s="talk">상담중</button>
+              <button class="chip" data-s="done">계약</button>
+              <button class="chip" data-s="hold">보류</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tbl-tools">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+            <input id="q" type="search" placeholder="이름·상담 내용·채널로 검색">
+          </label>
+          <span style="font-size:11.8px;color:var(--muted)" id="tableCount">14건</span>
+        </div>
+
+        <div class="table-wrap">
+          <table id="leadTable">
+            <thead>
+              <tr>
+                <th data-sort="date">접수일 <span class="ar">▼</span></th>
+                <th data-sort="name">고객 <span class="ar">▼</span></th>
+                <th data-sort="channel">유입 채널 <span class="ar">▼</span></th>
+                <th data-sort="topic">상담 내용 <span class="ar">▼</span></th>
+                <th data-sort="owner">담당 <span class="ar">▼</span></th>
+                <th data-sort="status">상태 <span class="ar">▼</span></th>
+                <th data-sort="value" style="text-align:right">예상 매출 <span class="ar">▼</span></th>
+              </tr>
+            </thead>
+            <tbody id="leadBody"></tbody>
+          </table>
+        </div>
+        <div class="tbl-foot">
+          <span>※ 모든 행은 예시 데이터입니다. 실제 도입 시 고객사 상담 창구(폼·카카오톡·전화 메모)에서 자동으로 채워집니다.</span>
+          <span id="sumValue">합계 1,840만 원</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="dash-foot">
+      <div>
+        <b>이엔컴퍼니 (EN Company)</b> · 대표 정영이 · 사업자등록번호 751-08-01840<br>
+        전북특별자치도 전주시 완산구 효동1길 16 · 010-5046-2211 · contact@dangolconnect.kr
+      </div>
+      <div style="text-align:right">
+        <b>예시 시연용 샘플 대시보드</b> — 도입 시 제공되는 화면의 예시입니다.<br>
+        표시된 순위·리뷰·조회수·상담 내역은 모두 예시값이며 실제 실적이 아닙니다.
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast">예시 화면입니다. 실제 도입 문의는 010-5046-2211로 연락 주세요.</div>
+
+<script>
+(function(){
+  "use strict";
+  var MONTHS = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+  var RANGE = 12;
+
+  // ── 예시 데이터 (모두 예시값) ─────────────────────────────
+  var RANK = {
+    labels: MONTHS,
+    series: [
+      {name:'삼천동 미용실', color:'#2FD3A4', data:[21,20,19,17,16,14,12,10,9,7,5,4]},
+      {name:'전주 미용실',   color:'#7FB3D5', data:[38,36,35,33,30,28,26,24,21,19,17,15]},
+      {name:'효자동 헤어샵', color:'#B48CE0', data:[26,25,23,22,20,18,16,15,13,12,10,9]}
+    ]
+  };
+  var REVIEW = {
+    labels: MONTHS,
+    fresh: [3,4,5,6,8,9,11,12,14,16,18,21],
+    base: 128
+  };
+  var SHORTS = {
+    labels: MONTHS,
+    series: [
+      {name:'인스타 릴스', color:'#2FD3A4', data:[4200,5100,6300,7800,9400,11200,13500,15800,18400,21000,24600,28900]},
+      {name:'유튜브 쇼츠', color:'#12334A', data:[1800,2100,2500,3000,3600,4100,4900,5600,6200,7100,8200,9600]},
+      {name:'틱톡',        color:'#8B7CF6', data:[600,700,900,1100,1300,1600,1900,2200,2600,3000,3400,4100]}
+    ]
+  };
+
+  var LEADS = [
+    {date:'2026-12-11', name:'김O진', channel:'인스타 릴스', topic:'염색 + 클리닉 상담', owner:'김석진', status:'new',  value:38, memo:'릴스 3번째 영상 보고 DM. 주말 오전 희망.', first:'플레이스 유입', region:'삼천동'},
+    {date:'2026-12-11', name:'이O아', channel:'네이버 플레이스', topic:'앞머리 펌 견적', owner:'김석진', status:'talk', value:22, memo:'가격 문의 후 예약 가능 시간 확인 중.', first:'플레이스 유입', region:'효자동'},
+    {date:'2026-12-10', name:'박O수', channel:'네이버 플레이스', topic:'남성 커트 + 스타일링', owner:'정영이', status:'done', value:15, memo:'12/13 예약 확정. 첫 방문.', first:'플레이스 유입', region:'삼천동'},
+    {date:'2026-12-10', name:'최O희', channel:'유튜브 쇼츠', topic:'긴 머리 볼륨매직', owner:'김석진', status:'new',  value:45, memo:'쇼츠 댓글 → 상담 폼 접수. 사진 전달받음.', first:'숏폼 유입', region:'전주시'},
+    {date:'2026-12-09', name:'정O민', channel:'카카오톡', topic:'단체(웨딩) 헤어 문의', owner:'정영이', status:'talk', value:120, memo:'12/20 예식. 신부·혼주 4인 견적 요청.', first:'기존 고객 소개', region:'완산구'},
+    {date:'2026-12-09', name:'한O영', channel:'인스타 릴스', topic:'레이어드 컷 상담', owner:'김석진', status:'done', value:18, memo:'당일 방문 완료. 다음 달 펌 예약 안내.', first:'숏폼 유입', region:'삼천동'},
+    {date:'2026-12-08', name:'오O라', channel:'네이버 플레이스', topic:'리뷰 이벤트 문의', owner:'김석진', status:'hold', value:0,  memo:'리뷰 작성 후 쿠폰 사용 문의. 재방문 시 적용.', first:'플레이스 유입', region:'평화동'},
+    {date:'2026-12-07', name:'서O준', channel:'유튜브 쇼츠', topic:'탈색 후 염색 가능 여부', owner:'김석진', status:'talk', value:32, memo:'모발 상태 사진 확인 중. 시술 2회 예상.', first:'숏폼 유입', region:'전주시'},
+    {date:'2026-12-06', name:'강O나', channel:'네이버 플레이스', topic:'신생아 첫머리 컷', owner:'정영이', status:'done', value:12, memo:'12/7 방문 완료. 사진 촬영 동의.', first:'플레이스 유입', region:'효자동'},
+    {date:'2026-12-05', name:'윤O석', channel:'카카오톡', topic:'정기 커트 예약 변경', owner:'정영이', status:'done', value:9,  memo:'기존 고객. 12/8로 일정 변경 처리.', first:'기존 고객', region:'삼천동'},
+    {date:'2026-12-04', name:'임O정', channel:'인스타 릴스', topic:'붙임머리 상담', owner:'김석진', status:'new',  value:95, memo:'릴스 DM. 길이·컬러 옵션 안내 발송.', first:'숏폼 유입', region:'완산구'},
+    {date:'2026-12-03', name:'조O빈', channel:'네이버 플레이스', topic:'커트 + 두피관리', owner:'김석진', status:'talk', value:26, memo:'가격표 확인 후 재문의 예정.', first:'플레이스 유입', region:'삼천동'},
+    {date:'2026-12-02', name:'백O현', channel:'지도 앱', topic:'주차 가능 여부 문의', owner:'정영이', status:'hold', value:0,  memo:'주차 안내 후 상담 종료.', first:'지도 유입', region:'전주시'},
+    {date:'2026-12-01', name:'문O경', channel:'유튜브 쇼츠', topic:'웨이브펌 유지 기간', owner:'김석진', status:'done', value:28, memo:'12/2 시술 완료. 관리 방법 안내 발송.', first:'숏폼 유입', region:'효자동'}
+  ];
+
+  var STATUS = {new:{t:'신규',c:'new'}, talk:{t:'상담중',c:'talk'}, done:{t:'계약',c:'done'}, hold:{t:'보류',c:'hold'}};
+  var CH_COLOR = {'네이버 플레이스':'#2FD3A4','인스타 릴스':'#8B7CF6','유튜브 쇼츠':'#F26D7D','카카오톡':'#E8A33D','지도 앱':'#5B8DEF'};
+
+  function won(n){ return n.toLocaleString('ko-KR'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function slice(arr){ return arr.slice(arr.length - RANGE); }
+
+  // ── 공통 SVG 헬퍼 ────────────────────────────────────────
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent){
+    var e = document.createElementNS(NS, tag);
+    for(var k in attrs){ if(attrs[k] !== null && attrs[k] !== undefined) e.setAttribute(k, attrs[k]); }
+    if(parent) parent.appendChild(e);
+    return e;
+  }
+  function textEl(parent, x, y, str, cls, anchor){
+    var t = el('text', {x:x, y:y, class:cls||'axis', 'text-anchor':anchor||'middle'}, parent);
+    t.textContent = str; return t;
+  }
+
+  // ── 플레이스 순위 차트 ───────────────────────────────────
+  var rankState = {kw:0};
+  function drawRank(){
+    var svg = document.getElementById('chartRank');
+    svg.innerHTML = '';
+    var W = 720, H = 268, L = 44, R = 18, T = 14, B = 30;
+    var labels = slice(RANK.labels);
+    var series = RANK.series.map(function(s){ return {name:s.name, color:s.color, data:slice(s.data)}; });
+    var maxV = 0; series.forEach(function(s){ s.data.forEach(function(v){ if(v>maxV) maxV=v; }); });
+    var maxRank = Math.ceil(maxV/5)*5;
+    var iw = W - L - R, ih = H - T - B;
+    var n = labels.length;
+    var xAt = function(i){ return L + (n === 1 ? iw/2 : iw * i / (n-1)); };
+    var yAt = function(v){ return T + ih * (v-1) / (maxRank-1); };
+
+    // 그리드 & y축 (순위)
+    for(var g=1; g<=maxRank; g+=5){
+      var y = yAt(g);
+      el('line', {x1:L, y1:y, x2:W-R, y2:y, class:'grid-line'}, svg);
+      textEl(svg, L-10, y+3.5, g+'위', 'axis', 'end');
+    }
+    labels.forEach(function(m,i){
+      textEl(svg, xAt(i), H-8, m, 'axis', 'middle');
+    });
+
+    // 보조 시리즈 (회색)
+    series.forEach(function(s, si){
+      if(si === rankState.kw) return;
+      var d = s.data.map(function(v,i){ return (i?'L':'M') + xAt(i).toFixed(1) + ' ' + yAt(v).toFixed(1); }).join(' ');
+      el('path', {d:d, fill:'none', stroke:'#C9DCE4', 'stroke-width':2, 'stroke-dasharray':'5 5', 'stroke-linecap':'round', 'stroke-linejoin':'round'}, svg);
+    });
+
+    // 선택 시리즈
+    var s = series[rankState.kw];
+    var pts = s.data.map(function(v,i){ return [xAt(i), yAt(v)]; });
+    var area = 'M' + pts[0][0] + ' ' + (T+ih) + ' ' + pts.map(function(p){return 'L'+p[0]+' '+p[1];}).join(' ') + ' L' + pts[n-1][0] + ' ' + (T+ih) + ' Z';
+    var gid = 'grad-rank';
+    var defs = el('defs', {}, svg);
+    var lg = el('linearGradient', {id:gid, x1:0, y1:0, x2:0, y2:1}, defs);
+    el('stop', {offset:'0%', 'stop-color':s.color, 'stop-opacity':0.22}, lg);
+    el('stop', {offset:'100%', 'stop-color':s.color, 'stop-opacity':0.01}, lg);
+    el('path', {d:area, fill:'url(#'+gid+')', stroke:'none'}, svg);
+    var line = pts.map(function(p,i){ return (i?'L':'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+    el('path', {d:line, fill:'none', stroke:s.color, 'stroke-width':3, 'stroke-linecap':'round', 'stroke-linejoin':'round'}, svg);
+    pts.forEach(function(p){
+      el('circle', {cx:p[0], cy:p[1], r:3.4, fill:'#fff', stroke:s.color, 'stroke-width':2.4}, svg);
+    });
+    // 마지막 값 강조
+    var last = pts[n-1];
+    el('circle', {cx:last[0], cy:last[1], r:7, fill:s.color, 'fill-opacity':0.16}, svg);
+    var lbl = el('g', {}, svg);
+    var bw = 54;
+    el('rect', {x:last[0]-bw/2, y:last[1]-26, width:bw, height:19, rx:6, fill:'#0B2233'}, lbl);
+    textEl(lbl, last[0], last[1]-12.4, s.data[n-1]+'위', 'axis', 'middle').setAttribute('fill','#fff');
+
+    // 호버
+    var hover = el('g', {}, svg);
+    var hline = el('line', {x1:0, y1:T, x2:0, y2:T+ih, stroke:'#B9CBD4', 'stroke-width':1, 'stroke-dasharray':'3 3', opacity:0}, hover);
+    var dot = el('circle', {cx:0, cy:0, r:5, fill:'#fff', stroke:s.color, 'stroke-width':2.6, opacity:0}, hover);
+    var overlay = el('rect', {x:L, y:T, width:iw, height:ih, fill:'transparent'}, svg);
+    var tip = document.getElementById('tipRank');
+    overlay.addEventListener('mousemove', function(e){
+      var box = svg.getBoundingClientRect();
+      var px = (e.clientX - box.left) / box.width * W;
+      var idx = Math.round((px - L) / (iw / Math.max(n-1,1)));
+      idx = Math.max(0, Math.min(n-1, idx));
+      var x = xAt(idx), y = yAt(s.data[idx]);
+      hline.setAttribute('x1', x); hline.setAttribute('x2', x); hline.setAttribute('opacity', 1);
+      dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('opacity', 1);
+      tip.style.opacity = 1;
+      tip.style.left = (x / W * 100) + '%';
+      tip.style.top = (y / H * 100) + '%';
+      tip.innerHTML = '<b>2026년 ' + labels[idx] + ' · ' + s.name + '</b><div class="row"><i style="background:'+s.color+'"></i><span>'+s.data[idx]+'위</span></div>';
+    });
+    overlay.addEventListener('mouseleave', function(){
+      hline.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); tip.style.opacity = 0;
+    });
+  }
+
+  // ── 리뷰 추이 차트 ───────────────────────────────────────
+  function drawReview(){
+    var svg = document.getElementById('chartReview');
+    svg.innerHTML = '';
+    var W = 470, H = 268, L = 36, R = 42, T = 14, B = 30;
+    var labels = slice(REVIEW.labels);
+    var fresh = slice(REVIEW.fresh);
+    var n = labels.length;
+    var baseOffset = REVIEW.fresh.slice(0, REVIEW.fresh.length - n).reduce(function(a,b){return a+b;}, 0);
+    var cum = [], run = REVIEW.base + baseOffset;
+    fresh.forEach(function(v){ run += v; cum.push(run); });
+    var maxF = Math.max.apply(null, fresh) * 1.25;
+    var maxC = Math.max.apply(null, cum) * 1.12;
+    var minC = Math.min.apply(null, cum) * 0.86;
+    var iw = W - L - R, ih = H - T - B;
+    var bw = Math.min(18, iw / n * 0.56);
+    var xAt = function(i){ return L + iw * (i + 0.5) / n; };
+
+    for(var g=0; g<=4; g++){
+      var y = T + ih * g / 4;
+      el('line', {x1:L, y1:y, x2:W-R, y2:y, class:'grid-line'}, svg);
+      textEl(svg, L-8, y+3.5, Math.round(maxF * (1 - g/4)), 'axis', 'end');
+    }
+    labels.forEach(function(m,i){ textEl(svg, xAt(i), H-8, m, 'axis', 'middle'); });
+
+    fresh.forEach(function(v,i){
+      var h = ih * v / maxF;
+      var bar = el('rect', {x:xAt(i)-bw/2, y:T+ih-h, width:bw, height:Math.max(h,1.5), rx:4, fill:'#12334A'}, svg);
+      bar.setAttribute('opacity', i === n-1 ? 1 : 0.82);
+    });
+
+    var pts = cum.map(function(v,i){ return [xAt(i), T + ih - ih*(v-minC)/(maxC-minC)]; });
+    var d = pts.map(function(p,i){ return (i?'L':'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+    el('path', {d:d, fill:'none', stroke:'#2FD3A4', 'stroke-width':2.6, 'stroke-linecap':'round', 'stroke-linejoin':'round'}, svg);
+    pts.forEach(function(p){ el('circle', {cx:p[0], cy:p[1], r:2.8, fill:'#fff', stroke:'#2FD3A4', 'stroke-width':2}, svg); });
+
+    var overlay = el('rect', {x:L, y:T, width:iw, height:ih, fill:'transparent'}, svg);
+    var tip = document.getElementById('tipReview');
+    var vline = el('line', {x1:0, y1:T, x2:0, y2:T+ih, stroke:'#B9CBD4', 'stroke-width':1, 'stroke-dasharray':'3 3', opacity:0}, svg);
+    overlay.addEventListener('mousemove', function(e){
+      var box = svg.getBoundingClientRect();
+      var px = (e.clientX - box.left) / box.width * W;
+      var idx = Math.floor((px - L) / (iw / n));
+      idx = Math.max(0, Math.min(n-1, idx));
+      var x = xAt(idx);
+      vline.setAttribute('x1', x); vline.setAttribute('x2', x); vline.setAttribute('opacity', 1);
+      tip.style.opacity = 1;
+      tip.style.left = (x / W * 100) + '%';
+      tip.style.top = (pts[idx][1] / H * 100) + '%';
+      tip.innerHTML = '<b>2026년 ' + labels[idx] + '</b><div class="row"><i style="background:#12334A"></i><span>신규 '+fresh[idx]+'건</span></div><div class="row"><i style="background:#2FD3A4"></i><span>누적 '+won(cum[idx])+'건</span></div>';
+    });
+    overlay.addEventListener('mouseleave', function(){ vline.setAttribute('opacity',0); tip.style.opacity = 0; });
+  }
+
+  // ── 숏폼 차트 ────────────────────────────────────────────
+  var shortsOn = [true, true, true];
+  function drawShorts(){
+    var svg = document.getElementById('chartShorts');
+    svg.innerHTML = '';
+    var W = 1020, H = 250, L = 46, R = 16, T = 12, B = 30;
+    var labels = slice(SHORTS.labels);
+    var n = labels.length;
+    var series = SHORTS.series.filter(function(s,i){ return shortsOn[i]; });
+    if(!series.length){ textEl(svg, W/2, H/2, '표시할 채널을 하나 이상 선택하세요.', 'axis', 'middle'); return; }
+    var totals = labels.map(function(_, i){ return series.reduce(function(a,s){ return a + s.data[s.data.length-n+i]; }, 0); });
+    var maxT = Math.max.apply(null, totals) * 1.18;
+    var iw = W - L - R, ih = H - T - B;
+    var slot = iw / n, bw = Math.min(30, slot * 0.52);
+
+    for(var g=0; g<=4; g++){
+      var y = T + ih * g / 4;
+      el('line', {x1:L, y1:y, x2:W-R, y2:y, class:'grid-line'}, svg);
+      var val = maxT * (1 - g/4);
+      textEl(svg, L-8, y+3.5, (val/10000).toFixed(1)+'만', 'axis', 'end');
+    }
+    labels.forEach(function(m,i){ textEl(svg, L + slot*(i+0.5), H-8, m, 'axis', 'middle'); });
+
+    labels.forEach(function(_, i){
+      var x = L + slot*(i+0.5) - bw/2, cur = T + ih;
+      series.forEach(function(s, si){
+        var v = s.data[s.data.length-n+i];
+        var h = ih * v / maxT;
+        var r = el('rect', {x:x, y:cur-h, width:bw, height:Math.max(h-0.5,1), rx:3, fill:s.color}, svg);
+        r.setAttribute('opacity', i === n-1 ? 1 : 0.88);
+        cur -= h;
+      });
+    });
+
+    var overlay = el('rect', {x:L, y:T, width:iw, height:ih, fill:'transparent'}, svg);
+    var tip = document.getElementById('tipShorts');
+    var hl = el('rect', {x:0, y:T, width:slot, height:ih, fill:'#0B2233', opacity:0}, svg);
+    overlay.addEventListener('mousemove', function(e){
+      var box = svg.getBoundingClientRect();
+      var px = (e.clientX - box.left) / box.width * W;
+      var idx = Math.max(0, Math.min(n-1, Math.floor((px - L) / slot)));
+      var cx = L + slot*(idx+0.5);
+      hl.setAttribute('x', L + slot*idx); hl.setAttribute('opacity', 0.035);
+      tip.style.opacity = 1;
+      tip.style.left = (cx / W * 100) + '%';
+      tip.style.top = ((T + ih*0.35) / H * 100) + '%';
+      var rows = series.map(function(s){
+        var v2 = s.data[s.data.length-n+idx];
+        return '<div class="row"><i style="background:'+s.color+'"></i><span>'+s.name+' '+won(v2)+'</span></div>';
+      }).join('');
+      var tot = series.reduce(function(a,s){ return a + s.data[s.data.length-n+idx]; }, 0);
+      tip.innerHTML = '<b>2026년 ' + labels[idx] + ' · 합계 ' + won(tot) + '회</b>' + rows;
+    });
+    overlay.addEventListener('mouseleave', function(){ hl.setAttribute('opacity',0); tip.style.opacity = 0; });
+  }
+
+  // ── 스파크라인 ───────────────────────────────────────────
+  function spark(id, data, color){
+    var svg = document.getElementById(id);
+    if(!svg) return;
+    svg.innerHTML = '';
+    var W = 112, H = 44, pad = 3;
+    var min = Math.min.apply(null, data), max = Math.max.apply(null, data);
+    var pts = data.map(function(v,i){
+      return [pad + (W-2*pad) * i / (data.length-1), pad + (H-2*pad) * (1 - (v-min)/((max-min)||1))];
+    });
+    var d = pts.map(function(p,i){ return (i?'L':'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+    var defs = el('defs', {}, svg);
+    var g = el('linearGradient', {id:'sp-'+id, x1:0, y1:0, x2:0, y2:1}, defs);
+    el('stop', {offset:'0%', 'stop-color':color, 'stop-opacity':0.20}, g);
+    el('stop', {offset:'100%', 'stop-color':color, 'stop-opacity':0}, g);
+    el('path', {d:'M'+pts[0][0]+' '+(H)+' '+d.replace('M','L')+' L'+pts[pts.length-1][0]+' '+H+' Z', fill:'url(#sp-'+id+')'}, svg);
+    el('path', {d:d, fill:'none', stroke:color, 'stroke-width':2, 'stroke-linecap':'round'}, svg);
+  }
+
+  // ── 표 ───────────────────────────────────────────────────
+  var tableState = {status:'all', q:'', sort:'date', dir:'desc', open:null};
+  function filtered(){
+    return LEADS.filter(function(r){
+      if(tableState.status !== 'all' && r.status !== tableState.status) return false;
+      if(tableState.q){
+        var q = tableState.q.toLowerCase();
+        var hay = (r.name + r.topic + r.channel + r.memo + r.owner + r.first + r.region).toLowerCase();
+        if(hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    }).sort(function(a,b){
+      var k = tableState.sort, av = a[k], bv = b[k];
+      if(k === 'value'){ av = +av; bv = +bv; }
+      var res = av > bv ? 1 : (av < bv ? -1 : 0);
+      return tableState.dir === 'asc' ? res : -res;
+    });
+  }
+  function renderTable(){
+    var rows = filtered();
+    var body = document.getElementById('leadBody');
+    body.innerHTML = '';
+    if(!rows.length){
+      body.innerHTML = '<tr><td colspan="7"><div class="empty">조건에 맞는 상담이 없습니다. 검색어나 상태 필터를 바꿔 보세요.</div></td></tr>';
+    }
+    var sum = 0;
+    rows.forEach(function(r){
+      sum += r.value;
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>'+r.date.slice(5).replace('-','.')+'</td>'+
+        '<td><div class="who"><span class="av">'+esc(r.name.charAt(0))+'</span>'+esc(r.name)+'</div></td>'+
+        '<td><span class="ch-src"><i style="background:'+(CH_COLOR[r.channel]||'#93A6B0')+'"></i>'+esc(r.channel)+'</span></td>'+
+        '<td>'+esc(r.topic)+'</td>'+
+        '<td>'+esc(r.owner)+'</td>'+
+        '<td><span class="st '+STATUS[r.status].c+'"><i></i>'+STATUS[r.status].t+'</span></td>'+
+        '<td class="money">'+(r.value ? won(r.value)+'만' : '—')+'</td>';
+      tr.addEventListener('click', function(){
+        var isOpen = tr.classList.contains('open');
+        body.querySelectorAll('tr.open').forEach(function(x){ x.classList.remove('open'); });
+        body.querySelectorAll('tr.detail').forEach(function(x){ x.remove(); });
+        if(isOpen) return;
+        tr.classList.add('open');
+        var dr = document.createElement('tr');
+        dr.className = 'detail';
+        dr.innerHTML = '<td colspan="7"><div class="inner">'+
+          '<div><div class="k">최초 유입</div><div class="val">'+esc(r.first)+'</div></div>'+
+          '<div><div class="k">지역</div><div class="val">'+esc(r.region)+'</div></div>'+
+          '<div><div class="k">상담 메모</div><div class="val">'+esc(r.memo)+'</div></div>'+
+          '<div><div class="k">다음 할 일</div><div class="val">'+(r.status==='new'?'24시간 내 1차 응대':(r.status==='talk'?'예약 가능 시간 확정':(r.status==='done'?'방문 후 리뷰 요청':'보류 사유 확인')))+'</div></div>'+
+          '</div></td>';
+        tr.after(dr);
+      });
+      body.appendChild(tr);
+    });
+    document.getElementById('tableCount').textContent = rows.length + '건';
+    document.getElementById('sumValue').textContent = '합계 ' + won(sum) + '만 원 (예시)';
+    document.getElementById('navLeadCount').textContent = LEADS.filter(function(r){return r.status==='new';}).length + LEADS.filter(function(r){return r.status==='talk';}).length;
+    document.querySelectorAll('#leadTable thead th').forEach(function(th){
+      th.classList.toggle('sorted', th.dataset.sort === tableState.sort);
+      var ar = th.querySelector('.ar');
+      if(ar) ar.textContent = th.dataset.sort === tableState.sort ? (tableState.dir === 'asc' ? '▲' : '▼') : '▼';
+    });
+  }
+
+  // ── 이벤트 ───────────────────────────────────────────────
+  document.getElementById('rangeSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    RANGE = +b.dataset.r;
+    document.getElementById('rangeLabel').textContent = '최근 ' + RANGE + '개월';
+    drawRank(); drawReview(); drawShorts();
+  });
+
+  document.getElementById('kwChips').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    rankState.kw = +b.dataset.k;
+    drawRank();
+  });
+
+  document.getElementById('channelChips').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    var i = +b.dataset.c;
+    if(shortsOn.filter(Boolean).length === 1 && shortsOn[i]) return;
+    shortsOn[i] = !shortsOn[i];
+    b.classList.toggle('on', shortsOn[i]);
+    renderShortsLegend();
+    drawShorts();
+  });
+
+  document.getElementById('statusChips').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    tableState.status = b.dataset.s;
+    renderTable();
+  });
+
+  document.getElementById('q').addEventListener('input', function(){
+    tableState.q = this.value.trim();
+    renderTable();
+  });
+
+  document.querySelectorAll('#leadTable thead th').forEach(function(th){
+    th.addEventListener('click', function(){
+      var k = th.dataset.sort;
+      if(tableState.sort === k){ tableState.dir = tableState.dir === 'asc' ? 'desc' : 'asc'; }
+      else { tableState.sort = k; tableState.dir = (k === 'value' || k === 'date') ? 'desc' : 'asc'; }
+      renderTable();
+    });
+  });
+
+  var toast = document.getElementById('toast'), tTimer;
+  document.getElementById('toastBtn').addEventListener('click', function(){
+    toast.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  });
+
+  function renderShortsLegend(){
+    var box = document.getElementById('shortsLegend');
+    box.innerHTML = SHORTS.series.map(function(s,i){
+      return '<span style="opacity:'+(shortsOn[i]?1:.38)+'"><i style="background:'+s.color+'"></i>'+s.name+'</span>';
+    }).join('') + '<span style="color:#93A6B0">· 막대는 채널별로 쌓입니다</span>';
+  }
+
+  // ── 초기 ─────────────────────────────────────────────────
+  drawRank(); drawReview(); drawShorts(); renderShortsLegend(); renderTable();
+  spark('spark1', [21,20,19,17,16,14,12,10,9,7,5,4].map(function(v){return 30-v;}), '#2FD3A4');
+  spark('spark2', REVIEW.fresh, '#12334A');
+  spark('spark3', SHORTS.labels.map(function(_,i){
+    return SHORTS.series.reduce(function(a,s){ return a + s.data[i]; }, 0);
+  }), '#8B7CF6');
+  spark('spark4', [4,5,6,7,9,8,11,10,12,13,11,14], '#E8A33D');
+
+  window.addEventListener('resize', function(){
+    // viewBox 기반이라 리사이즈 시 재계산 불필요. 툴팁 위치만 자연히 따라간다.
+  });
+})();
+</script>
+</body>
+</html>
