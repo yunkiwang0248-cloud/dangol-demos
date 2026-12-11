@@ -25,6 +25,14 @@ git -c user.name="$OWNER" -c user.email="$OWNER@users.noreply.github.com" \
 git branch -M "$BRANCH"
 git remote remove origin 2>/dev/null || true
 git remote add origin "https://github.com/$OWNER/$REPO.git"
+
+# 저장소를 만들 때 README를 체크했다면 원격에 커밋이 있다 → 합친 뒤 푸시한다(우리 파일 우선).
+if git fetch -q origin "$BRANCH" 2>/dev/null; then
+  echo "   원격 $BRANCH 에 기존 커밋이 있어 병합합니다"
+  git -c user.name="$OWNER" -c user.email="$OWNER@users.noreply.github.com" \
+    merge --no-edit --allow-unrelated-histories -X ours "origin/$BRANCH" \
+    || { echo "!! 병합 실패 — 원격 내용을 확인하세요"; exit 3; }
+fi
 git push -u origin "$BRANCH"
 
 echo "== 3) GitHub Pages 활성화"
