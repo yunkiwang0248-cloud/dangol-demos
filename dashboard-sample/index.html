@@ -239,7 +239,7 @@
 
 <div class="sample-bar">
   <span class="tag"><span class="dot"></span>SAMPLE</span>
-  <b>예시 시연용 샘플 대시보드 · 도입 시 제공 화면 예시</b>
+  <b>예시 시연용 샘플 대시보드 (도입 시 제공 화면 예시)</b>
   <span class="sm">· 표시된 모든 수치는 예시값이며 실제 매장 실적이 아닙니다</span>
 </div>
 
@@ -331,27 +331,27 @@
     <!-- KPI -->
     <section class="kpis">
       <div class="kpi">
-        <div class="h">플레이스 평균 순위 <span class="m">예시</span></div>
-        <div class="v"><b id="kpiRank">4.7</b><span class="u">위</span></div>
-        <div class="d"><span class="pill-up">▲ 12.3</span> 12개월 전 대비</div>
+        <div class="h">플레이스 순위 <span class="m">예시</span></div>
+        <div class="v"><b id="kpiRank">4</b><span class="u">위</span></div>
+        <div class="d"><span class="pill-up" id="dRank">▲ 17</span><span id="nRank">삼천동 미용실 · 12개월 전 21위</span></div>
         <svg class="spark" id="spark1" viewBox="0 0 112 44" preserveAspectRatio="none"></svg>
       </div>
       <div class="kpi">
         <div class="h">이번 달 신규 리뷰 <span class="m">예시</span></div>
         <div class="v"><b id="kpiReview">21</b><span class="u">건</span></div>
-        <div class="d"><span class="pill-up">▲ 16.7%</span> 지난달 18건</div>
+        <div class="d"><span class="pill-up" id="dReview">▲ 16.7%</span><span id="nReview">지난달 18건</span></div>
         <svg class="spark" id="spark2" viewBox="0 0 112 44" preserveAspectRatio="none"></svg>
       </div>
       <div class="kpi">
         <div class="h">월간 숏폼 조회수 <span class="m">예시</span></div>
-        <div class="v"><b id="kpiView">4.9</b><span class="u">만회</span></div>
-        <div class="d"><span class="pill-up">▲ 34.2%</span> 3개 채널 합계</div>
+        <div class="v"><b id="kpiView">4.3</b><span class="u">만회</span></div>
+        <div class="d"><span class="pill-up" id="dView">▲ 17.7%</span><span id="nView">3개 채널 합계</span></div>
         <svg class="spark" id="spark3" viewBox="0 0 112 44" preserveAspectRatio="none"></svg>
       </div>
       <div class="kpi">
         <div class="h">상담 DB 유입 <span class="m">예시</span></div>
         <div class="v"><b id="kpiLead">14</b><span class="u">건</span></div>
-        <div class="d"><span class="pill-up">▲ 4건</span> 이번 달 · 계약 3건</div>
+        <div class="d"><span class="pill-up" id="dLead">▲ 4건</span><span id="nLead">이번 달 · 계약 5건</span></div>
         <svg class="spark" id="spark4" viewBox="0 0 112 44" preserveAspectRatio="none"></svg>
       </div>
     </section>
@@ -546,6 +546,12 @@
   var CH_COLOR = {'네이버 플레이스':'#2FD3A4','인스타 릴스':'#8B7CF6','유튜브 쇼츠':'#F26D7D','카카오톡':'#E8A33D','지도 앱':'#5B8DEF'};
 
   function won(n){ return n.toLocaleString('ko-KR'); }
+  function setPill(id, up, text){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.className = up ? 'pill-up' : 'pill-down';
+    el.textContent = text;
+  }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function slice(arr){ return arr.slice(arr.length - RANGE); }
 
@@ -631,6 +637,12 @@
     el('rect', {x:last[0]-bw/2, y:last[1]-26, width:bw, height:19, rx:6, fill:'#0B2233'}, lbl);
     textEl(lbl, last[0], last[1]-12.4, s.data[n-1]+'위', 'axis', 'middle').setAttribute('fill','#fff');
 
+    // KPI 동기화
+    var firstV = s.data[0], lastV = s.data[n-1];
+    document.getElementById('kpiRank').textContent = lastV;
+    setPill('dRank', firstV - lastV >= 0, (firstV - lastV >= 0 ? '▲ ' : '▼ ') + Math.abs(firstV - lastV));
+    document.getElementById('nRank').textContent = s.name + ' · ' + RANGE + '개월 전 ' + firstV + '위';
+
     // 호버
     var hover = el('g', {}, svg);
     var hline = el('line', {x1:0, y1:T, x2:0, y2:T+ih, stroke:'#B9CBD4', 'stroke-width':1, 'stroke-dasharray':'3 3', opacity:0}, hover);
@@ -694,6 +706,13 @@
     el('path', {d:d, fill:'none', stroke:'#2FD3A4', 'stroke-width':2.6, 'stroke-linecap':'round', 'stroke-linejoin':'round'}, svg);
     pts.forEach(function(p){ el('circle', {cx:p[0], cy:p[1], r:2.8, fill:'#fff', stroke:'#2FD3A4', 'stroke-width':2}, svg); });
 
+    // KPI 동기화
+    var lastF = fresh[n-1], prevF = fresh[n-2] || lastF;
+    var dpct = prevF ? ((lastF - prevF) / prevF * 100) : 0;
+    document.getElementById('kpiReview').textContent = lastF;
+    setPill('dReview', dpct >= 0, (dpct >= 0 ? '▲ ' : '▼ ') + Math.abs(dpct).toFixed(1) + '%');
+    document.getElementById('nReview').textContent = '지난달 ' + prevF + '건';
+
     var overlay = el('rect', {x:L, y:T, width:iw, height:ih, fill:'transparent'}, svg);
     var tip = document.getElementById('tipReview');
     var vline = el('line', {x1:0, y1:T, x2:0, y2:T+ih, stroke:'#B9CBD4', 'stroke-width':1, 'stroke-dasharray':'3 3', opacity:0}, svg);
@@ -748,6 +767,13 @@
         cur -= h;
       });
     });
+
+    // KPI 동기화
+    var tLast = totals[n-1], tPrev = totals[n-2] || tLast;
+    var vpct = tPrev ? ((tLast - tPrev) / tPrev * 100) : 0;
+    document.getElementById('kpiView').textContent = (tLast / 10000).toFixed(1);
+    setPill('dView', vpct >= 0, (vpct >= 0 ? '▲ ' : '▼ ') + Math.abs(vpct).toFixed(1) + '%');
+    document.getElementById('nView').textContent = series.length + '개 채널 합계';
 
     var overlay = el('rect', {x:L, y:T, width:iw, height:ih, fill:'transparent'}, svg);
     var tip = document.getElementById('tipShorts');
@@ -921,6 +947,12 @@
 
   // ── 초기 ─────────────────────────────────────────────────
   drawRank(); drawReview(); drawShorts(); renderShortsLegend(); renderTable();
+
+  var doneN = LEADS.filter(function(r){ return r.status === 'done'; }).length;
+  var newN = LEADS.filter(function(r){ return r.status === 'new'; }).length;
+  document.getElementById('kpiLead').textContent = LEADS.length;
+  setPill('dLead', true, '▲ ' + newN + '건');
+  document.getElementById('nLead').textContent = '이번 달 · 계약 ' + doneN + '건';
   spark('spark1', [21,20,19,17,16,14,12,10,9,7,5,4].map(function(v){return 30-v;}), '#2FD3A4');
   spark('spark2', REVIEW.fresh, '#12334A');
   spark('spark3', SHORTS.labels.map(function(_,i){
