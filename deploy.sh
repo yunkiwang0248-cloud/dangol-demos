@@ -40,7 +40,7 @@ gh api -X POST "repos/$OWNER/$REPO/pages" \
   -f 'source[branch]='"$BRANCH" -f 'source[path]=/' 2>/dev/null \
   || gh api -X PUT "repos/$OWNER/$REPO/pages" \
        -f 'source[branch]='"$BRANCH" -f 'source[path]=/' 2>/dev/null \
-  || echo "   (이미 활성화되어 있을 수 있음)"
+  || { echo "   !! API로 켜지 못했습니다. 저장소 → Settings → Pages → Source: Deploy from a branch →"; echo "      Branch: $BRANCH / (root) → Save 를 한 번 눌러 주세요(권한이 있는 사람만 가능)."; }
 gh api "repos/$OWNER/$REPO/pages" --jq '{status: .status, url: .html_url, source: .source}' || true
 
 echo "== 4) 빌드 대기"
