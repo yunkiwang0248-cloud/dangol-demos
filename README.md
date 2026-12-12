@@ -10,6 +10,7 @@
 | `/check/` | 1분 자가진단 랜딩 | https://dangol-check.netlify.app |
 | `/demo/` | 단골커넥트 상담 접수 데모 | https://dangolconnect-demo.netlify.app |
 | `/seller/` | 당근 판매자 1기 판매보고 데모 | https://danggeun-seller-1gi.netlify.app |
+| `/market-seller/` | **마켓셀러 주문·송장·품절·일일정산 자동화 데모** (쿠팡·스마트스토어·지마켓·옥션·11번가) | — (직접 제작) |
 | `/db/tax/` | 법인 세무·경정청구 DB | https://dangol-tax-db.netlify.app |
 | `/db/policy/` | 정책자금·정부지원금 진단 DB | https://boisterous-marigold-14d555.netlify.app |
 | `/db/rent/` | 장기렌트·리스 견적 DB | https://incomparable-bienenstitch-c63c5c.netlify.app |
@@ -27,6 +28,7 @@
 | 1분 자가진단 랜딩 | https://yunkiwang0248-cloud.github.io/dangol-demos/check/ |
 | 단골커넥트 상담 데모 | https://yunkiwang0248-cloud.github.io/dangol-demos/demo/ |
 | 당근셀러 판매보고 | https://yunkiwang0248-cloud.github.io/dangol-demos/seller/ |
+| 마켓셀러 주문·송장·정산 | https://yunkiwang0248-cloud.github.io/dangol-demos/market-seller/ |
 | 법인 세무·경정청구 DB | https://yunkiwang0248-cloud.github.io/dangol-demos/db/tax/ |
 | 정책자금 진단 DB | https://yunkiwang0248-cloud.github.io/dangol-demos/db/policy/ |
 | 장기렌트 견적 DB | https://yunkiwang0248-cloud.github.io/dangol-demos/db/rent/ |

@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마켓 셀러 주문·송장·품절·일일정산 자동화 (예시) | 이엔컴퍼니</title>
+<meta name="description" content="쿠팡·스마트스토어·지마켓·옥션·11번가 셀러를 위한 주문 수집 → 송장 일괄 등록 → 품절 알림 → 일일 순수익 정산 자동화 화면의 예시 시연입니다. 표시된 수치는 모두 예시값입니다.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B2233">
+<link rel="icon" href="../company/favicon-64.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#0B2233; --navy2:#12334A; --ink:#0F2430; --body:#41565F; --muted:#7A8D97;
+    --mint:#2FD3A4; --mint-d:#0E9A72; --mint-s:#E8F7F2; --mint-line:#BFEBDD;
+    --blue:#5B8DEF; --blue-s:#EAF1FF; --amber:#E8A33D; --amber-s:#FDF4E6;
+    --rose:#E2576B; --rose-s:#FDEDF0;
+    --line:#E4EBEF; --line2:#F0F5F7; --bg:#F6FAFA; --card:#FFFFFF;
+    --r:16px; --r-sm:10px;
+    --sh:0 1px 2px rgba(11,34,51,.04), 0 10px 26px rgba(11,34,51,.055);
+    --sh-lg:0 2px 6px rgba(11,34,51,.05), 0 22px 48px rgba(11,34,51,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--body);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-size:14.5px; line-height:1.6; letter-spacing:-.01em; word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .mono{font-variant-numeric:tabular-nums; letter-spacing:0}
+
+  /* ── 샘플 배너 ───────────────────────────── */
+  .sample-bar{
+    position:sticky; top:0; z-index:60;
+    display:flex; align-items:center; gap:10px; justify-content:center; flex-wrap:wrap;
+    padding:9px 18px; background:linear-gradient(90deg,#0B2233,#123C58 60%,#0E9A72);
+    color:#fff; font-size:12.8px;
+  }
+  .sample-bar b{font-weight:700}
+  .sample-bar .tag{
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(47,211,164,.16); border:1px solid rgba(47,211,164,.5);
+    color:#B6F5E2; padding:2px 9px; border-radius:999px; font-size:11.5px; font-weight:700;
+  }
+  .sample-bar .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(47,211,164,.25)}
+  .sample-bar .sm{opacity:.8; font-size:11.8px}
+
+  /* ── 레이아웃 ─────────────────────────────── */
+  .app{display:grid; grid-template-columns:240px minmax(0,1fr); min-height:calc(100vh - 40px)}
+  .side{
+    background:#fff; border-right:1px solid var(--line);
+    padding:22px 15px 26px; position:sticky; top:40px; height:calc(100vh - 40px);
+    display:flex; flex-direction:column; gap:18px; overflow:auto;
+  }
+  .brand{display:flex; align-items:center; gap:10px; padding:0 6px}
+  .brand img{width:34px;height:34px;border-radius:9px;object-fit:contain;background:#fff}
+  .brand .t1{font-weight:800;color:var(--navy);font-size:14.5px;line-height:1.25}
+  .brand .t2{font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+  .store{display:flex; gap:9px; align-items:center; padding:10px; border:1px solid var(--line); border-radius:12px; background:#FBFDFE}
+  .store .av{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#12334A,#0E9A72);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+  .store .n{font-weight:700;color:var(--ink);font-size:12.6px;line-height:1.3}
+  .store .s{font-size:10.8px;color:var(--muted)}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav .lbl{font-size:10.5px;color:var(--muted);letter-spacing:.1em;font-weight:700;padding:0 10px 6px}
+  .nav a{display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:10px; color:#3C5260; font-size:13px; font-weight:600; transition:.15s}
+  .nav a:hover{background:#F2F7F9; color:var(--navy)}
+  .nav a.on{background:var(--navy); color:#fff; box-shadow:0 6px 16px rgba(11,34,51,.18)}
+  .nav a .no{
+    width:19px;height:19px;border-radius:6px;background:#F1F5F7;color:#5C7280;flex:none;
+    display:grid;place-items:center;font-size:10.5px;font-weight:800
+  }
+  .nav a.on .no{background:rgba(47,211,164,.22);color:#B6F5E2}
+  .nav .badge{margin-left:auto;background:var(--mint-s);color:var(--mint-d);font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px}
+  .nav a.on .badge{background:rgba(255,255,255,.14);color:#fff}
+  .chbox{border-top:1px dashed var(--line); padding-top:12px}
+  .chbox .lbl{font-size:10.5px; color:var(--muted); letter-spacing:.1em; font-weight:700; padding:0 4px 7px}
+  .chl{display:flex; align-items:center; gap:8px; padding:4px 4px; font-size:11.8px; color:#4C626E; font-weight:650}
+  .chl i{width:7px;height:7px;border-radius:50%;flex:none}
+  .chl .s{margin-left:auto; font-size:10.5px; color:var(--mint-d); font-weight:800}
+  .chl .s.off{color:#9AAEB8}
+  .side .note{margin-top:auto; font-size:11px; color:var(--muted); line-height:1.55; border-top:1px dashed var(--line); padding-top:14px}
+  .side .note b{color:#4C626E}
+
+  main{padding:16px 26px 40px; min-width:0}
+
+  /* ── 상단 ─────────────────────────────────── */
+  .topbar{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:14px; flex-wrap:wrap}
+  .topbar h1{margin:0; font-size:22px; letter-spacing:-.03em; color:var(--navy); font-weight:800}
+  .topbar .sub{font-size:12.6px; color:var(--muted); margin-top:5px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .topbar .sub .live{display:inline-flex;align-items:center;gap:5px;color:var(--mint-d);font-weight:700}
+  .topbar .sub .live i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:block;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+  .tools{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .btn{
+    display:inline-flex; align-items:center; gap:7px; background:#fff; border:1px solid var(--line);
+    padding:9px 14px; border-radius:11px; font-size:12.8px; font-weight:700; color:#314855;
+    cursor:pointer; box-shadow:var(--sh); transition:.15s;
+  }
+  .btn:hover{border-color:#C9DAE2; transform:translateY(-1px)}
+  .btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+  .btn.primary{background:var(--navy); border-color:var(--navy); color:#fff}
+  .btn.primary:hover{background:#12334A}
+  .btn.mint{background:var(--mint-d); border-color:var(--mint-d); color:#fff}
+  .btn.mint:hover{background:#0C8763}
+  .btn svg{width:15px;height:15px;flex:none}
+
+  /* ── 흐름 스트립 ─────────────────────────── */
+  .flow{
+    display:flex; align-items:stretch; gap:8px; margin-bottom:14px;
+    background:#fff; border:1px solid var(--line); border-radius:var(--r);
+    padding:11px 12px; box-shadow:var(--sh); flex-wrap:wrap;
+  }
+  .flow .step{
+    flex:1 1 170px; display:flex; align-items:center; gap:10px; padding:8px 10px;
+    border-radius:12px; border:1px solid transparent; transition:.15s; min-width:0;
+  }
+  .flow .step:hover{background:#F7FBFC; border-color:var(--line)}
+  .flow .step .num{
+    width:24px;height:24px;border-radius:8px;flex:none;display:grid;place-items:center;
+    background:var(--mint-s); color:var(--mint-d); font-size:11.5px; font-weight:800;
+  }
+  .flow .step .tt{font-size:12.4px; font-weight:800; color:var(--navy); line-height:1.25}
+  .flow .step .vv{font-size:11.6px; color:var(--muted); font-weight:650; margin-top:1px}
+  .flow .step .vv b{color:var(--ink); font-weight:800}
+  .flow .arr{align-self:center; color:#C6D6DE; font-size:13px; font-weight:800}
+
+  /* ── KPI ──────────────────────────────────── */
+  .kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; margin-bottom:14px}
+  .kpi{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:15px 17px 13px; box-shadow:var(--sh); position:relative; overflow:hidden}
+  .kpi::after{content:"";position:absolute;left:0;top:0;height:3px;width:42px;background:var(--mint);border-radius:0 3px 3px 0;opacity:.9}
+  .kpi.warn::after{background:var(--amber)} .kpi.rose::after{background:var(--rose)} .kpi.navy::after{background:var(--navy)}
+  .kpi .h{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12.4px; color:var(--muted); font-weight:700}
+  .kpi .h .m{font-size:10px; font-weight:800; color:#9AAEB8; border:1px solid var(--line); border-radius:6px; padding:1px 5px; letter-spacing:.04em}
+  .kpi .v{display:flex; align-items:baseline; gap:5px; margin-top:9px}
+  .kpi .v b{font-size:26px; letter-spacing:-.04em; color:var(--navy); font-weight:800; line-height:1}
+  .kpi .v .u{font-size:12.4px; color:var(--muted); font-weight:700}
+  .kpi .d{margin-top:8px; font-size:11.8px; color:var(--muted); display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .pill-up{color:var(--mint-d); background:var(--mint-s); font-weight:800; padding:1.5px 7px; border-radius:7px}
+  .pill-warn{color:#B47818; background:var(--amber-s); font-weight:800; padding:1.5px 7px; border-radius:7px}
+  .pill-rose{color:#C0455A; background:var(--rose-s); font-weight:800; padding:1.5px 7px; border-radius:7px}
+
+  /* ── 카드 ─────────────────────────────────── */
+  .grid{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:14px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh); padding:16px 17px 14px; min-width:0; scroll-margin-top:60px}
+  .c7{grid-column:span 7} .c5{grid-column:span 5} .c12{grid-column:span 12}
+  .card .ch{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:2px}
+  .card h2{margin:0; font-size:14.8px; color:var(--navy); font-weight:800; letter-spacing:-.02em; display:flex; align-items:center; gap:8px}
+  .card h2 .step-no{width:20px;height:20px;border-radius:6px;background:var(--navy);color:#fff;font-size:11px;display:grid;place-items:center;font-weight:800;flex:none}
+  .card .cap{font-size:11.7px; color:var(--muted); margin-top:4px; line-height:1.6}
+  .card .ch .right{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+
+  .chipset{display:flex; gap:5px; flex-wrap:wrap}
+  .chip{border:1px solid var(--line); background:#fff; border-radius:8px; padding:5px 9px; font-size:11.6px; font-weight:700; color:#5C7280; cursor:pointer; transition:.15s; display:inline-flex; align-items:center; gap:5px}
+  .chip:hover{border-color:#C6D8E1}
+  .chip.on{background:var(--navy); border-color:var(--navy); color:#fff}
+  .chip.on .cnt{color:#B6F5E2}
+  .chip .cnt{font-size:10.5px; color:#9AAEB8; font-weight:800}
+
+  /* ── 표 ───────────────────────────────────── */
+  .tbl-tools{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:12px 0 10px}
+  .search{display:flex; align-items:center; gap:7px; background:#F7FAFB; border:1px solid var(--line); border-radius:10px; padding:8px 11px; min-width:190px; flex:1; max-width:280px}
+  .search input{border:0;background:transparent;outline:none;font-size:12.8px;width:100%;color:var(--ink);font-family:inherit}
+  .search svg{width:15px;height:15px;color:#96A9B3;flex:none}
+  .selinfo{font-size:12px; color:var(--muted); font-weight:650; margin-left:auto}
+  .selinfo b{color:var(--navy); font-weight:800}
+  .table-wrap{overflow:auto; border:1px solid var(--line); border-radius:12px; max-height:430px}
+  table{width:100%; border-collapse:collapse; font-size:12.8px; min-width:900px}
+  thead th{background:#F7FAFB; color:#5D7480; font-weight:800; font-size:11.5px; text-align:left; padding:10px 11px; border-bottom:1px solid var(--line); white-space:nowrap; position:sticky; top:0; z-index:2}
+  tbody td{padding:10px 11px; border-bottom:1px solid var(--line2); color:#40555F; white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#FAFDFE}
+  tbody tr.just{animation:flash 1.6s ease}
+  @keyframes flash{0%{background:#E8F7F2}100%{background:transparent}}
+  th.num, td.num{text-align:right}
+  .ck{width:34px; padding-left:12px!important}
+  .ck input{width:14px;height:14px;accent-color:#0E9A72;cursor:pointer;margin:0;vertical-align:middle}
+  .ch-src{display:inline-flex; align-items:center; gap:6px; font-size:11.8px; color:#4C626E; font-weight:750}
+  .ch-src i{width:7px;height:7px;border-radius:50%;display:block;flex:none}
+  .pd{font-weight:650; color:#314855; max-width:280px; overflow:hidden; text-overflow:ellipsis}
+  .pd .op{color:#8CA0AA; font-weight:600; font-size:11.6px; margin-left:4px}
+  .money{font-weight:800; color:var(--navy)}
+  .inv{font-size:11.8px; color:#6C808A; font-weight:650}
+  .st{display:inline-flex; align-items:center; gap:5px; font-size:11.3px; font-weight:800; padding:3px 9px; border-radius:999px}
+  .st i{width:6px;height:6px;border-radius:50%;display:block}
+  .st.new{background:var(--blue-s); color:#3C6BD1} .st.new i{background:#3C6BD1}
+  .st.ready{background:var(--amber-s); color:#B47818} .st.ready i{background:var(--amber)}
+  .st.done{background:var(--mint-s); color:var(--mint-d)} .st.done i{background:var(--mint-d)}
+  .st.cancel{background:#F1F4F6; color:#6C808A} .st.cancel i{background:#93A6B0}
+  .tbl-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; font-size:11.7px; color:var(--muted); flex-wrap:wrap}
+  .empty{padding:24px; text-align:center; color:var(--muted); font-size:12.6px}
+
+  /* ── 송장 패널 ────────────────────────────── */
+  .paste{width:100%; min-height:132px; resize:vertical; border:1px solid var(--line); border-radius:11px; background:#FBFDFE; padding:11px 12px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11.6px; line-height:1.75; color:#3A4F5B; outline:none}
+  .paste:focus{border-color:var(--mint-line); background:#fff}
+  .paste::placeholder{color:#A9BAC2}
+  .fieldrow{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:10px 0 1px}
+  .fieldrow label{font-size:11.6px; color:var(--muted); font-weight:700}
+  .select{border:1px solid var(--line); border-radius:9px; background:#fff; padding:7px 10px; font-size:12.2px; font-weight:700; color:#314855; font-family:inherit; cursor:pointer}
+  .fieldrow .hint{font-size:11.4px; color:#96A9B3; margin-left:auto}
+  .progress{height:7px; border-radius:99px; background:#EDF3F6; overflow:hidden; margin:12px 0 8px; opacity:0; transition:opacity .2s}
+  .progress.on{opacity:1}
+  .progress .bar{height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--mint),var(--mint-d)); transition:width .28s ease}
+  .pstat{font-size:11.8px; color:var(--muted); font-weight:650; min-height:18px}
+  .pstat b{color:var(--mint-d); font-weight:800}
+  .sendlist{display:flex; flex-direction:column; gap:7px; margin-top:12px}
+  .send{display:flex; align-items:center; gap:9px; padding:9px 11px; border:1px solid var(--line); border-radius:10px; background:#FBFDFE; font-size:12.2px; color:#4C626E; font-weight:650}
+  .send .nm{display:flex; align-items:center; gap:7px; font-weight:750; color:#314855}
+  .send .nm i{width:7px;height:7px;border-radius:50%;display:block}
+  .send .res{margin-left:auto; font-size:11.4px; font-weight:800; color:#9AAEB8}
+  .send .res.ok{color:var(--mint-d)}
+  .rules{margin-top:14px; border-top:1px dashed var(--line); padding-top:12px; display:flex; flex-direction:column; gap:8px}
+  .rule{display:flex; gap:9px; font-size:12px; color:#4C626E; line-height:1.55}
+  .rule .ck-ico{width:16px;height:16px;border-radius:5px;background:var(--mint-s);color:var(--mint-d);display:grid;place-items:center;font-size:10px;font-weight:800;flex:none;margin-top:2px}
+  .rule b{color:var(--navy); font-weight:750}
+
+  /* ── 품절 관리 ────────────────────────────── */
+  .stock-sum{display:flex; gap:7px; flex-wrap:wrap}
+  .sstat{display:inline-flex; align-items:center; gap:6px; font-size:11.6px; font-weight:750; padding:4px 10px; border-radius:999px; background:#F5F8FA; color:#5C7280; border:1px solid var(--line)}
+  .sstat b{font-weight:800; color:var(--ink)}
+  .sstat.warn{background:var(--amber-s); border-color:#F3DFBE; color:#B47818}
+  .sstat.warn b{color:#8A5A0F}
+  .sstat.out{background:var(--rose-s); border-color:#F8D6DD; color:#C0455A}
+  .sstat.out b{color:#9E2F44}
+  tr.low td{background:#FFFDF7}
+  tr.low:hover td{background:#FEF9EE}
+  tr.out td{background:#FEF8F9}
+  .bar-mini{width:74px; height:6px; border-radius:99px; background:#EDF3F6; overflow:hidden; display:inline-block; vertical-align:middle; margin-right:7px}
+  .bar-mini i{display:block; height:100%; border-radius:99px; background:var(--mint-d)}
+  .bar-mini i.warn{background:var(--amber)} .bar-mini i.out{background:var(--rose)}
+  .btn.sm{padding:6px 10px; font-size:11.6px; border-radius:9px; box-shadow:none}
+  .btn.stop{background:#fff; border-color:#F3C8D0; color:#B23B50}
+  .btn.stop:hover{background:#FEF5F7}
+
+  /* ── 정산 ─────────────────────────────────── */
+  .sums{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:12px 0 14px}
+  .sum{border:1px solid var(--line); border-radius:12px; padding:11px 13px; background:#FBFDFE}
+  .sum .k{font-size:11.4px; color:var(--muted); font-weight:700}
+  .sum .v{font-size:17px; font-weight:800; color:var(--navy); letter-spacing:-.02em; margin-top:3px}
+  .sum .v.neg{color:#8CA0AA}
+  .sum.net{background:linear-gradient(160deg,#F2FBF7,#E8F7F2); border-color:var(--mint-line)}
+  .sum.net .v{color:var(--mint-d)}
+  .sum .s{font-size:11px; color:var(--muted); margin-top:2px; font-weight:650}
+  table.settle{min-width:820px}
+  table.settle td, table.settle th{font-size:12.6px}
+  table.settle tfoot td{background:#F7FAFB; font-weight:800; color:var(--navy); border-top:1px solid var(--line); padding:11px}
+  .chart-wrap{position:relative; margin-top:14px; border-top:1px dashed var(--line); padding-top:14px}
+  .chart-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:6px}
+  .chart-head h3{margin:0; font-size:13px; color:var(--navy); font-weight:800}
+  .chart-head .lg{display:flex; gap:12px; font-size:11.4px; color:#5B707B; font-weight:650}
+  .chart-head .lg span{display:inline-flex; align-items:center; gap:5px}
+  .chart-head .lg i{width:9px;height:9px;border-radius:3px;display:block}
+  svg.chart{display:block; width:100%; height:auto; overflow:visible}
+  .axis{font-size:10.4px; fill:#93A6B0; font-weight:650}
+  .grid-ln{stroke:#EDF3F6; stroke-width:1}
+
+  /* ── 안내 / 푸터 ──────────────────────────── */
+  .guide{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px}
+  .gcard{border:1px solid var(--line); border-radius:12px; padding:13px 14px; background:#FBFDFE}
+  .gcard .t{font-size:12.6px; font-weight:800; color:var(--navy); display:flex; align-items:center; gap:7px}
+  .gcard .t .n{width:18px;height:18px;border-radius:6px;background:var(--mint-s);color:var(--mint-d);font-size:10.5px;display:grid;place-items:center;font-weight:800}
+  .gcard .b{font-size:11.8px; color:var(--muted); line-height:1.62; margin-top:5px}
+  .cta{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:14px; border:1px solid var(--mint-line); background:linear-gradient(160deg,#F4FCF8,#EAF8F2); border-radius:14px; padding:15px 17px}
+  .cta .tt{font-size:13.6px; font-weight:800; color:var(--navy); line-height:1.45}
+  .cta .ss{font-size:11.9px; color:#5B707B; margin-top:3px; line-height:1.6}
+  .cta .act{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap}
+  footer.dash-foot{margin-top:20px; border-top:1px solid var(--line); padding-top:15px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; font-size:11.4px; color:var(--muted); line-height:1.75}
+  footer.dash-foot b{color:#4B6270}
+  .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,14px); z-index:90; background:#0B2233; color:#fff; padding:11px 16px; border-radius:12px; font-size:12.8px; box-shadow:var(--sh-lg); opacity:0; pointer-events:none; transition:.22s; max-width:calc(100% - 30px); text-align:center}
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:1180px){
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .c7,.c5{grid-column:span 12}
+    .sums{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .guide{grid-template-columns:1fr}
+  }
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr}
+    .side{display:none}
+    main{padding:16px 14px 32px}
+  }
+  @media (max-width:620px){
+    .kpis{grid-template-columns:1fr 1fr}
+    .kpi .v b{font-size:21px}
+    .sums{grid-template-columns:1fr 1fr}
+    .sample-bar{font-size:11.4px; padding:8px 12px}
+    .sample-bar .sm{display:none}
+    .flow .arr{display:none}
+    .flow .step{flex:1 1 45%}
+    .cta .act{margin-left:0; width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="sample-bar">
+  <span class="tag"><span class="dot"></span>SAMPLE</span>
+  <b>예시 시연용 데모 화면</b>
+  <span class="sm">· 표시된 주문·상품·금액은 모두 가상 예시값이며 실제 매출이 아닙니다</span>
+</div>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <img src="../company/logo-mark.png" alt="이엔컴퍼니 로고">
+      <div>
+        <div class="t1">이엔컴퍼니</div>
+        <div class="t2">EN COMPANY</div>
+      </div>
+    </div>
+
+    <div class="store">
+      <div class="av">예시</div>
+      <div>
+        <div class="n">OO리빙 <span style="font-weight:600;color:#98ABB5">(예시)</span></div>
+        <div class="s">생활용품 · 5개 마켓 입점</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="lbl">AUTOMATION</div>
+      <a href="#orders" class="on">
+        <span class="no">1</span> 주문 수집
+        <span class="badge" id="navNew">3</span>
+      </a>
+      <a href="#invoice">
+        <span class="no">2</span> 송장 일괄 등록
+        <span class="badge" id="navReady">7</span>
+      </a>
+      <a href="#stock">
+        <span class="no">3</span> 품절 관리
+        <span class="badge" id="navStock">2</span>
+      </a>
+      <a href="#settle">
+        <span class="no">4</span> 일일 순수익 정산
+      </a>
+    </nav>
+
+    <div class="chbox">
+      <div class="lbl">채널 연결</div>
+      <div class="chl"><i style="background:#E8452A"></i>쿠팡 WING<span class="s">연결</span></div>
+      <div class="chl"><i style="background:#03C75A"></i>스마트스토어<span class="s">연결</span></div>
+      <div class="chl"><i style="background:#E0003F"></i>지마켓<span class="s">연결</span></div>
+      <div class="chl"><i style="background:#C8102E"></i>옥션<span class="s">연결</span></div>
+      <div class="chl"><i style="background:#FF0038"></i>11번가<span class="s">연결</span></div>
+      <div class="chl"><i style="background:#C6D6DE"></i>쿠팡 로켓그로스<span class="s off">추가 가능</span></div>
+    </div>
+
+    <div class="note">
+      <b>이 화면은 예시입니다.</b><br>
+      실제 도입 시 대표님 마켓 계정과 연결해 주문·재고·정산을 그대로 불러옵니다.<br><br>
+      문의 010-5046-2211<br>
+      contact@dangolconnect.kr
+    </div>
+  </aside>
+
+  <main id="top">
+    <div class="topbar">
+      <div>
+        <h1>마켓 셀러 주문·송장·정산 자동화</h1>
+        <div class="sub">
+          <span class="live"><i></i>예시 데이터</span>
+          <span>·</span><span>2026. 12. 12 (토) 13:45 기준</span>
+          <span>·</span><span>쿠팡 · 스마트스토어 · 지마켓 · 옥션 · 11번가</span>
+        </div>
+      </div>
+      <div class="tools">
+        <button class="btn" id="btnReport">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M4 20h16"/></svg>
+          마감 보고서 받기
+        </button>
+        <button class="btn primary" id="btnConsult">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          무료 5건 테스트 신청
+        </button>
+      </div>
+    </div>
+
+    <!-- 흐름 -->
+    <section class="flow" aria-label="자동화 흐름 한눈에 보기">
+      <a class="step" href="#orders">
+        <span class="num">1</span>
+        <div><div class="tt">주문 수집</div><div class="vv">오늘 <b id="flowOrders">42</b>건 · 5개 채널 자동</div></div>
+      </a>
+      <span class="arr">›</span>
+      <a class="step" href="#invoice">
+        <span class="num">2</span>
+        <div><div class="tt">송장 일괄 등록</div><div class="vv">대기 <b id="flowReady">7</b>건 · 1분 내 전송</div></div>
+      </a>
+      <span class="arr">›</span>
+      <a class="step" href="#stock">
+        <span class="num">3</span>
+        <div><div class="tt">품절 알림</div><div class="vv">위험 <b id="flowStock">2</b>개 SKU</div></div>
+      </a>
+      <span class="arr">›</span>
+      <a class="step" href="#settle">
+        <span class="num">4</span>
+        <div><div class="tt">일일 순수익 정산</div><div class="vv">오늘 <b id="flowProfit">0</b>원</div></div>
+      </a>
+    </section>
+
+    <!-- KPI -->
+    <section class="kpis">
+      <div class="kpi navy">
+        <div class="h">오늘 주문 <span class="m">예시</span></div>
+        <div class="v"><b id="kOrders">42</b><span class="u">건</span></div>
+        <div class="d"><span class="pill-up" id="kOrdersCh">5개 채널</span><span>취소 <span id="kCancel">2</span>건 포함</span></div>
+      </div>
+      <div class="kpi warn">
+        <div class="h">송장 등록 대기 <span class="m">예시</span></div>
+        <div class="v"><b id="kReady">7</b><span class="u">건</span></div>
+        <div class="d"><span class="pill-warn">평균 24분 경과</span><span>일괄 등록 시 1분</span></div>
+      </div>
+      <div class="kpi rose">
+        <div class="h">품절 위험 SKU <span class="m">예시</span></div>
+        <div class="v"><b id="kStock">2</b><span class="u">개</span></div>
+        <div class="d"><span class="pill-rose">재고 5개 이하</span><span>전 채널 판매중지 대기</span></div>
+      </div>
+      <div class="kpi">
+        <div class="h">오늘 순수익 <span class="m">예시</span></div>
+        <div class="v"><b id="kProfit">0</b><span class="u">원</span></div>
+        <div class="d"><span class="pill-up" id="kMargin">마진 0%</span><span>수수료·배송·원가 차감 후</span></div>
+      </div>
+    </section>
+
+    <div class="grid">
+
+      <!-- 1. 주문 수집 -->
+      <div class="card c12" id="orders">
+        <div class="ch">
+          <div>
+            <h2><span class="step-no">1</span>주문 수집</h2>
+            <div class="cap">쿠팡·스마트스토어·지마켓·옥션·11번가 주문을 1분마다 한 화면에 모읍니다. 채널마다 따로 보던 주문을 여기서 한 번에 처리합니다.</div>
+          </div>
+          <div class="right">
+            <button class="btn sm" id="btnRefresh">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+              채널 새로고침
+            </button>
+          </div>
+        </div>
+
+        <div class="tbl-tools">
+          <div class="chipset" id="chFilter">
+            <button class="chip on" data-ch="all">전체 <span class="cnt" id="cntAll">42</span></button>
+            <button class="chip" data-ch="coupang">쿠팡 <span class="cnt" id="cntCoupang">0</span></button>
+            <button class="chip" data-ch="smart">스마트스토어 <span class="cnt" id="cntSmart">0</span></button>
+            <button class="chip" data-ch="gmarket">지마켓 <span class="cnt" id="cntGmarket">0</span></button>
+            <button class="chip" data-ch="auction">옥션 <span class="cnt" id="cntAuction">0</span></button>
+            <button class="chip" data-ch="eleven">11번가 <span class="cnt" id="cntEleven">0</span></button>
+          </div>
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="주문번호·상품명으로 찾기" autocomplete="off">
+          </div>
+          <button class="btn sm primary" id="btnSel">
+            선택 주문 송장 등록
+          </button>
+          <div class="selinfo">선택 <b id="selCount">0</b>건</div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="orderTable">
+            <thead>
+              <tr>
+                <th class="ck"><input type="checkbox" id="checkAll" aria-label="전체 선택"></th>
+                <th>채널</th><th>주문번호</th><th>주문시각</th><th>상품 · 옵션</th>
+                <th class="num">수량</th><th class="num">결제금액</th><th>송장</th><th>상태</th>
+              </tr>
+            </thead>
+            <tbody id="orderBody"></tbody>
+          </table>
+        </div>
+        <div class="tbl-foot">
+          <span>표시 <b id="shownCount" class="mono" style="color:#314855">42</b>건 · 결제금액 합계 <b class="mono" style="color:#0B2233" id="shownSum">0원</b> (취소 제외)</span>
+          <span>마지막 수집 13:45 · 다음 수집 13:46 · 자동</span>
+        </div>
+      </div>
+
+      <!-- 2. 송장 일괄 등록 -->
+      <div class="card c7" id="invoice">
+        <div class="ch">
+          <div>
+            <h2><span class="step-no">2</span>송장 일괄 등록</h2>
+            <div class="cap">택배사 대장(엑셀)에서 복사해 붙여넣으면, 주문번호를 대조해 채널 4곳에 한 번에 전송합니다. 형식이 틀린 줄은 등록 전에 걸러집니다.</div>
+          </div>
+          <div class="right"><span class="chip" style="cursor:default">택배사 대장 붙여넣기</span></div>
+        </div>
+
+        <div class="fieldrow" style="margin-top:12px">
+          <label for="carrier">기본 택배사</label>
+          <select class="select" id="carrier">
+            <option>CJ대한통운</option>
+            <option>한진택배</option>
+            <option>롯데택배</option>
+            <option>우체국택배</option>
+            <option>로젠택배</option>
+          </select>
+          <span class="hint">형식: 주문번호,택배사,송장번호</span>
+        </div>
+
+        <textarea class="paste" id="paste" spellcheck="false" aria-label="송장 붙여넣기"></textarea>
+
+        <div class="progress" id="prog"><div class="bar" id="progBar"></div></div>
+        <div class="pstat" id="pstat">대기 7건을 붙여넣고 [일괄 등록]을 누르면 채널로 전송됩니다.</div>
+
+        <div class="fieldrow" style="margin-top:10px">
+          <button class="btn sm" id="btnFile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            엑셀·CSV 불러오기
+          </button>
+          <button class="btn sm mint" id="btnUpload">일괄 등록</button>
+          <span class="hint" id="readyHint">대기 7건</span>
+        </div>
+
+        <div class="rules">
+          <div class="rule"><span class="ck-ico">✓</span><div><b>등록 전 자동 검사</b> — 없는 주문번호·중복 송장·자릿수 오류는 전송하지 않고 표시만 합니다.</div></div>
+          <div class="rule"><span class="ck-ico">✓</span><div><b>채널별 형식 자동 변환</b> — 쿠팡·스마트스토어·지마켓·옥션은 송장 형식이 달라도 알아서 맞춰 전송합니다.</div></div>
+        </div>
+      </div>
+
+      <div class="card c5">
+        <div class="ch">
+          <div>
+            <h2>채널 전송 상태</h2>
+            <div class="cap">등록 결과는 채널별로 따로 확인됩니다. 실패한 채널만 다시 보냅니다.</div>
+          </div>
+        </div>
+        <div class="sendlist" id="sendList"></div>
+        <div class="rules">
+          <div class="rule"><span class="ck-ico">✓</span><div><b>배송준비 → 배송중</b> 상태까지 채널에 반영하고, 운송장 조회 링크를 주문에 붙여 둡니다.</div></div>
+          <div class="rule"><span class="ck-ico">✓</span><div><b>품절·주소 오류 주문</b>은 송장 등록 대상에서 자동 제외해 잘못 발송을 막습니다.</div></div>
+        </div>
+      </div>
+
+      <!-- 3. 품절 관리 -->
+      <div class="card c12" id="stock">
+        <div class="ch">
+          <div>
+            <h2><span class="step-no">3</span>품절 알림</h2>
+            <div class="cap">재고가 안전선 아래로 내려가면 카톡으로 알리고, 0이 되면 30초 안에 전 채널 판매를 멈춥니다. 채널마다 따로 품절 처리하던 일이 없어집니다.</div>
+          </div>
+          <div class="right">
+            <div class="stock-sum">
+              <span class="sstat">정상 <b id="stOk">3</b></span>
+              <span class="sstat warn">품절 임박 <b id="stWarn">2</b></span>
+              <span class="sstat out">품절 <b id="stOut">1</b></span>
+            </div>
+            <button class="btn sm stop" id="btnStopAll">위험 2건 일괄 품절 처리</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="max-height:none; margin-top:12px">
+          <table id="stockTable">
+            <thead>
+              <tr>
+                <th>상품코드</th><th>상품명</th><th class="num">재고</th><th class="num">안전재고</th>
+                <th>재고 상태</th><th>판매중 채널</th><th>처리</th>
+              </tr>
+            </thead>
+            <tbody id="stockBody"></tbody>
+          </table>
+        </div>
+        <div class="tbl-foot">
+          <span>알림 규칙: 재고 ≤ 안전재고 → 카톡 알림 / 재고 0 → 전 채널 판매중지 / 입고 등록 → 일괄 재개</span>
+          <span>오늘 알림 3건 발송 (예시)</span>
+        </div>
+      </div>
+
+      <!-- 4. 일일 정산 -->
+      <div class="card c12" id="settle">
+        <div class="ch">
+          <div>
+            <h2><span class="step-no">4</span>일일 순수익 정산</h2>
+            <div class="cap">채널별 매출에서 수수료·배송비·상품 원가를 빼고 남는 돈을 매일 마감해 보여줍니다. 정산표와 실제 입금이 어긋나는 채널을 바로 찾습니다.</div>
+          </div>
+          <div class="right">
+            <span class="chip" style="cursor:default">오늘 13:45 기준 · 마감 전</span>
+            <button class="btn sm" id="btnClose">오늘 마감하기</button>
+          </div>
+        </div>
+
+        <div class="sums">
+          <div class="sum"><div class="k">매출</div><div class="v mono" id="sRev">0원</div><div class="s">취소 제외</div></div>
+          <div class="sum"><div class="k">채널 수수료</div><div class="v neg mono" id="sFee">0원</div><div class="s" id="sFeeRate">평균 0%</div></div>
+          <div class="sum"><div class="k">배송·포장</div><div class="v neg mono" id="sShip">0원</div><div class="s">주문당 실제 발송비</div></div>
+          <div class="sum"><div class="k">상품 원가</div><div class="v neg mono" id="sCost">0원</div><div class="s">매입 단가 × 수량</div></div>
+          <div class="sum net"><div class="k">순수익</div><div class="v mono" id="sNet">0원</div><div class="s" id="sMargin">마진 0%</div></div>
+        </div>
+
+        <div class="table-wrap" style="max-height:none">
+          <table class="settle" id="settleTable">
+            <thead>
+              <tr>
+                <th>채널</th><th class="num">주문</th><th class="num">매출</th><th class="num">수수료(율)</th>
+                <th class="num">배송·포장</th><th class="num">원가</th><th class="num">순수익</th><th class="num">마진</th>
+              </tr>
+            </thead>
+            <tbody id="settleBody"></tbody>
+            <tfoot>
+              <tr>
+                <td>합계</td><td class="num mono" id="tOrders">0</td><td class="num mono" id="tRev">0</td>
+                <td class="num mono" id="tFee">0</td><td class="num mono" id="tShip">0</td>
+                <td class="num mono" id="tCost">0</td><td class="num mono" id="tNet">0</td><td class="num mono" id="tMargin">0%</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="chart-wrap">
+          <div class="chart-head">
+            <h3>최근 7일 순수익</h3>
+            <div class="lg">
+              <span><i style="background:#2FD3A4"></i>마감 완료</span>
+              <span><i style="background:#0B2233"></i>오늘(진행 중)</span>
+            </div>
+          </div>
+          <svg class="chart" id="chart" viewBox="0 0 760 210" role="img" aria-label="최근 7일 순수익 막대 그래프"></svg>
+        </div>
+        <div class="tbl-foot">
+          <span>마감하면 채널별 정산표 · 실제 입금 대조 결과 · 부가세 신고용 요약이 함께 만들어집니다.</span>
+          <span>매일 23:30 카톡 자동 발송 (예시)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 안내 -->
+    <section class="guide">
+      <div class="gcard">
+        <div class="t"><span class="n">1</span>지금 쓰는 방식 그대로</div>
+        <div class="b">기존 마켓 계정·택배 계약·엑셀을 바꾸지 않습니다. 주문을 모으고 송장을 대신 넣는 부분만 붙입니다.</div>
+      </div>
+      <div class="gcard">
+        <div class="t"><span class="n">2</span>3일 안에 첫 화면</div>
+        <div class="b">주문 5건을 무료로 처리해 송장과 정산표를 먼저 보여드립니다. 결과가 마음에 드실 때 세팅을 시작합니다.</div>
+      </div>
+      <div class="gcard">
+        <div class="t"><span class="n">3</span>매일 마감 보고</div>
+        <div class="b">채널별 순수익·품절 위험·미등록 송장을 하루 한 번 카톡으로 정리해 보냅니다.</div>
+      </div>
+    </section>
+
+    <div class="cta">
+      <div>
+        <div class="tt">이 화면을 대표님 상품·채널로 그대로 세팅해 드립니다.</div>
+        <div class="ss">이엔컴퍼니 김석진 · 010-5046-2211 · contact@dangolconnect.kr · 카카오톡 kkiddf0248<br>
+          무료 테스트: 지금 오가는 주문 5건 처리 → 송장·정산표 확인 → 진행 여부 결정</div>
+      </div>
+      <div class="act">
+        <button class="btn primary" id="btnConsult2">무료 5건 테스트 신청</button>
+      </div>
+    </div>
+
+    <footer class="dash-foot">
+      <div>
+        <b>이엔컴퍼니</b> · 대표 정영이 · 사업자등록번호 751-08-01840<br>
+        전북특별자치도 전주시 완산구 효동1길 16<br>
+        담당 김석진 · 010-5046-2211 · contact@dangolconnect.kr · 카카오톡 kkiddf0248
+      </div>
+      <div style="max-width:420px">
+        <b>이 페이지는 예시 데모입니다.</b><br>
+        등장하는 상호·주문·금액은 모두 가상이며 실제 매출이 아닙니다. 도입 시 고객사 계정의 실제 데이터로 동작합니다.
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── 기준 데이터 ───────────────────────────── */
+  var CH = {
+    coupang: {name:'쿠팡',       color:'#E8452A', rate:0.108, api:'쿠팡 WING OpenAPI'},
+    smart:   {name:'스마트스토어', color:'#03C75A', rate:0.056, api:'네이버 커머스API'},
+    gmarket: {name:'지마켓',      color:'#E0003F', rate:0.120, api:'ESM Trading API'},
+    auction: {name:'옥션',        color:'#C8102E', rate:0.120, api:'ESM Trading API'},
+    eleven:  {name:'11번가',      color:'#FF0038', rate:0.115, api:'11번가 SellerAPI'}
+  };
+  var CH_ORDER = ['coupang','smart','gmarket','auction','eleven'];
+
+  var P = [
+    {code:'PD-1001', name:'극세사 이불 4종 세트', opts:['그레이 / Q','아이보리 / Q','그레이 / SS'], price:89900, cost:56000, ship:3500},
+    {code:'PD-1002', name:'메모리폼 경추 베개 (2개입)', opts:['기본형'], price:39800, cost:21500, ship:3000},
+    {code:'PD-1003', name:'호텔 타월 10장 세트', opts:['화이트'], price:24900, cost:13200, ship:3000},
+    {code:'PD-1004', name:'옥스포드 수납 바스켓', opts:['L','M'], price:17800, cost:9400, ship:3000},
+    {code:'PD-1005', name:'무선 캔들 워머', opts:['우드'], price:32900, cost:18600, ship:3200}
+  ];
+
+  var STOCK = [
+    {code:'PD-1001', name:'극세사 이불 4종 세트', stock:3,  safe:10, chans:['coupang','smart','gmarket','auction'], state:'warn'},
+    {code:'PD-1002', name:'메모리폼 경추 베개 (2개입)', stock:118, safe:30, chans:['coupang','smart','eleven'], state:'ok'},
+    {code:'PD-1003', name:'호텔 타월 10장 세트', stock:6,  safe:15, chans:['coupang','smart','gmarket','auction'], state:'warn'},
+    {code:'PD-1004', name:'옥스포드 수납 바스켓', stock:0,  safe:20, chans:['coupang','smart','gmarket','auction'], state:'out'},
+    {code:'PD-1005', name:'무선 캔들 워머', stock:240, safe:40, chans:['smart','eleven'], state:'ok'}
+  ];
+
+  /* ── 주문 생성 (고정 시드 · 새로고침해도 같은 값) ── */
+  var seed = 20261212;
+  function rnd(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  function pick(a){ return a[Math.floor(rnd()*a.length)]; }
+  function digits(n){ var s=''; for(var i=0;i<n;i++) s += Math.floor(rnd()*10); return s; }
+
+  var CH_MIX = ['coupang','coupang','coupang','coupang','smart','smart','smart','gmarket','gmarket','auction','eleven'];
+  var CARRIERS = ['CJ대한통운','한진택배','롯데택배','우체국택배'];
+  var orders = [];
+  var minutes = 13*60 + 45;
+
+  function orderNo(ch){
+    if(ch==='coupang') return '1-' + digits(10);
+    if(ch==='smart')   return '20261212' + digits(8);
+    return '2026121' + digits(9);
+  }
+
+  for (var i=0; i<42; i++){
+    var ch = pick(CH_MIX);
+    var p  = pick(P);
+    var q  = rnd() < 0.76 ? 1 : (rnd() < 0.78 ? 2 : 3);
+    var st = i < 3 ? 'new' : (i < 10 ? 'ready' : (i < 40 ? 'done' : 'cancel'));
+    orders.push({
+      id: orderNo(ch), ch: ch, pid: p.code,
+      name: p.name, opt: pick(p.opts), qty: q,
+      amount: p.price * q, cost: p.cost * q, ship: p.ship,
+      min: minutes,
+      status: st,
+      invoice: st==='done' ? (pick(CARRIERS) + ' ' + digits(4) + '-' + digits(4) + '-' + digits(4)) : '',
+      cancelNote: st==='cancel' ? '품절로 자동 취소' : ''
+    });
+    minutes -= (3 + Math.floor(rnd()*9));
+    if (minutes < 8*60) minutes = 8*60 + Math.floor(rnd()*40);
+  }
+
+  /* ── 유틸 ──────────────────────────────────── */
+  var $ = function(id){ return document.getElementById(id); };
+  function won(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function wonU(n){ return '₩' + won(n); }
+  function hhmm(m){
+    var h = Math.floor(m/60), mm = m % 60;
+    return (h<10?'0':'') + h + ':' + (mm<10?'0':'') + mm;
+  }
+  var toastTimer;
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 3200);
+  }
+
+  var filter = 'all';
+  var query = '';
+  var selected = {};
+
+  function visible(){
+    return orders.filter(function(o){
+      if (filter !== 'all' && o.ch !== filter) return false;
+      if (!query) return true;
+      var hay = (o.id + ' ' + o.name + ' ' + CH[o.ch].name + ' ' + o.opt).toLowerCase();
+      return hay.indexOf(query) >= 0;
+    });
+  }
+
+  /* ── 주문 표 ───────────────────────────────── */
+  var ST_LABEL = {new:'신규', ready:'송장대기', done:'송장등록완료', cancel:'취소'};
+
+  function renderOrders(flashIds){
+    var body = $('orderBody');
+    var list = visible();
+    var html = '';
+    list.forEach(function(o){
+      var ready = o.status === 'ready';
+      var flash = flashIds && flashIds.indexOf(o.id) >= 0 ? ' class="just"' : '';
+      html += '<tr data-id="' + o.id + '"' + flash + '>' +
+        '<td class="ck"><input type="checkbox" class="rowck" data-id="' + o.id + '"' +
+          (ready ? '' : ' disabled') + (selected[o.id] ? ' checked' : '') +
+          ' aria-label="선택"></td>' +
+        '<td><span class="ch-src"><i style="background:' + CH[o.ch].color + '"></i>' + CH[o.ch].name + '</span></td>' +
+        '<td class="mono" style="color:#5D7480">' + o.id + '</td>' +
+        '<td class="mono">' + (o.fresh ? '<span style="color:#0E9A72;font-weight:700">방금</span>' : hhmm(o.min)) + '</td>' +
+        '<td class="pd">' + o.name + '<span class="op">' + o.opt + '</span></td>' +
+        '<td class="num mono">' + o.qty + '</td>' +
+        '<td class="num money mono">' + won(o.amount) + '</td>' +
+        '<td class="inv">' + (o.invoice ? o.invoice : (o.status==='cancel' ? '<span style="color:#B23B50">' + o.cancelNote + '</span>' : '—')) + '</td>' +
+        '<td><span class="st ' + o.status + '"><i></i>' + ST_LABEL[o.status] + '</span></td>' +
+        '</tr>';
+    });
+    body.innerHTML = html || '<tr><td colspan="9" class="empty">조건에 맞는 주문이 없습니다.</td></tr>';
+
+    var sum = list.reduce(function(a,o){ return a + (o.status==='cancel' ? 0 : o.amount); }, 0);
+    $('shownCount').textContent = list.length;
+    $('shownSum').textContent = wonU(sum);
+
+    body.querySelectorAll('.rowck').forEach(function(cb){
+      cb.addEventListener('change', function(){
+        if (cb.checked) selected[cb.dataset.id] = true; else delete selected[cb.dataset.id];
+        updateSel();
+      });
+    });
+    updateSel();
+  }
+
+  function updateSel(){
+    var n = Object.keys(selected).length;
+    $('selCount').textContent = n;
+    $('btnSel').disabled = n === 0;
+    $('btnSel').textContent = n ? ('선택 ' + n + '건 송장 등록') : '선택 주문 송장 등록';
+  }
+
+  /* ── 집계 ──────────────────────────────────── */
+  function counts(){
+    var c = {new:0, ready:0, done:0, cancel:0, total:orders.length};
+    var byCh = {};
+    CH_ORDER.forEach(function(k){ byCh[k] = 0; });
+    orders.forEach(function(o){
+      c[o.status]++;
+      if (o.status !== 'cancel') byCh[o.ch]++;
+    });
+    c.byCh = byCh;
+    return c;
+  }
+
+  function settle(){
+    var rows = {};
+    CH_ORDER.forEach(function(k){ rows[k] = {orders:0, rev:0, fee:0, ship:0, cost:0}; });
+    orders.forEach(function(o){
+      if (o.status === 'cancel') return;
+      var r = rows[o.ch];
+      r.orders++; r.rev += o.amount; r.fee += o.amount * CH[o.ch].rate;
+      r.ship += o.ship; r.cost += o.cost;
+    });
+    var tot = {orders:0, rev:0, fee:0, ship:0, cost:0};
+    CH_ORDER.forEach(function(k){
+      var r = rows[k];
+      r.net = r.rev - r.fee - r.ship - r.cost;
+      r.margin = r.rev ? r.net / r.rev : 0;
+      tot.orders += r.orders; tot.rev += r.rev; tot.fee += r.fee; tot.ship += r.ship; tot.cost += r.cost;
+    });
+    tot.net = tot.rev - tot.fee - tot.ship - tot.cost;
+    tot.margin = tot.rev ? tot.net / tot.rev : 0;
+    return {rows:rows, tot:tot};
+  }
+
+  function renderKPI(){
+    var c = counts();
+    var s = settle();
+    $('kOrders').textContent = c.total;
+    $('kCancel').textContent = c.cancel;
+    $('kReady').textContent = c.ready;
+    $('kStock').textContent = STOCK.filter(function(x){ return x.state !== 'ok'; }).length;
+    $('kProfit').textContent = won(s.tot.net);
+    $('kMargin').textContent = '마진 ' + (s.tot.margin*100).toFixed(1) + '%';
+
+    $('flowOrders').textContent = c.total;
+    $('flowReady').textContent = c.ready;
+    $('flowStock').textContent = STOCK.filter(function(x){ return x.state !== 'ok'; }).length;
+    $('flowProfit').textContent = won(s.tot.net);
+
+    $('navNew').textContent = c.new;
+    $('navReady').textContent = c.ready;
+    $('navStock').textContent = STOCK.filter(function(x){ return x.state !== 'ok'; }).length;
+
+    $('cntAll').textContent = c.total;
+    $('cntCoupang').textContent = c.byCh.coupang;
+    $('cntSmart').textContent = c.byCh.smart;
+    $('cntGmarket').textContent = c.byCh.gmarket;
+    $('cntAuction').textContent = c.byCh.auction;
+    $('cntEleven').textContent = c.byCh.eleven;
+
+    $('readyHint').textContent = '대기 ' + c.ready + '건';
+    return s;
+  }
+
+  /* ── 정산 표·차트 ──────────────────────────── */
+  var HISTORY_DAYS = ['12/06 (일)','12/07 (월)','12/08 (화)','12/09 (수)','12/10 (목)','12/11 (금)'];
+  var HISTORY_FACTORS = [0.86, 0.97, 1.04, 0.91, 0.95, 0.99];
+
+  function renderSettle(){
+    var s = settle(), t = s.tot;
+    $('sRev').textContent = wonU(t.rev);
+    $('sFee').textContent = '−' + wonU(t.fee);
+    $('sFeeRate').textContent = '매출의 ' + (t.rev ? (t.fee/t.rev*100).toFixed(1) : 0) + '%';
+    $('sShip').textContent = '−' + wonU(t.ship);
+    $('sCost').textContent = '−' + wonU(t.cost);
+    $('sNet').textContent = wonU(t.net);
+    $('sMargin').textContent = '마진 ' + (t.margin*100).toFixed(1) + '%';
+
+    var html = '';
+    CH_ORDER.forEach(function(k){
+      var r = s.rows[k], meta = CH[k];
+      html += '<tr>' +
+        '<td><span class="ch-src"><i style="background:' + meta.color + '"></i>' + meta.name + '</span></td>' +
+        '<td class="num mono">' + r.orders + '</td>' +
+        '<td class="num mono">' + won(r.rev) + '</td>' +
+        '<td class="num mono" style="color:#8CA0AA">' + won(r.fee) + ' <span style="font-size:11px">(' + (meta.rate*100).toFixed(1) + '%)</span></td>' +
+        '<td class="num mono" style="color:#8CA0AA">' + won(r.ship) + '</td>' +
+        '<td class="num mono" style="color:#8CA0AA">' + won(r.cost) + '</td>' +
+        '<td class="num money mono">' + won(r.net) + '</td>' +
+        '<td class="num mono">' + (r.margin*100).toFixed(1) + '%</td>' +
+        '</tr>';
+    });
+    $('settleBody').innerHTML = html;
+
+    $('tOrders').textContent = t.orders;
+    $('tRev').textContent = won(t.rev);
+    $('tFee').textContent = won(t.fee);
+    $('tShip').textContent = won(t.ship);
+    $('tCost').textContent = won(t.cost);
+    $('tNet').textContent = won(t.net);
+    $('tMargin').textContent = (t.margin*100).toFixed(1) + '%';
+
+    drawChart(t.net);
+  }
+
+  function drawChart(todayNet){
+    var data = HISTORY_DAYS.map(function(d, i){
+      return {d: d, v: Math.round(todayNet * HISTORY_FACTORS[i] / 1000) * 1000};
+    });
+    data.push({d:'12/12 (토) 오늘', v: todayNet});
+    var W = 760, H = 210, padL = 58, padR = 10, padT = 22, padB = 30;
+    var maxV = Math.ceil(Math.max.apply(null, data.map(function(x){return x.v;})) / 500000) * 500000;
+    if (maxV <= 0) maxV = 500000;
+    var innerW = W - padL - padR, innerH = H - padT - padB;
+    var step = innerW / data.length;
+    var bw = Math.min(46, step * 0.5);
+    var svg = '';
+    var ticks = 3;
+    for (var i=0; i<=ticks; i++){
+      var y = padT + innerH - (innerH * i / ticks);
+      var v = maxV * i / ticks;
+      svg += '<line class="grid-ln" x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W-padR) + '" y2="' + y.toFixed(1) + '"/>';
+      svg += '<text class="axis" x="' + (padL-9) + '" y="' + (y+3.5).toFixed(1) + '" text-anchor="end">' + (v/10000).toFixed(0) + '만</text>';
+    }
+    data.forEach(function(d, idx){
+      var h = innerH * (d.v / maxV);
+      var x = padL + step*idx + (step-bw)/2;
+      var y = padT + innerH - h;
+      var isToday = idx === data.length - 1;
+      var fill = isToday ? '#0B2233' : '#2FD3A4';
+      svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(h,1).toFixed(1) + '" rx="5" fill="' + fill + '" opacity="' + (isToday ? '.95' : '.92') + '"/>';
+      svg += '<text class="axis" x="' + (x+bw/2).toFixed(1) + '" y="' + (y-6).toFixed(1) + '" text-anchor="middle" style="fill:' + (isToday ? '#0B2233' : '#5D7480') + ';font-weight:700">' + (d.v/10000).toFixed(0) + '만</text>';
+      svg += '<text class="axis" x="' + (x+bw/2).toFixed(1) + '" y="' + (H-10) + '" text-anchor="middle">' + d.d + '</text>';
+    });
+    // 7일 합계
+    var sum = data.reduce(function(a,b){ return a+b.v; }, 0);
+    svg += '<text class="axis" x="' + (W-padR) + '" y="' + (padT-8) + '" text-anchor="end" style="fill:#7A8D97">7일 합계 ' + won(sum) + '원</text>';
+    $('chart').innerHTML = svg;
+  }
+
+  /* ── 품절 관리 ─────────────────────────────── */
+  function stockState(x){
+    if (x.state === 'stop') return 'stop';
+    if (x.stock <= 0) return 'out';
+    if (x.stock <= x.safe) return 'warn';
+    return 'ok';
+  }
+
+  function renderStock(){
+    var html = '';
+    STOCK.forEach(function(x, idx){
+      var st = stockState(x);
+      var ratio = Math.max(0, Math.min(1, x.stock / Math.max(x.safe*3, 1)));
+      var barCls = st==='ok' ? '' : (st==='warn' ? 'warn' : 'out');
+      var chans = x.chans.map(function(c){
+        return '<span class="ch-src" style="margin-right:8px"><i style="background:' + CH[c].color + '"></i>' + CH[c].name + '</span>';
+      }).join('');
+      var stateHtml, action;
+      if (st === 'stop'){
+        stateHtml = '<span class="st cancel"><i></i>판매중지</span>';
+        action = '<button class="btn sm" data-act="resume" data-i="' + idx + '">재개</button>';
+      } else if (st === 'out'){
+        stateHtml = '<span class="st cancel"><i></i>품절</span>';
+        action = '<span style="font-size:11.6px;color:#96A9B3">전 채널 중지됨</span>';
+      } else if (st === 'warn'){
+        stateHtml = '<span class="st ready"><i></i>품절 임박</span>';
+        action = '<button class="btn sm stop" data-act="stop" data-i="' + idx + '">품절 처리 + 전 채널 반영</button>';
+      } else {
+        stateHtml = '<span class="st done"><i></i>정상</span>';
+        action = '<span style="font-size:11.6px;color:#96A9B3">—</span>';
+      }
+      html += '<tr class="' + (st==='warn'?'low':(st==='out'||st==='stop'?'out':'')) + '">' +
+        '<td class="mono" style="color:#5D7480">' + x.code + '</td>' +
+        '<td style="font-weight:650;color:#314855">' + x.name + '</td>' +
+        '<td class="num mono" style="font-weight:800;color:' + (st==='ok' ? '#0B2233' : '#B23B50') + '">' + x.stock + '</td>' +
+        '<td class="num mono" style="color:#8CA0AA">' + x.safe + '</td>' +
+        '<td><span class="bar-mini"><i class="' + barCls + '" style="width:' + (ratio*100).toFixed(0) + '%"></i></span>' + stateHtml + '</td>' +
+        '<td>' + (st==='stop' ? '<span style="font-size:11.8px;color:#B23B50;font-weight:700">판매중지 · 4개 채널 반영</span>' : chans) + '</td>' +
+        '<td>' + action + '</td>' +
+        '</tr>';
+    });
+    $('stockBody').innerHTML = html;
+
+    var ok = 0, warn = 0, out = 0;
+    STOCK.forEach(function(x){
+      var st = stockState(x);
+      if (st === 'ok') ok++; else if (st === 'warn') warn++; else out++;
+    });
+    $('stOk').textContent = ok; $('stWarn').textContent = warn; $('stOut').textContent = out;
+    $('btnStopAll').disabled = warn === 0;
+
+    $('stockBody').querySelectorAll('button[data-act]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var i = +b.dataset.i, x = STOCK[i];
+        if (b.dataset.act === 'stop'){
+          x.state = 'stop';
+          renderStock();
+          toast(x.name + ' — 전 채널 판매를 중지했습니다 (쿠팡·스마트스토어·지마켓·옥션) · 예시');
+        } else {
+          x.state = 'ok'; x.stock = x.safe * 4;
+          renderStock();
+          toast(x.name + ' — 입고 ' + x.stock + '개 등록, 전 채널 판매를 재개했습니다 · 예시');
+        }
+        renderKPI();
+      });
+    });
+  }
+
+  /* ── 송장 붙여넣기 ─────────────────────────── */
+  function readyOrders(){ return orders.filter(function(o){ return o.status === 'ready'; }); }
+
+  function fillPaste(list){
+    var lines = ['주문번호,택배사,송장번호'];
+    list.forEach(function(o){
+      lines.push(o.id + ',' + $('carrier').value + ',' + (1000+Math.floor(Math.random()*8999)) + '-' + (1000+Math.floor(Math.random()*8999)) + '-' + (1000+Math.floor(Math.random()*8999)));
+    });
+    $('paste').value = lines.join('\n');
+  }
+
+  function renderSend(){
+    var list = $('sendList');
+    var ready = readyOrders().length;
+    var html = '';
+    CH_ORDER.forEach(function(k){
+      html += '<div class="send" data-ch="' + k + '">' +
+        '<span class="nm"><i style="background:' + CH[k].color + '"></i>' + CH[k].name + '</span>' +
+        '<span class="res" id="send-' + k + '">' + (ready ? '대기 ' + countReady(k) + '건' : '전송 완료') + '</span>' +
+        '</div>';
+    });
+    list.innerHTML = html;
+  }
+  function countReady(k){
+    return orders.filter(function(o){ return o.status==='ready' && o.ch===k; }).length;
+  }
+
+  /* ── 일괄 등록 실행 ────────────────────────── */
+  var sending = false;
+  function doUpload(){
+    if (sending) return;
+    var raw = $('paste').value.split('\n');
+    var ok = [], fail = [];
+    var seen = {};
+    raw.forEach(function(line){
+      line = line.trim();
+      if (!line) return;
+      if (/^주문번호/.test(line)) return;
+      var parts = line.split(/[,\t]/).map(function(s){ return s.trim(); });
+      if (parts.length < 3){ fail.push({line:line, why:'형식 오류'}); return; }
+      var id = parts[0], inv = parts[2].replace(/\s+/g,'');
+      if (!/^\d{4}-\d{4}-\d{4,5}$/.test(inv)){ fail.push({line:line, why:'송장번호 자릿수'}); return; }
+      var o = orders.filter(function(x){ return x.id === id; })[0];
+      if (!o){ fail.push({line:line, why:'없는 주문번호'}); return; }
+      if (o.status === 'done'){ fail.push({line:line, why:'이미 등록'}); return; }
+      if (o.status === 'cancel'){ fail.push({line:line, why:'취소 주문'}); return; }
+      if (seen[inv]){ fail.push({line:line, why:'중복 송장'}); return; }
+      seen[inv] = true;
+      ok.push({o:o, inv:parts[1] + ' ' + parts[2]});
+    });
+
+    if (!ok.length){
+      $('pstat').innerHTML = '<b style="color:#B23B50">등록할 송장이 없습니다.</b> 형식(주문번호,택배사,송장번호)을 확인해 주세요.';
+      toast('등록 가능한 줄이 없습니다 — 형식을 확인해 주세요 · 예시');
+      return;
+    }
+
+    sending = true;
+    $('btnUpload').disabled = true;
+    $('prog').classList.add('on');
+    $('progBar').style.width = '0%';
+
+    var p = 0;
+    var timer = setInterval(function(){
+      p += 12 + Math.floor(Math.random()*16);
+      if (p > 100) p = 100;
+      $('progBar').style.width = p + '%';
+      $('pstat').innerHTML = '채널 대조 중 · 등록 ' + Math.round(ok.length*p/100) + ' / ' + ok.length + '건';
+      if (p >= 100){
+        clearInterval(timer);
+        ok.forEach(function(x){
+          x.o.status = 'done';
+          x.o.invoice = x.inv;
+          delete selected[x.o.id];
+        });
+        sending = false;
+        $('btnUpload').disabled = false;
+        var byCh = {};
+        ok.forEach(function(x){ byCh[x.o.ch] = (byCh[x.o.ch]||0)+1; });
+
+        CH_ORDER.forEach(function(k){
+          var el = $('send-' + k);
+          if (!el) return;
+          var n = byCh[k] || 0;
+          if (n){ el.textContent = '✓ ' + n + '건 전송'; el.classList.add('ok'); }
+          else if (countReady(k)) { el.textContent = '대기 ' + countReady(k) + '건'; el.classList.remove('ok'); }
+          else { el.textContent = '변동 없음'; el.classList.remove('ok'); }
+        });
+
+        $('pstat').innerHTML = '<b>' + ok.length + '건 등록 완료</b>' +
+          (fail.length ? ' · 실패 ' + fail.length + '건(' + fail[0].why + ')' : ' · 실패 0건') +
+          ' · 채널 전송 완료';
+        $('paste').value = '';
+        renderOrders([]);
+        renderKPI();
+        renderSettle();
+        toast(ok.length + '건 송장 등록 완료 — 쿠팡·스마트스토어·지마켓·옥션에 전송했습니다 · 예시');
+      }
+    }, 210);
+  }
+
+  /* ── 이벤트 ────────────────────────────────── */
+  $('chFilter').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    this.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    filter = b.dataset.ch;
+    renderOrders([]);
+  });
+
+  $('q').addEventListener('input', function(){
+    query = this.value.trim().toLowerCase();
+    renderOrders([]);
+  });
+
+  $('checkAll').addEventListener('change', function(){
+    var on = this.checked;
+    visible().forEach(function(o){
+      if (o.status !== 'ready') return;
+      if (on) selected[o.id] = true; else delete selected[o.id];
+    });
+    renderOrders([]);
+  });
+
+  $('btnRefresh').addEventListener('click', function(){
+    var added = [];
+    var n = 2;
+    for (var i=0; i<n; i++){
+      var ch = pick(['coupang','smart','gmarket','eleven']);
+      var p = pick(P);
+      var o = {
+        id: orderNo(ch), ch: ch, pid: p.code, name: p.name, opt: pick(p.opts),
+        qty: 1, amount: p.price, cost: p.cost, ship: p.ship,
+        min: 0, fresh: true, status: 'new', invoice: '', cancelNote: ''
+      };
+      orders.unshift(o);
+      added.push(o.id);
+    }
+    renderOrders(added);
+    renderKPI(); renderSettle(); renderSend();
+    toast('새 주문 ' + n + '건을 수집했습니다 — ' + added.join(', ') + ' · 예시');
+  });
+
+  $('btnSel').addEventListener('click', function(){
+    var list = orders.filter(function(o){ return selected[o.id] && o.status==='ready'; });
+    if (!list.length){ toast('송장 대기 주문을 선택해 주세요.'); return; }
+    fillPaste(list);
+    $('invoice').scrollIntoView({behavior:'smooth', block:'start'});
+    $('pstat').innerHTML = '선택한 <b>' + list.length + '건</b>을 대기열에 올렸습니다. [일괄 등록]을 누르면 채널로 전송됩니다.';
+    toast('선택한 ' + list.length + '건을 송장 등록 대기열에 올렸습니다 · 예시');
+  });
+
+  $('btnFile').addEventListener('click', function(){
+    toast('택배사 대장 엑셀·CSV를 그대로 불러옵니다 (예시 화면에서는 생략) · 예시');
+  });
+
+  $('btnUpload').addEventListener('click', doUpload);
+
+  $('btnStopAll').addEventListener('click', function(){
+    var targets = STOCK.filter(function(x){ return stockState(x) === 'warn'; });
+    if (!targets.length){ toast('품절 임박 상품이 없습니다.'); return; }
+    targets.forEach(function(x){ x.state = 'stop'; });
+    renderStock(); renderKPI();
+    toast(targets.length + '개 SKU를 전 채널에서 판매중지했습니다 — ' + targets.map(function(x){return x.name;}).join(', ') + ' · 예시');
+  });
+
+  $('btnClose').addEventListener('click', function(){
+    var s = settle();
+    toast('오늘 마감 완료 — 순수익 ' + wonU(s.tot.net) + ' · 정산표와 입금 대조 결과를 contact@dangolconnect.kr 로 보냈습니다 (예시)');
+  });
+  $('btnReport').addEventListener('click', function(){
+    toast('오늘 마감 보고서를 카톡으로 보냈습니다 — 매출·순수익·품절 위험·미등록 송장 (예시)');
+  });
+  ['btnConsult','btnConsult2'].forEach(function(id){
+    $(id).addEventListener('click', function(){
+      toast('무료 5건 테스트 신청 — contact@dangolconnect.kr · 010-5046-2211 로 연락 주시면 됩니다 (예시)');
+    });
+  });
+
+  // 사이드 내비 현재 섹션 표시
+  var navLinks = document.querySelectorAll('.nav a');
+  navLinks.forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.forEach(function(x){ x.classList.remove('on'); });
+      a.classList.add('on');
+    });
+  });
+
+  /* ── 초기 렌더 ─────────────────────────────── */
+  renderOrders([]);
+  renderKPI();
+  renderSettle();
+  renderStock();
+  renderSend();
+  fillPaste(readyOrders().slice(0, 7));
+})();
+</script>
+</body>
+</html>
