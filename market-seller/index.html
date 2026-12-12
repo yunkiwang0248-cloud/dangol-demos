@@ -394,7 +394,7 @@
       <span class="arr">›</span>
       <a class="step" href="#stock">
         <span class="num">3</span>
-        <div><div class="tt">품절 알림</div><div class="vv">위험 <b id="flowStock">2</b>개 SKU</div></div>
+        <div><div class="tt">품절 알림</div><div class="vv">임박 <b id="flowStock">2</b>개 · 자동 판매중지</div></div>
       </a>
       <span class="arr">›</span>
       <a class="step" href="#settle">
@@ -416,9 +416,9 @@
         <div class="d"><span class="pill-warn">평균 24분 경과</span><span>일괄 등록 시 1분</span></div>
       </div>
       <div class="kpi rose">
-        <div class="h">품절 위험 SKU <span class="m">예시</span></div>
+        <div class="h">품절 임박 SKU <span class="m">예시</span></div>
         <div class="v"><b id="kStock">2</b><span class="u">개</span></div>
-        <div class="d"><span class="pill-rose">재고 5개 이하</span><span>전 채널 판매중지 대기</span></div>
+        <div class="d"><span class="pill-rose">재고 안전선 이하</span><span>품절 <b id="kOut">1</b>개는 전 채널 중지</span></div>
       </div>
       <div class="kpi">
         <div class="h">오늘 순수익 <span class="m">예시</span></div>
@@ -550,7 +550,7 @@
               <span class="sstat warn">품절 임박 <b id="stWarn">2</b></span>
               <span class="sstat out">품절 <b id="stOut">1</b></span>
             </div>
-            <button class="btn sm stop" id="btnStopAll">위험 2건 일괄 품절 처리</button>
+            <button class="btn sm stop" id="btnStopAll">품절 임박 일괄 처리</button>
           </div>
         </div>
 
@@ -723,6 +723,8 @@
     var p  = pick(P);
     var q  = rnd() < 0.76 ? 1 : (rnd() < 0.78 ? 2 : 3);
     var st = i < 3 ? 'new' : (i < 10 ? 'ready' : (i < 40 ? 'done' : 'cancel'));
+    if (st === 'cancel') p = P[3];
+    else if (p.code === 'PD-1004') p = P[1];
     orders.push({
       id: orderNo(ch), ch: ch, pid: p.code,
       name: p.name, opt: pick(p.opts), qty: q,
@@ -850,18 +852,20 @@
     $('kOrders').textContent = c.total;
     $('kCancel').textContent = c.cancel;
     $('kReady').textContent = c.ready;
-    $('kStock').textContent = STOCK.filter(function(x){ return x.state !== 'ok'; }).length;
+    var sc = stockCounts();
+    $('kStock').textContent = sc.warn;
+    $('kOut').textContent = sc.out;
     $('kProfit').textContent = won(s.tot.net);
     $('kMargin').textContent = '마진 ' + (s.tot.margin*100).toFixed(1) + '%';
 
     $('flowOrders').textContent = c.total;
     $('flowReady').textContent = c.ready;
-    $('flowStock').textContent = STOCK.filter(function(x){ return x.state !== 'ok'; }).length;
+    $('flowStock').textContent = sc.warn;
     $('flowProfit').textContent = won(s.tot.net);
 
     $('navNew').textContent = c.new;
     $('navReady').textContent = c.ready;
-    $('navStock').textContent = STOCK.filter(function(x){ return x.state !== 'ok'; }).length;
+    $('navStock').textContent = sc.warn;
 
     $('cntAll').textContent = c.total;
     $('cntCoupang').textContent = c.byCh.coupang;
@@ -921,8 +925,8 @@
     });
     data.push({d:'12/12 (토) 오늘', v: todayNet});
     var W = 760, H = 210, padL = 58, padR = 10, padT = 22, padB = 30;
-    var maxV = Math.ceil(Math.max.apply(null, data.map(function(x){return x.v;})) / 500000) * 500000;
-    if (maxV <= 0) maxV = 500000;
+    var maxV = Math.ceil(Math.max.apply(null, data.map(function(x){return x.v;})) / 4 / 50000) * 50000 * 4;
+    if (maxV <= 0) maxV = 800000;
     var innerW = W - padL - padR, innerH = H - padT - padB;
     var step = innerW / data.length;
     var bw = Math.min(46, step * 0.5);
@@ -956,6 +960,15 @@
     if (x.stock <= 0) return 'out';
     if (x.stock <= x.safe) return 'warn';
     return 'ok';
+  }
+
+  function stockCounts(){
+    var c = {ok:0, warn:0, out:0};
+    STOCK.forEach(function(x){
+      var st = stockState(x);
+      if (st === 'ok') c.ok++; else if (st === 'warn') c.warn++; else c.out++;
+    });
+    return c;
   }
 
   function renderStock(){
@@ -993,13 +1006,10 @@
     });
     $('stockBody').innerHTML = html;
 
-    var ok = 0, warn = 0, out = 0;
-    STOCK.forEach(function(x){
-      var st = stockState(x);
-      if (st === 'ok') ok++; else if (st === 'warn') warn++; else out++;
-    });
-    $('stOk').textContent = ok; $('stWarn').textContent = warn; $('stOut').textContent = out;
-    $('btnStopAll').disabled = warn === 0;
+    var sc = stockCounts();
+    $('stOk').textContent = sc.ok; $('stWarn').textContent = sc.warn; $('stOut').textContent = sc.out;
+    $('btnStopAll').disabled = sc.warn === 0;
+    $('btnStopAll').textContent = sc.warn ? ('품절 임박 ' + sc.warn + '건 일괄 처리') : '처리할 품절 임박 없음';
 
     $('stockBody').querySelectorAll('button[data-act]').forEach(function(b){
       b.addEventListener('click', function(){
@@ -1148,6 +1158,7 @@
     for (var i=0; i<n; i++){
       var ch = pick(['coupang','smart','gmarket','eleven']);
       var p = pick(P);
+      if (p.code === 'PD-1004') p = P[1];
       var o = {
         id: orderNo(ch), ch: ch, pid: p.code, name: p.name, opt: pick(p.opts),
         qty: 1, amount: p.price, cost: p.cost, ship: p.ship,
