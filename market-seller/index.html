@@ -253,7 +253,7 @@
   .chart-head .lg{display:flex; gap:12px; font-size:11.4px; color:#5B707B; font-weight:650}
   .chart-head .lg span{display:inline-flex; align-items:center; gap:5px}
   .chart-head .lg i{width:9px;height:9px;border-radius:3px;display:block}
-  svg.chart{display:block; width:100%; height:auto; overflow:visible}
+  svg.chart{display:block; width:100%; height:260px; overflow:visible}
   .axis{font-size:10.4px; fill:#93A6B0; font-weight:650}
   .grid-ln{stroke:#EDF3F6; stroke-width:1}
 
@@ -881,9 +881,11 @@
   /* ── 정산 표·차트 ──────────────────────────── */
   var HISTORY_DAYS = ['12/06 (일)','12/07 (월)','12/08 (화)','12/09 (수)','12/10 (목)','12/11 (금)'];
   var HISTORY_FACTORS = [0.86, 0.97, 1.04, 0.91, 0.95, 0.99];
+  var lastNet = 0;
 
   function renderSettle(){
     var s = settle(), t = s.tot;
+    lastNet = t.net;
     $('sRev').textContent = wonU(t.rev);
     $('sFee').textContent = '−' + wonU(t.fee);
     $('sFeeRate').textContent = '매출의 ' + (t.rev ? (t.fee/t.rev*100).toFixed(1) : 0) + '%';
@@ -920,11 +922,13 @@
   }
 
   function drawChart(todayNet){
+    var host = $('chart');
     var data = HISTORY_DAYS.map(function(d, i){
       return {d: d, v: Math.round(todayNet * HISTORY_FACTORS[i] / 1000) * 1000};
     });
     data.push({d:'12/12 (토) 오늘', v: todayNet});
-    var W = 1120, H = 260, padL = 62, padR = 12, padT = 26, padB = 34;
+    var W = Math.max(640, Math.round(host.clientWidth || 1120)), H = 260, padL = 62, padR = 12, padT = 26, padB = 34;
+    host.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     var maxV = Math.ceil(Math.max.apply(null, data.map(function(x){return x.v;})) / 4 / 50000) * 50000 * 4;
     if (maxV <= 0) maxV = 800000;
     var innerW = W - padL - padR, innerH = H - padT - padB;
@@ -1130,6 +1134,11 @@
   }
 
   /* ── 이벤트 ────────────────────────────────── */
+  var rsz;
+  window.addEventListener('resize', function(){
+    clearTimeout(rsz);
+    rsz = setTimeout(function(){ drawChart(lastNet); }, 180);
+  });
   $('chFilter').addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if (!b) return;
     this.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); });
