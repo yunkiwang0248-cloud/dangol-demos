@@ -927,8 +927,12 @@
       return {d: d, v: Math.round(todayNet * HISTORY_FACTORS[i] / 1000) * 1000};
     });
     data.push({d:'12/12 (토) 오늘', v: todayNet});
-    var W = Math.max(640, Math.round(host.clientWidth || 1120)), H = 260, padL = 62, padR = 12, padT = 26, padB = 34;
+    var cw = host.clientWidth || 1120;
+    var compact = cw < 560;
+    var W = Math.max(compact ? 320 : 640, Math.round(cw));
+    var H = 260, padL = compact ? 42 : 62, padR = 12, padT = 26, padB = 34;
     host.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    host.style.height = Math.round(H * Math.min(1, cw / W)) + 'px';
     var maxV = Math.ceil(Math.max.apply(null, data.map(function(x){return x.v;})) / 4 / 50000) * 50000 * 4;
     if (maxV <= 0) maxV = 800000;
     var innerW = W - padL - padR, innerH = H - padT - padB;
@@ -949,8 +953,11 @@
       var isToday = idx === data.length - 1;
       var fill = isToday ? '#0B2233' : '#2FD3A4';
       svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(h,1).toFixed(1) + '" rx="5" fill="' + fill + '" opacity="' + (isToday ? '.95' : '.92') + '"/>';
-      svg += '<text class="axis" x="' + (x+bw/2).toFixed(1) + '" y="' + (y-6).toFixed(1) + '" text-anchor="middle" style="fill:' + (isToday ? '#0B2233' : '#5D7480') + ';font-weight:700">' + (d.v/10000).toFixed(0) + '만</text>';
-      svg += '<text class="axis" x="' + (x+bw/2).toFixed(1) + '" y="' + (H-10) + '" text-anchor="middle">' + d.d + '</text>';
+      if (!compact){
+        svg += '<text class="axis" x="' + (x+bw/2).toFixed(1) + '" y="' + (y-6).toFixed(1) + '" text-anchor="middle" style="fill:' + (isToday ? '#0B2233' : '#5D7480') + ';font-weight:700">' + (d.v/10000).toFixed(0) + '만</text>';
+      }
+      var dl = compact ? d.d.replace('12/', '').split(' ')[0] + (isToday ? '·오늘' : '') : d.d;
+      svg += '<text class="axis" x="' + (x+bw/2).toFixed(1) + '" y="' + (H-10) + '" text-anchor="middle">' + dl + '</text>';
     });
     // 7일 합계
     var sum = data.reduce(function(a,b){ return a+b.v; }, 0);
