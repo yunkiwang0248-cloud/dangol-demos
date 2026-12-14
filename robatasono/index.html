@@ -159,6 +159,10 @@
     border-left:2px solid rgba(216,166,87,.55);
   }
   .item .fix b{color:var(--gold-2);font-weight:700}
+  .panel-foot{
+    margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft);
+    font-size:13.5px;color:#8F887E;line-height:1.75;
+  }
 
   .oneline{
     margin-top:20px;padding:24px 26px;border-radius:var(--radius);
@@ -237,6 +241,7 @@
     font-size:13px;color:#F6E7C8;
   }
   .reward.show{display:block;animation:pop .4s ease}
+  .reward .rw{color:var(--gold-2);font-weight:800;margin-right:2px}
   @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
   .btn{
@@ -281,7 +286,7 @@
     background:#15151B;border:1px solid var(--line);transition:border-color .2s, background .2s;
   }
   .quick button:hover{border-color:rgba(216,166,87,.4);background:#191920}
-  .quick .qi{font-size:15px;line-height:1}
+  .quick .qi{display:flex;align-items:center;height:15px}
   .quick b{font-size:12.5px;color:#E6DFD3;font-weight:700;letter-spacing:-.02em}
 
   .placecard{
@@ -486,6 +491,8 @@
           <h4><span class="ic">✦</span>체험단을 꾸준히 운영</h4>
           <p>체험단을 직접 신청해 운영하며 새 손님을 들이고 계십니다. 새 손님을 만드는 일은 이미 검증됐습니다. 다만 그 손님이 한 번 오고 사라지는 것이 아쉽습니다.</p>
         </div>
+
+        <p class="panel-foot">세 가지 모두 ‘다시 오고 싶은 이유’입니다. 광고로 새로 만드는 것보다, 이 셋을 한 번 더 쓰게 하는 쪽이 훨씬 쌉니다.</p>
       </article>
 
       <!-- 개선 -->
@@ -588,7 +595,7 @@
             </div>
 
             <div class="reward" id="reward">
-              🎉 세 칸이 다 찼습니다. <b>하이볼 1잔 또는 꼬치 2종</b>을 받으실 수 있습니다. (예시 조건)
+              <b class="rw">✦</b> 세 칸이 다 찼습니다. <b>하이볼 1잔 또는 꼬치 2종</b>을 받으실 수 있습니다. (예시 조건)
             </div>
 
             <div class="btn-row">
@@ -604,7 +611,7 @@
                   <div class="left">
                     <div class="t1">WELCOME COUPON</div>
                     <div class="t2">하이볼 1잔 서비스</div>
-                    <div class="t3">다음 방문 시 1회 · <span id="coupExp">14일</span> 이내</div>
+                    <div class="t3">다음 방문 시 1회 · <span id="coupExp">14일 이내</span></div>
                     <div class="code" style="margin-top:8px" id="coupCode">CODE</div>
                   </div>
                   <div class="right" id="coupState">사용<br>가능</div>
@@ -619,11 +626,11 @@
             <!-- 퀵 액션 -->
             <div class="quick">
               <button type="button" id="btnPlace">
-                <span class="qi">📍</span>
+                <span class="qi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D8A657" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
                 <b>네이버 플레이스 저장</b>
               </button>
               <button type="button" id="btnReceipt">
-                <span class="qi">🧾</span>
+                <span class="qi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D8A657" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"/><path d="M9.5 8h5M9.5 12h5"/></svg></span>
                 <b>영수증 리뷰 안내</b>
               </button>
             </div>
@@ -786,7 +793,7 @@
       var left = GOAL - state.visits;
       status.textContent = state.visits === 0
         ? "방문하실 때마다 한 칸씩 찍힙니다."
-        : "한 번 더 오시면 서비스입니다. (" + left + "번 남음)";
+        : (left === 1 ? "한 번 더 오시면 서비스입니다." : left + "번 더 오시면 서비스입니다.");
     }
 
     el("btnUse").disabled = state.visits < GOAL;
