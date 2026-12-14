@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>로바타소노 서신점 — 무료 플레이스 진단 & 단골 스탬프 데모 | 이엔컴퍼니</title>
+<meta name="description" content="로바타소노 서신점(전주 완산구 새터로 9-1) 사장님께 드리는 무료 플레이스 진단 리포트와 단골·쿠폰 데모. 숯불 꼬치 실물 사진과 손님 화면 체험.">
+<meta property="og:title" content="로바타소노 서신점 — 무료 플레이스 진단 & 단골 데모">
+<meta property="og:description" content="숯불 향 가득한 서신동 이자카야, 지금 잘 되는 것과 단골로 묶는 방법을 한 장에 정리했습니다.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./assets/photo-01-skewers.jpg">
+<meta name="theme-color" content="#0B0B0D">
+<style>
+  :root{
+    --bg:#0B0B0D;
+    --bg-2:#101013;
+    --card:#15151A;
+    --card-2:#1B1B21;
+    --line:#2A2A31;
+    --line-soft:#22222A;
+    --ink:#F2EDE4;
+    --body:#C9C3B8;
+    --muted:#918B82;
+    --gold:#D8A657;
+    --gold-2:#EFCB8C;
+    --gold-soft:rgba(216,166,87,.12);
+    --ember:#C4653F;
+    --ember-soft:rgba(196,101,63,.14);
+    --mint:#6FCF9B;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 46px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--body);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{margin:0;color:var(--ink);line-height:1.32;letter-spacing:-.035em;font-weight:800}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  ul{margin:0;padding:0;list-style:none}
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  ::selection{background:rgba(216,166,87,.28)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;font-weight:750;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold);
+  }
+  .eyebrow::before{content:"";width:20px;height:1px;background:currentColor;opacity:.7}
+  .sec{padding:84px 0}
+  .sec + .sec{border-top:1px solid var(--line-soft)}
+  .sec-head{max-width:660px;margin-bottom:38px}
+  .sec-head h2{font-size:clamp(23px,3.4vw,31px);margin:14px 0 12px}
+  .sec-head p{color:var(--muted);font-size:15.5px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:54px 0 0;
+    background:
+      radial-gradient(120% 80% at 78% -10%, rgba(196,101,63,.20) 0%, rgba(196,101,63,0) 58%),
+      radial-gradient(90% 70% at 6% 4%, rgba(216,166,87,.14) 0%, rgba(216,166,87,0) 60%),
+      linear-gradient(180deg,#0D0D10 0%, #0B0B0D 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:3px 3px;opacity:.5;mix-blend-mode:soft-light;
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:650;color:var(--gold-2);
+    background:var(--gold-soft);border:1px solid rgba(216,166,87,.28);
+    padding:7px 13px;border-radius:999px;letter-spacing:.01em;
+  }
+  .hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  h1.store{
+    font-size:clamp(34px,5.6vw,50px);line-height:1.16;letter-spacing:-.05em;
+    margin:20px 0 0;color:#FBF7EF;
+  }
+  h1.store .sub{display:block;font-size:.44em;letter-spacing:.02em;color:var(--gold);font-weight:700;margin-top:10px}
+  .hero-lead{margin-top:18px;max-width:460px;color:#BDB6AA;font-size:16.5px}
+  .hero-meta{display:flex;flex-direction:column;gap:9px;margin-top:24px}
+  .hero-meta li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#CFC8BC}
+  .hero-meta svg{flex:0 0 auto;margin-top:3px;color:var(--gold);opacity:.9}
+  .gift{
+    margin-top:26px;padding:15px 17px;border-radius:14px;
+    background:linear-gradient(90deg,rgba(216,166,87,.11),rgba(216,166,87,.02));
+    border:1px solid rgba(216,166,87,.22);
+    border-left:3px solid var(--gold);
+    font-size:14px;color:#D6CEC0;
+  }
+  .gift b{color:var(--gold-2);font-weight:700}
+
+  /* photo collage */
+  .shot{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:#111}
+  .shot img{width:100%;height:100%;object-fit:cover}
+  .shot figcaption{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:34px 14px 12px;font-size:12.5px;color:#F0E9DE;line-height:1.4;
+    background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.78) 78%);
+    letter-spacing:-.01em;
+  }
+  .collage{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;height:470px}
+  .collage .col{display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+  .collage .shot:first-child{height:100%}
+  .collage .col .shot{min-height:0}
+  .collage-tag{
+    position:absolute;top:12px;left:12px;z-index:2;
+    font-size:11px;font-weight:700;letter-spacing:.04em;color:#1A1409;
+    background:rgba(239,203,140,.94);padding:4px 9px;border-radius:6px;
+  }
+
+  /* ---------- menu strip ---------- */
+  .menu-band{position:relative;margin-top:52px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.014)}
+  .menu-inner{display:flex;align-items:center;gap:26px;padding:22px 0;flex-wrap:wrap}
+  .menu-label{font-size:11.5px;font-weight:750;letter-spacing:.16em;color:var(--gold);white-space:nowrap}
+  .menu-list{display:flex;flex-wrap:wrap;gap:10px 26px;flex:1;min-width:0}
+  .menu-list li{display:flex;align-items:baseline;gap:9px;font-size:14.5px;color:#DCD5C9}
+  .menu-list b{font-weight:600}
+  .menu-list span{font-size:13px;color:var(--gold-2);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .menu-note{font-size:11.5px;color:#6F6A63;width:100%}
+
+  /* ---------- cards ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .panel{
+    background:linear-gradient(180deg,var(--card) 0%,#131317 100%);
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;
+  }
+  .panel-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .panel-head h3{font-size:17px}
+  .badge{
+    font-size:11px;font-weight:750;letter-spacing:.06em;padding:3px 9px;border-radius:999px;
+  }
+  .badge.good{color:var(--mint);background:rgba(111,207,155,.12)}
+  .badge.gap{color:#E7A07C;background:var(--ember-soft)}
+  .panel > .panel-sub{font-size:13.5px;color:var(--muted);margin-bottom:18px}
+  .item{padding:17px 0;border-top:1px solid var(--line-soft)}
+  .item:first-of-type{border-top:0;padding-top:0}
+  .item h4{font-size:15.5px;display:flex;gap:11px;align-items:flex-start;margin-bottom:7px}
+  .item h4 .ic{flex:0 0 auto;color:var(--mint);margin-top:2px}
+  .item.gap h4 .ic{color:#E7A07C}
+  .item p{font-size:14px;color:#B4AEA3}
+  .item .fix{
+    display:block;margin-top:9px;font-size:13.5px;color:#EBD3A8;
+    padding:10px 12px;border-radius:10px;background:rgba(216,166,87,.075);
+    border-left:2px solid rgba(216,166,87,.55);
+  }
+  .item .fix b{color:var(--gold-2);font-weight:700}
+
+  .oneline{
+    margin-top:20px;padding:24px 26px;border-radius:var(--radius);
+    background:linear-gradient(120deg,rgba(196,101,63,.16),rgba(216,166,87,.06));
+    border:1px solid rgba(216,166,87,.24);
+    font-size:16px;color:#F0E7D9;line-height:1.72;
+  }
+  .oneline b{color:#fff;font-weight:750}
+
+  /* ---------- demo ---------- */
+  .demo-grid{display:grid;grid-template-columns:1fr 392px;gap:40px;align-items:start}
+  .demo-copy h2{font-size:clamp(23px,3.4vw,31px);margin:14px 0 12px}
+  .demo-copy .lead{color:var(--muted);font-size:15.5px;margin-bottom:24px}
+  .flow{display:flex;flex-direction:column;gap:2px;margin-bottom:22px}
+  .flow li{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line-soft)}
+  .flow li:first-child{border-top:0}
+  .flow .n{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+    display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--gold-2);
+    background:var(--gold-soft);border:1px solid rgba(216,166,87,.3);
+  }
+  .flow b{display:block;color:var(--ink);font-size:15px;font-weight:700;margin-bottom:2px}
+  .flow span{font-size:13.5px;color:var(--muted)}
+  .fineprint{font-size:12.5px;color:#6E6A63;line-height:1.7;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid var(--line-soft)}
+
+  /* phone */
+  .phone{
+    position:sticky;top:28px;
+    border-radius:34px;padding:10px;
+    background:linear-gradient(160deg,#2A2A31,#121216 45%,#26262D);
+    border:1px solid #35353D;
+    box-shadow:var(--shadow);
+  }
+  .screen{
+    border-radius:26px;overflow:hidden;background:#0E0E12;
+    border:1px solid #202027;
+  }
+  .screen-top{
+    padding:18px 18px 16px;
+    background:radial-gradient(120% 120% at 80% -30%, rgba(216,166,87,.24), rgba(216,166,87,0) 62%), #14141A;
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .screen-top .eyebrow{font-size:10.5px;letter-spacing:.16em}
+  .screen-top h4{font-size:19px;margin:8px 0 0;color:#FBF6EC;letter-spacing:-.03em}
+  .screen-top .tbl{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+  .chip{font-size:11.5px;color:#D3CBBE;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:3px 9px;border-radius:999px}
+  .screen-body{padding:18px;display:flex;flex-direction:column;gap:16px}
+
+  .stamp-box{padding:18px 16px;border-radius:16px;background:#15151B;border:1px solid var(--line)}
+  .stamp-box .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .stamp-box h5{margin:0;font-size:14.5px;color:#F3EDE2;font-weight:750;letter-spacing:-.02em}
+  .stamp-box .count{font-size:12px;color:var(--gold-2);font-variant-numeric:tabular-nums}
+  .stamp-box .cond{font-size:12.5px;color:#948D83;margin-top:4px;line-height:1.55}
+  .stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px}
+  .stamp{
+    aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;
+    border:1.5px dashed #3A3A44;color:#4E4E58;font-size:12px;font-weight:700;
+    background:radial-gradient(circle at 50% 40%, rgba(255,255,255,.03), transparent 70%);
+    transition:transform .28s cubic-bezier(.34,1.56,.64,1), border-color .25s, color .25s, background .25s;
+  }
+  .stamp.on{
+    border:1.5px solid rgba(216,166,87,.85);color:#1A1305;font-size:19px;
+    background:radial-gradient(circle at 40% 30%, #F4D69B, #D8A657 62%, #B8863C 100%);
+    box-shadow:0 8px 22px rgba(216,166,87,.24), inset 0 1px 0 rgba(255,255,255,.5);
+    transform:scale(1.03);
+  }
+  .stamp.on::after{content:"✓"}
+  .stamp.on span{display:none}
+  .stamp-status{font-size:12.5px;color:#B7B0A5;min-height:20px;margin-top:10px}
+  .stamp-status.win{color:var(--gold-2)}
+
+  .reward{
+    display:none;padding:13px 14px;border-radius:12px;
+    background:linear-gradient(100deg, rgba(216,166,87,.22), rgba(196,101,63,.14));
+    border:1px solid rgba(216,166,87,.4);
+    font-size:13px;color:#F6E7C8;
+  }
+  .reward.show{display:block;animation:pop .4s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;padding:14px 16px;border-radius:13px;font-size:14.5px;font-weight:750;
+    letter-spacing:-.02em;transition:transform .15s ease, filter .2s ease, background .2s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn.gold{background:linear-gradient(180deg,#F0CD8E,#D8A657);color:#1C1406;box-shadow:0 8px 20px rgba(216,166,87,.2)}
+  .btn.gold:hover{filter:brightness(1.06)}
+  .btn.ghost{background:rgba(255,255,255,.045);border:1px solid #33333C;color:#E4DDD1}
+  .btn.ghost:hover{background:rgba(255,255,255,.075)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+  .coupon{
+    display:none;position:relative;border-radius:14px;overflow:hidden;
+    background:linear-gradient(135deg,#FAF3E4,#EBD7B2);color:#2A2418;
+    border:1px solid #D9C08C;
+  }
+  .coupon.show{display:block;animation:pop .4s ease}
+  .coupon .inner{display:flex;align-items:stretch}
+  .coupon .left{padding:15px 14px;flex:1;min-width:0}
+  .coupon .t1{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#8A6A2E}
+  .coupon .t2{font-size:14.5px;font-weight:800;margin:5px 0 3px;letter-spacing:-.03em}
+  .coupon .t3{font-size:11.5px;color:#6B5B3C}
+  .coupon .right{
+    width:78px;flex:0 0 78px;display:grid;place-items:center;text-align:center;
+    border-left:1.5px dashed #C7AE79;background:rgba(255,255,255,.35);
+    font-size:10px;font-weight:800;color:#7A5F2C;letter-spacing:.08em;line-height:1.5;
+  }
+  .coupon.used{filter:grayscale(.55);opacity:.72}
+  .coupon.used .right{color:#7C7C7C;border-left-color:#BEBEBE}
+  .coupon .code{font-size:11px;color:#7A6A4C;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+  .coupon-actions{display:flex;gap:8px;margin-top:9px}
+  .coupon-actions button{font-size:12px;font-weight:700;color:#D8D1C5;padding:7px 11px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid #33333C}
+
+  .quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .quick button{
+    display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+    padding:12px 13px;border-radius:12px;text-align:left;
+    background:#15151B;border:1px solid var(--line);transition:border-color .2s, background .2s;
+  }
+  .quick button:hover{border-color:rgba(216,166,87,.4);background:#191920}
+  .quick .qi{font-size:15px;line-height:1}
+  .quick b{font-size:12.5px;color:#E6DFD3;font-weight:700;letter-spacing:-.02em}
+
+  .placecard{
+    display:none;padding:14px;border-radius:13px;background:#15151B;border:1px solid var(--line);
+  }
+  .placecard.show{display:block;animation:pop .35s ease}
+  .placecard .pc-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .placecard .pc-name{font-size:14px;font-weight:750;color:#F2ECE1}
+  .placecard .pc-sub{font-size:11.5px;color:#8C867C;margin-top:2px}
+  .save-btn{
+    font-size:12px;font-weight:750;color:var(--gold-2);
+    border:1px solid rgba(216,166,87,.45);background:rgba(216,166,87,.1);
+    padding:7px 12px;border-radius:9px;white-space:nowrap;
+  }
+  .save-btn.saved{background:rgba(216,166,87,.9);color:#1C1406;border-color:transparent}
+  .placecard .pc-note{font-size:12px;color:#B9B2A6;margin-top:11px;line-height:1.6;padding-top:11px;border-top:1px solid var(--line-soft)}
+
+  .receipt{display:none;padding:14px;border-radius:13px;background:#15151B;border:1px solid var(--line)}
+  .receipt.show{display:block;animation:pop .35s ease}
+  .receipt ol{counter-reset:r;display:flex;flex-direction:column;gap:9px}
+  .receipt li{display:flex;gap:10px;font-size:13px;color:#C6BFB3;counter-increment:r}
+  .receipt li::before{
+    content:counter(r);flex:0 0 auto;width:19px;height:19px;border-radius:50%;
+    display:grid;place-items:center;font-size:11px;font-weight:800;
+    color:var(--gold-2);background:var(--gold-soft);margin-top:2px;
+  }
+  .receipt .note{font-size:11.5px;color:#7F7A72;margin-top:11px;padding-top:10px;border-top:1px solid var(--line-soft);line-height:1.6}
+
+  .reset{
+    align-self:center;font-size:11.5px;color:#6E6A63;text-decoration:underline;
+    text-underline-offset:3px;padding:2px 0;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);
+    background:#F5EBD8;color:#241C0D;font-size:13px;font-weight:700;
+    padding:12px 18px;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:60;
+    max-width:calc(100% - 40px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- contact ---------- */
+  .contact{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:22px;margin-top:8px;
+  }
+  .steps{display:grid;gap:12px}
+  .steps li{display:flex;gap:14px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.022);border:1px solid var(--line-soft)}
+  .steps .sn{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.08em;flex:0 0 auto;padding-top:2px}
+  .steps b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+  .steps span{font-size:13px;color:var(--muted)}
+  .card-contact{
+    padding:28px 26px;border-radius:20px;
+    background:linear-gradient(160deg,rgba(216,166,87,.14),rgba(196,101,63,.07) 55%, rgba(255,255,255,.02));
+    border:1px solid rgba(216,166,87,.28);
+  }
+  .card-contact .cap{font-size:11.5px;font-weight:750;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+  .card-contact h3{font-size:20px;margin:10px 0 6px;letter-spacing:-.04em}
+  .card-contact .who{font-size:13.5px;color:#C0B9AD;margin-bottom:20px}
+  .card-contact .who b{color:#F1E9DC;font-weight:700}
+  .contact-lines{display:flex;flex-direction:column;gap:1px;border-radius:12px;overflow:hidden;background:rgba(0,0,0,.28);margin-bottom:16px}
+  .contact-lines > div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:rgba(255,255,255,.03)}
+  .contact-lines .k{font-size:12px;color:#948D83;letter-spacing:.02em}
+  .contact-lines .v{font-size:14px;color:#F0E9DC;font-weight:700;letter-spacing:.01em}
+  .contact-lines .v a{color:#F0E9DC}
+  .copy-btn{font-size:11.5px;font-weight:700;color:var(--gold-2);border:1px solid rgba(216,166,87,.35);padding:5px 9px;border-radius:7px;background:rgba(216,166,87,.08)}
+  .card-contact .note{font-size:12.5px;color:#A8A196;line-height:1.7}
+
+  footer{border-top:1px solid var(--line-soft);padding:30px 0 46px;font-size:12px;color:#6B6660;line-height:1.9}
+  footer b{color:#948D83;font-weight:600}
+
+  .mobile-cta{display:none}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:32px}
+    .collage{height:340px}
+    .demo-grid{grid-template-columns:1fr;gap:30px}
+    .phone{position:static;max-width:392px;margin:0 auto;width:100%}
+    .grid2{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    .sec{padding:60px 0}
+    .hero{padding-top:40px}
+    .collage{height:300px;grid-template-columns:1.15fr 1fr;gap:9px}
+    .collage .col{gap:9px}
+    .menu-inner{gap:14px;padding:18px 0}
+    .menu-list{gap:8px 18px}
+    .panel{padding:22px 18px;border-radius:16px}
+    .oneline{padding:20px 18px;font-size:15px}
+    .screen-body{padding:15px}
+    .card-contact{padding:22px 18px}
+    body{padding-bottom:70px}
+    .mobile-cta{
+      display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;
+      gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(12,12,15,.92);backdrop-filter:blur(12px);
+      border-top:1px solid #26262E;
+    }
+    .mobile-cta a,.mobile-cta button{
+      flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+      padding:12px 8px;border-radius:11px;font-size:13.5px;font-weight:750;letter-spacing:-.02em;
+    }
+    .mobile-cta .call{background:linear-gradient(180deg,#F0CD8E,#D8A657);color:#1C1406}
+    .mobile-cta .kakao{background:rgba(255,255,255,.06);border:1px solid #34343D;color:#EDE6DA}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-tag"><span class="dot"></span>2026.12.14 · 사장님께 드리는 무료 샘플</span>
+        <h1 class="store">로바타소노<span class="sub">서신직영점</span></h1>
+        <p class="hero-lead">숯불 향 가득한 서신동 이자카야.<br>지금 잘 되고 있는 것과, 손님을 단골로 묶는 방법을 한 장에 정리했습니다.</p>
+
+        <ul class="hero-meta">
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>전북 전주시 완산구 새터로 9-1 1층<br><span style="color:#948D83;font-size:13px">서신동 먹자골목 · 대동국수 맞은편</span></span>
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>매일 17:00 – 02:00 <span style="color:#948D83;font-size:13px">· 라스트오더 01:00</span></span>
+          </li>
+        </ul>
+
+        <div class="gift">
+          비용 없이 드리는 <b>플레이스 진단 리포트</b>와 <b>손님용 단골·쿠폰 데모</b>입니다.
+          사진은 2026년 12월 14일 매장에서 직접 촬영한 것입니다. 그대로 쓰셔도 됩니다.
+        </div>
+      </div>
+
+      <div class="collage" aria-label="매장 실물 사진">
+        <figure class="shot" style="margin:0">
+          <span class="collage-tag">오늘 촬영</span>
+          <img src="./assets/photo-01-skewers.jpg" alt="숯불 꼬치 모둠과 노른자 츠쿠네" loading="eager" width="900" height="1200">
+          <figcaption>모둠 꼬치 9종 &amp; 노른자 츠쿠네</figcaption>
+        </figure>
+        <div class="col">
+          <figure class="shot" style="margin:0">
+            <img src="./assets/photo-02-plate.jpg" alt="사각 접시에 담긴 숯불 꼬치구이" loading="lazy" width="900" height="1200">
+            <figcaption>숯불 직화 꼬치구이</figcaption>
+          </figure>
+          <figure class="shot" style="margin:0">
+            <img src="./assets/photo-03-dessert.jpg" alt="감자샐러드와 떡구이" loading="lazy" width="900" height="1200">
+            <figcaption>감자샐러드 &amp; 떡구이</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-band">
+    <div class="wrap menu-inner">
+      <span class="menu-label">대표 메뉴</span>
+      <ul class="menu-list">
+        <li><b>모둠 꼬치 9종</b><span>22,000원</span></li>
+        <li><b>소노한상</b><span>52,000원</span></li>
+        <li><b>연어&amp;단새우 반반</b><span>39,000원</span></li>
+        <li><b>백합술찜</b><span>24,000원</span></li>
+        <li><b>명란크림우동</b><span>17,000원</span></li>
+      </ul>
+      <span class="menu-note">메뉴와 가격은 매장 게시 기준으로 적었습니다. 바뀐 부분은 알려 주시면 바로 고쳐 드립니다.</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 01 진단 ================= -->
+<section class="sec" id="diagnosis">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">01 — 무료 진단</span>
+      <h2>잘 되고 있는 세 가지,<br>새는 곳 세 군데</h2>
+      <p>비용을 받기 전에 매장 상황부터 정리했습니다. 좋은 말만 적지 않고, 들어온 손님을 다시 부르는 데 비어 있는 부분을 짚었습니다.</p>
+    </div>
+
+    <div class="grid2">
+      <!-- 강점 -->
+      <article class="panel">
+        <div class="panel-head">
+          <h3>지금 강점</h3>
+          <span class="badge good">그대로 두십시오</span>
+        </div>
+        <p class="panel-sub">새 손님을 끌어오는 힘은 이미 갖춰져 있습니다.</p>
+
+        <div class="item">
+          <h4><span class="ic">✦</span>숯불 직화 로바타야키</h4>
+          <p>꼬치를 숯불에 직접 굽습니다. 사진에서도 그을음과 참깨, 노른자 소스가 그대로 보입니다. 꼬치구이를 파는 집은 많아도 이 향과 자리 감각은 쉽게 따라오지 못합니다.</p>
+        </div>
+        <div class="item">
+          <h4><span class="ic">✦</span>별점 4.2 ~ 5.0 구간</h4>
+          <p>리뷰 별점이 4.2~5.0에서 유지됩니다. 맛과 분위기로 이미 신뢰를 쌓았다는 뜻이고, 남은 문제는 그 신뢰를 ‘다음 방문’으로 넘기는 일입니다.</p>
+        </div>
+        <div class="item">
+          <h4><span class="ic">✦</span>체험단을 꾸준히 운영</h4>
+          <p>체험단을 직접 신청해 운영하며 새 손님을 들이고 계십니다. 새 손님을 만드는 일은 이미 검증됐습니다. 다만 그 손님이 한 번 오고 사라지는 것이 아쉽습니다.</p>
+        </div>
+      </article>
+
+      <!-- 개선 -->
+      <article class="panel">
+        <div class="panel-head">
+          <h3>개선 포인트</h3>
+          <span class="badge gap">세 군데</span>
+        </div>
+        <p class="panel-sub">매출이 새는 지점이 아니라, 다시 오게 하는 지점입니다.</p>
+
+        <div class="item gap">
+          <h4><span class="ic">①</span>매달 나가는 비용이 ‘다음 방문’으로 이어지지 않습니다</h4>
+          <p>체험단 플랫폼(리뷰노트 등)은 건당 수수료가 붙습니다. 3만 원짜리 한 건이 몇 번 쌓이면 한 달 고정비가 되는데, 손님은 그 한 번으로 끝나는 경우가 많습니다.</p>
+          <span class="fix"><b>제안</b> — 같은 돈이면 손님 연락처가 남는 쪽에 쓰는 게 남습니다. 체험단은 유지하시되, 방문 손님은 매장 DB로 남기는 선을 하나 더 두는 방식입니다.</span>
+        </div>
+
+        <div class="item gap">
+          <h4><span class="ic">②</span>‘서신동 술집·이자카야·전주 꼬치구이’ 검색에서 먼저 눌리는 세팅이 비어 있습니다</h4>
+          <p>손님은 목록에서 저장 수·쿠폰·소식이 붙은 집을 먼저 누릅니다. 지금은 상세 페이지까지 들어와야 메뉴와 가격이 보이는 구조라 한 단계를 더 건너야 합니다.</p>
+          <span class="fix"><b>제안</b> — 저장하기·쿠폰·소식 세 칸을 채우는 것만으로 같은 노출에서 클릭이 달라집니다. 여기에 ‘3번 오면 서비스’ 한 줄을 얹으면 저장할 이유가 생깁니다.</span>
+        </div>
+
+        <div class="item gap">
+          <h4><span class="ic">③</span>다시 오게 하는 장치가 없습니다</h4>
+          <p>방문한 손님이 사장님 쪽에 남지 않습니다. 다음에 언제, 무슨 안내로 부를지 알 수 없으니 매번 새 손님을 데려오는 값(체험단·광고)을 다시 치르게 됩니다.</p>
+          <span class="fix"><b>제안</b> — 테이블 QR 한 장이면 손님이 자기 휴대폰에 스탬프를 쌓습니다. 세 번째 방문에 서비스 하나, 그게 재방문의 이유가 됩니다. 아래에 실제 화면을 붙였습니다.</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="oneline">
+      정리하면 — <b>새 손님은 이미 잘 들이고 계십니다.</b> 지금 필요한 건 들어온 손님을 <b>세 번 더 부르는 장치</b>이고, 이 페이지의 데모가 그 장치입니다.
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 데모 ================= -->
+<section class="sec" id="demo">
+  <div class="wrap">
+    <div class="demo-grid">
+      <div class="demo-copy">
+        <span class="eyebrow">02 — 전용 데모</span>
+        <h2>로바타소노 손님 화면</h2>
+        <p class="lead">테이블 QR이나 링크로 손님이 접속하는 화면입니다. 오른쪽 화면의 버튼을 직접 눌러 보십시오. 실제 화면과 똑같이 움직입니다.</p>
+
+        <ul class="flow">
+          <li>
+            <span class="n">1</span>
+            <div><b>테이블 QR 한 장으로 시작</b><span>앱 설치도, 회원가입도 없습니다. 저장도 필요 없습니다.</span></div>
+          </li>
+          <li>
+            <span class="n">2</span>
+            <div><b>세 번 오시면 서비스 하나</b><span>스탬프는 손님 휴대폰에 남고, 사장님은 방문 기록을 매장 계정에서 봅니다.</span></div>
+          </li>
+          <li>
+            <span class="n">3</span>
+            <div><b>오늘 온 손님에게는 쿠폰을 바로</b><span>“다시 오실 때 쓰세요” 한 장이 두 번째 방문을 만듭니다.</span></div>
+          </li>
+          <li>
+            <span class="n">4</span>
+            <div><b>저장하기·영수증 리뷰도 같은 화면에서</b><span>플레이스 저장과 리뷰를 따로 안내할 필요가 없습니다.</span></div>
+          </li>
+        </ul>
+
+        <p class="fineprint">
+          아래 화면은 체험용입니다. 스탬프·쿠폰은 이 기기 안에만 저장되고 어디로도 전송되지 않습니다.
+          실제로 도입하시면 손님 기록은 매장 계정에만 쌓이고, 서비스 조건(몇 번에 무엇을)은 매장에서 정하신 대로 바꿔 드립니다.
+        </p>
+      </div>
+
+      <!-- PHONE -->
+      <div class="phone">
+        <div class="screen">
+          <div class="screen-top">
+            <span class="eyebrow">ROBATASONO SEOSIN</span>
+            <h4>로바타소노 서신점</h4>
+            <div class="tbl">
+              <span class="chip">테이블 3</span>
+              <span class="chip" id="todayChip">오늘</span>
+              <span class="chip">단골 스탬프</span>
+            </div>
+          </div>
+
+          <div class="screen-body">
+            <!-- 스탬프 -->
+            <div class="stamp-box">
+              <div class="row">
+                <h5>단골 스탬프</h5>
+                <span class="count" aria-live="polite"><span id="visitCount">0</span> / 3</span>
+              </div>
+              <p class="cond">3번째 방문에 하이볼 1잔 또는 꼬치 2종 서비스 (예시)</p>
+
+              <div class="stamps" role="img" aria-label="스탬프 3칸">
+                <div class="stamp" id="s1"><span>1</span></div>
+                <div class="stamp" id="s2"><span>2</span></div>
+                <div class="stamp" id="s3"><span>3</span></div>
+              </div>
+
+              <div class="stamp-status" id="stampStatus" aria-live="polite">방문하실 때마다 한 칸씩 찍힙니다.</div>
+            </div>
+
+            <div class="reward" id="reward">
+              🎉 세 칸이 다 찼습니다. <b>하이볼 1잔 또는 꼬치 2종</b>을 받으실 수 있습니다. (예시 조건)
+            </div>
+
+            <div class="btn-row">
+              <button class="btn gold" id="btnStamp" type="button">방문 적립 (데모)</button>
+              <button class="btn ghost" id="btnUse" type="button" disabled>서비스 받기</button>
+            </div>
+
+            <!-- 쿠폰 -->
+            <div>
+              <button class="btn ghost" id="btnCoupon" type="button" style="width:100%">재방문 쿠폰 받기</button>
+              <div class="coupon" id="coupon" role="group" aria-label="발급된 쿠폰">
+                <div class="inner">
+                  <div class="left">
+                    <div class="t1">WELCOME COUPON</div>
+                    <div class="t2">하이볼 1잔 서비스</div>
+                    <div class="t3">다음 방문 시 1회 · <span id="coupExp">14일</span> 이내</div>
+                    <div class="code" style="margin-top:8px" id="coupCode">CODE</div>
+                  </div>
+                  <div class="right" id="coupState">사용<br>가능</div>
+                </div>
+              </div>
+              <div class="coupon-actions" id="coupActions" style="display:none">
+                <button type="button" id="btnCouponUse">사용 처리 (데모)</button>
+                <button type="button" id="btnCouponCopy">코드 복사</button>
+              </div>
+            </div>
+
+            <!-- 퀵 액션 -->
+            <div class="quick">
+              <button type="button" id="btnPlace">
+                <span class="qi">📍</span>
+                <b>네이버 플레이스 저장</b>
+              </button>
+              <button type="button" id="btnReceipt">
+                <span class="qi">🧾</span>
+                <b>영수증 리뷰 안내</b>
+              </button>
+            </div>
+
+            <div class="placecard" id="placeCard">
+              <div class="pc-top">
+                <div>
+                  <div class="pc-name">로바타소노 서신점</div>
+                  <div class="pc-sub">이자카야 · 전주 완산구 새터로 9-1</div>
+                </div>
+                <button class="save-btn" id="btnSave" type="button">저장</button>
+              </div>
+              <div class="pc-note">지도에서 한 번 저장해 두시면, 다음에 ‘서신동 술집’으로 검색하실 때 목록에 먼저 보입니다. <br><span style="color:#7F7A72">(데모 화면입니다. 실제로는 매장 네이버 플레이스로 연결됩니다.)</span></div>
+            </div>
+
+            <div class="receipt" id="receiptCard">
+              <ol>
+                <li><span>네이버 지도에서 매장을 엽니다.</span></li>
+                <li><span>리뷰 쓰기 → <b style="color:#F0E9DC">영수증 리뷰</b>를 고릅니다.</span></li>
+                <li><span>결제 영수증을 찍으면 리뷰가 등록됩니다.</span></li>
+              </ol>
+              <p class="note">영수증 리뷰는 결제 후 일정 기간 안에만 쓸 수 있고, 네이버페이 포인트 적립 대상입니다(조건은 네이버 정책에 따릅니다). 사진 한 장을 같이 올리시면 목록에서 훨씬 눈에 띕니다.</p>
+            </div>
+
+            <button class="reset" id="btnReset" type="button">데모 초기화</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 협업 ================= -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">03 — 이엔컴퍼니</span>
+      <h2>이 페이지는 사장님 매장 것이라,<br>그대로 쓰셔도 됩니다</h2>
+      <p>이엔컴퍼니는 매장 재방문을 관리하는 ‘단골커넥트’를 만듭니다. 진단과 데모는 값 없이 드렸습니다. 쓰실 생각이 있으실 때만 연락 주십시오.</p>
+    </div>
+
+    <div class="contact">
+      <ul class="steps">
+        <li>
+          <span class="sn">01</span>
+          <div><b>매장 정보 확인</b><span>상호·메뉴·가격·사진·영업시간을 받아 손님 화면에 그대로 넣습니다. 사진은 오늘 찍은 것으로도 충분합니다.</span></div>
+        </li>
+        <li>
+          <span class="sn">02</span>
+          <div><b>테이블 QR 제작</b><span>테이블마다 붙일 QR과 카운터용 안내판을 만들어 드립니다. 손님은 찍기만 하면 됩니다.</span></div>
+        </li>
+        <li>
+          <span class="sn">03</span>
+          <div><b>적립 조건은 매장에서 정합니다</b><span>몇 번에 무엇을 줄지, 쿠폰은 며칠 안에 쓸지 — 사장님이 정하시면 그대로 세팅합니다.</span></div>
+        </li>
+      </ul>
+
+      <div class="card-contact">
+        <span class="cap">무료 상담</span>
+        <h3>부담 없이 전화나 카톡 주십시오</h3>
+        <p class="who">이엔컴퍼니 <b>대표 김석진</b> · 매장 재방문 관리 ‘단골커넥트’</p>
+
+        <div class="contact-lines">
+          <div>
+            <span class="k">전화</span>
+            <span class="v"><a href="tel:+821050462211">010-5046-2211</a></span>
+          </div>
+          <div>
+            <span class="k">카카오톡</span>
+            <span class="v" style="display:flex;align-items:center;gap:8px">kkiddf0248
+              <button class="copy-btn" type="button" data-copy="kkiddf0248">복사</button>
+            </span>
+          </div>
+          <div>
+            <span class="k">메일</span>
+            <span class="v" style="font-size:13px"><a href="mailto:contact@dangolconnect.kr">contact@dangolconnect.kr</a></span>
+          </div>
+        </div>
+
+        <a class="btn gold" href="tel:+821050462211" style="text-decoration:none">010-5046-2211 전화하기</a>
+        <p class="note" style="margin-top:13px">상담만 하시고 진행하지 않으셔도 됩니다. 이미 쓰고 계신 체험단·플레이스 세팅을 그대로 두고, 빠진 부분만 채우는 방법도 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>이엔컴퍼니</b> · 대표 김석진 · 사업자등록번호 751-08-01840<br>
+    010-5046-2211 · 카카오톡 kkiddf0248 · contact@dangolconnect.kr<br>
+    이 페이지는 로바타소노 서신점 사장님께 드리는 무료 샘플입니다. (2026.12.14 제작)
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="call" href="tel:+821050462211">전화 상담</a>
+  <button class="kakao" type="button" data-copy="kkiddf0248">카톡 아이디 복사</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "robatasono_demo_v1";
+  var GOAL = 3;
+
+  var el = function (id) { return document.getElementById(id); };
+  var state = load();
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (s && typeof s === "object") {
+          s.visits = Math.max(0, Math.min(GOAL, s.visits | 0));
+          return s;
+        }
+      }
+    } catch (e) {}
+    return { visits: 0, coupon: null, placeSaved: false };
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function dstr(d) { return d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate()); }
+
+  var today = new Date();
+  el("todayChip").textContent = dstr(today).slice(5) + " 방문";
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = el("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+
+  function render() {
+    for (var i = 1; i <= GOAL; i++) {
+      var s = el("s" + i);
+      if (!s) continue;
+      if (i <= state.visits) s.classList.add("on");
+      else s.classList.remove("on");
+    }
+    el("visitCount").textContent = state.visits;
+
+    var status = el("stampStatus");
+    status.classList.remove("win");
+    if (state.visits >= GOAL) {
+      status.textContent = "서비스를 받으실 수 있습니다.";
+      status.classList.add("win");
+      el("reward").classList.add("show");
+    } else {
+      el("reward").classList.remove("show");
+      var left = GOAL - state.visits;
+      status.textContent = state.visits === 0
+        ? "방문하실 때마다 한 칸씩 찍힙니다."
+        : "한 번 더 오시면 서비스입니다. (" + left + "번 남음)";
+    }
+
+    el("btnUse").disabled = state.visits < GOAL;
+    el("btnStamp").disabled = state.visits >= GOAL;
+
+    // coupon
+    var c = state.coupon;
+    var box = el("coupon");
+    if (c) {
+      box.classList.add("show");
+      box.classList.toggle("used", !!c.used);
+      el("coupCode").textContent = c.code;
+      el("coupExp").textContent = c.exp;
+      el("coupState").innerHTML = c.used ? "사용<br>완료" : "사용<br>가능";
+      el("coupActions").style.display = "flex";
+      el("btnCouponUse").disabled = !!c.used;
+      el("btnCoupon").style.display = "none";
+    } else {
+      box.classList.remove("show");
+      el("coupActions").style.display = "none";
+      el("btnCoupon").style.display = "block";
+    }
+
+    // place
+    el("placeCard").classList.toggle("show", !!state.placeOpen);
+    var sb = el("btnSave");
+    sb.textContent = state.placeSaved ? "★ 저장됨" : "저장";
+    sb.classList.toggle("saved", !!state.placeSaved);
+
+    el("receiptCard").classList.toggle("show", !!state.receiptOpen);
+  }
+
+  function newCode() {
+    var s = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", out = "";
+    for (var i = 0; i < 4; i++) out += s.charAt(Math.floor(Math.random() * s.length));
+    return "RS-" + out;
+  }
+
+  el("btnStamp").addEventListener("click", function () {
+    if (state.visits >= GOAL) return;
+    state.visits++;
+    save(); render();
+    if (state.visits >= GOAL) toast("세 칸이 다 찼습니다 — 서비스 받기 버튼을 눌러 보세요");
+  });
+
+  el("btnUse").addEventListener("click", function () {
+    if (state.visits < GOAL) return;
+    state.visits = 0;
+    save(); render();
+    toast("서비스 교환 완료 (데모) · 스탬프를 새로 시작합니다");
+  });
+
+  el("btnCoupon").addEventListener("click", function () {
+    var d = new Date();
+    d.setDate(d.getDate() + 14);
+    state.coupon = { code: newCode(), exp: d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate()) + "까지", used: false };
+    save(); render();
+    toast("쿠폰이 발급되었습니다 (데모)");
+  });
+
+  el("btnCouponUse").addEventListener("click", function () {
+    if (!state.coupon || state.coupon.used) return;
+    state.coupon.used = true;
+    save(); render();
+    toast("사용 처리되었습니다 (데모)");
+  });
+
+  el("btnCouponCopy").addEventListener("click", function () {
+    if (!state.coupon) return;
+    copyText(state.coupon.code, "쿠폰 코드 " + state.coupon.code + " 를 복사했습니다");
+  });
+
+  el("btnPlace").addEventListener("click", function () {
+    state.placeOpen = !state.placeOpen;
+    if (state.placeOpen === false) state.placeSaved = false;
+    save(); render();
+  });
+
+  el("btnSave").addEventListener("click", function () {
+    state.placeSaved = !state.placeSaved;
+    save(); render();
+    toast(state.placeSaved ? "플레이스에 저장했습니다 (데모)" : "저장을 취소했습니다 (데모)");
+  });
+
+  el("btnReceipt").addEventListener("click", function () {
+    state.receiptOpen = !state.receiptOpen;
+    save(); render();
+  });
+
+  el("btnReset").addEventListener("click", function () {
+    state = { visits: 0, coupon: null, placeSaved: false, placeOpen: false, receiptOpen: false };
+    save(); render();
+    toast("데모를 처음 상태로 돌렸습니다");
+  });
+
+  function copyText(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(msg); }, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); toast(msg); } catch (e) { toast("복사가 막혀 있습니다: " + text); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+    b.addEventListener("click", function () {
+      copyText(b.getAttribute("data-copy"), "카카오톡 아이디 " + b.getAttribute("data-copy") + " 를 복사했습니다");
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
