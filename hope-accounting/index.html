@@ -888,8 +888,11 @@ function loadFromText(text, fileName){
 
   var list = [], skipped = 0;
   parsed.body.forEach(function(c){
-    var d = normDate(c[iDate] == null ? '' : c[iDate]);
+    var rawDate = String(c[iDate] == null ? '' : c[iDate]);
+    var d = normDate(rawDate);
     if (!d){ skipped++; return; }
+    var tm = rawDate.match(/(\d{1,2}):(\d{2})/);
+    var tstr = tm ? (pad(+tm[1],2) + ':' + tm[2]) : '00:00';
     var memo = (iMemo >= 0 ? c[iMemo] : '') || '';
     var party = (iParty >= 0 ? c[iParty] : '') || '';
     var inAmt = iIn >= 0 ? Math.abs(num(c[iIn])) : 0;
@@ -903,7 +906,7 @@ function loadFromText(text, fileName){
     var isIn = inAmt > 0;
     var k = classify(memo, party, isIn);
     list.push({
-      d:d, t:'00:00', memo:memo || '(적요 없음)', party:party || '(상대 미상)',
+      d:d, t:tstr, memo:memo || '(적요 없음)', party:party || '(상대 미상)',
       in:inAmt, out:outAmt, acc:k.acc, fund:k.fund, src:k.src, conf:k.conf, why:k.why,
       need:k.need, cands:k.need ? k.cands : null,
       basis:k.need ? ('규칙·이력에 확실히 걸리지 않아 검토 대상입니다. ' + k.why) : ''
@@ -977,7 +980,7 @@ function renderTbl2(){
           ? '<span class="muted">' + esc(acc) + '</span>'
           : '<b>' + esc(acc) + '</b>') + '</td>' +
       '<td>' + (r.resolved ? '<span class="tag ok">담당자 확정</span>' : srcTag(r.src)) + ' <span class="muted" style="font-size:11.4px">' + esc(r.why) + '</span></td>' +
-      '<td><div class="conf"><span class="bar' + barCls + '"><i style="width:' + Math.round(r.conf*100) + '%"></i></span><span class="v">' + pct(r.conf) + '</span></div>' + who + '</td>' +
+      '<td><div style="display:flex;align-items:center;gap:7px"><div class="conf"><span class="bar' + barCls + '"><i style="width:' + Math.round(r.conf*100) + '%"></i></span><span class="v">' + pct(r.conf) + '</span></div>' + who + '</div></td>' +
     '</tr>';
   }).join('');
 }
