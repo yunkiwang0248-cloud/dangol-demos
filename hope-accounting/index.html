@@ -783,7 +783,7 @@ function renderSum1(){
   var outs = rows.reduce(function(a,r){ return a + r.outAmt; }, 0);
   var last = rows[rows.length-1];
   box.innerHTML =
-    stat('기간', rows[0].date.slice(5) + ' ~ ' + last.date.slice(5), '') +
+    stat('기간', rows[0].date.slice(5).replace('-','/') + '–' + last.date.slice(5).replace('-','/'), '') +
     stat('거래 건수', rows.length, '건') +
     stat('입금 합계', won(ins), '원', 'hl') +
     stat('출금 합계', won(outs), '원') +
