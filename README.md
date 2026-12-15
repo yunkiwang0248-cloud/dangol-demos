@@ -12,6 +12,7 @@
 | `/seller/` | 당근 판매자 1기 판매보고 데모 | https://danggeun-seller-1gi.netlify.app |
 | `/market-seller/` | **마켓셀러 주문·송장·품절·일일정산 자동화 데모** (쿠팡·스마트스토어·지마켓·옥션·11번가) | — (직접 제작) |
 | `/hope-accounting/` | **통장 엑셀 → 희망이음 회계 자동 입력 4단계 데모** (은행 3종·과목 자동 분류·결의서 등록) | — (직접 제작) |
+| `/rose-ngo/` | **사단법인 로즈인터내셔널 NGO 홈페이지 제안 시안** (15개 메뉴·30페이지 구조, 일시/결연 후원 탭, 캠페인 상세, 공지·활동소식, MRM 연결 안내) | — (직접 제작) |
 | `/db/tax/` | 법인 세무·경정청구 DB | https://dangol-tax-db.netlify.app |
 | `/db/policy/` | 정책자금·정부지원금 진단 DB | https://boisterous-marigold-14d555.netlify.app |
 | `/db/rent/` | 장기렌트·리스 견적 DB | https://incomparable-bienenstitch-c63c5c.netlify.app |
@@ -31,6 +32,7 @@
 | 당근셀러 판매보고 | https://yunkiwang0248-cloud.github.io/dangol-demos/seller/ |
 | 마켓셀러 주문·송장·정산 | https://yunkiwang0248-cloud.github.io/dangol-demos/market-seller/ |
 | 통장 엑셀→희망이음 4단계 | https://yunkiwang0248-cloud.github.io/dangol-demos/hope-accounting/ |
+| **로즈인터내셔널 NGO 시안** | https://yunkiwang0248-cloud.github.io/dangol-demos/rose-ngo/ |
 | 법인 세무·경정청구 DB | https://yunkiwang0248-cloud.github.io/dangol-demos/db/tax/ |
 | 정책자금 진단 DB | https://yunkiwang0248-cloud.github.io/dangol-demos/db/policy/ |
 | 장기렌트 견적 DB | https://yunkiwang0248-cloud.github.io/dangol-demos/db/rent/ |
