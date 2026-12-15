@@ -76,8 +76,8 @@
     width:22px;height:22px;flex:none;border-radius:7px;background:var(--line2);color:var(--muted);
     font-size:11.5px;font-weight:800;display:grid;place-items:center;margin-top:1px
   }
-  .stepper .t{font-size:12.8px;font-weight:800;color:var(--navy);line-height:1.3}
-  .stepper .s{font-size:11.4px;color:var(--muted);margin-top:2px}
+  .stepper .t{display:block;font-size:12.8px;font-weight:800;color:var(--navy);line-height:1.3}
+  .stepper .s{display:block;font-size:11.4px;color:var(--muted);margin-top:2px}
   .stepper button.on{background:var(--navy);border-color:var(--navy);box-shadow:var(--sh)}
   .stepper button.on .n{background:var(--mint);color:#06281F}
   .stepper button.on .t{color:#fff}
@@ -416,7 +416,7 @@
             <tr><td class="src">적요 · 거래내용 · 기재내용</td><td class="src">적요</td><td class="to">적요(결의 내용)</td></tr>
             <tr><td class="src">입금액 · 맡기신금액 · (+)부호</td><td class="src">입금액</td><td class="to">수입결의서 금액</td></tr>
             <tr><td class="src">출금액 · 찾으신금액 · (−)부호</td><td class="src">출금액</td><td class="to">지출결의서 금액</td></tr>
-            <tr><td class="src">상대계좌 · 거래점</td><td class="src">상대방 · 사업자번호</td><td class="to">거래처</td></tr>
+            <tr><td class="src">보낸분/받는분 · 상대계좌</td><td class="src">상대방 · 사업자번호</td><td class="to">거래처</td></tr>
             <tr><td class="src">— (분류 엔진)</td><td class="src">계정과목</td><td class="to">예산계정(관 › 항 › 목)</td></tr>
             <tr><td class="src">— (분류 엔진)</td><td class="src">자금원천</td><td class="to">자금원천(보조금·후원금·자체)</td></tr>
             <tr><td class="src">— (고정)</td><td class="src">계좌</td><td class="to">상대계정 = 보통예금</td></tr>
@@ -451,7 +451,7 @@
     <div class="grid2">
       <div class="card">
         <h2><span class="no">3</span> 검토 필요 건만 모아 보기</h2>
-        <p class="hint">AI 후보를 누르면 확정됩니다. 확정한 내용은 <b>규칙으로 저장</b>되어 다음 달 같은 거래는 자동 확정됩니다.</p>
+        <p class="hint">AI 후보를 누르면 그 과목으로 <b>확정</b>됩니다. 판단이 안 되는 건은 <b>보류</b>로 다음 달에 넘깁니다. 확정한 내용은 <b>규칙으로 저장</b>되어 다음 달 같은 거래는 자동 확정됩니다.</p>
         <div id="reviewList"></div>
         <div class="btnrow" style="margin-top:6px">
           <button type="button" class="btn primary sm" id="btnBulk">권장 후보로 일괄 확정</button>
@@ -503,7 +503,7 @@
         </div>
         <div class="btnrow" style="margin-top:14px">
           <button type="button" class="btn navy" id="btnRun">등록 시뮬레이션 실행</button>
-          <button type="button" class="btn sm" id="btnAgain">다시 실행</button>
+          <button type="button" class="btn sm" id="btnPrev4b">← 3단계 검토로</button>
         </div>
         <div class="callout warn" style="margin-top:14px;font-size:12px" id="modeNote"></div>
         <div class="callout" style="margin-top:10px;font-size:12px">
@@ -625,10 +625,10 @@ var TX = [
 /* ── 은행별 양식 (같은 거래, 다른 열 구성) ── */
 var BANK = {
   kb: {
-    label:'KB국민은행', short:'KB국민', note:'열 6개 · 거래일시 한 칸 · 입금/출금 분리',
-    head:['거래일시','적요','입금액','출금액','잔액','거래점'],
+    label:'KB국민은행', short:'KB국민', note:'열 7개 · 거래일시 한 칸 · 보낸분/받는분',
+    head:['거래일시','적요','보낸분/받는분','입금액','출금액','잔액','거래점'],
     cells:function(r){
-      return [r.date + ' ' + r.time, r.memo, r.inAmt? won(r.inAmt):'-', r.outAmt? won(r.outAmt):'-', won(r.bal), '전주중앙'];
+      return [r.date + ' ' + r.time, r.memo, r.party, r.inAmt? won(r.inAmt):'-', r.outAmt? won(r.outAmt):'-', won(r.bal), '전주중앙'];
     }
   },
   shinhan: {
@@ -681,6 +681,11 @@ function baseRows(list){
       finalAcc:t.need ? '' : (t.acc || ''),
       resolved:false, held:false
     };
+    if (r.need){
+      r.src = 'AI';
+      r.conf = (r.cands && r.cands.length) ? r.cands[0].p : .4;
+      r.why = '규칙·이력 미매칭 · 후보 ' + ((r.cands && r.cands.length) || 0) + '개';
+    }
     r.type = r.inAmt ? '수입결의서' : '지출결의서';
     return r;
   });
@@ -879,7 +884,7 @@ function loadFromText(text, fileName){
   var iOut  = findCol(H, [/찾으/, /출금/]);
   var iAmt  = findCol(H, [/거래금액/, /금액/]);
   var iBal  = findCol(H, [/잔액/]);
-  var iParty= findCol(H, [/상대/, /거래처/, /의뢰/]);
+  var iParty= findCol(H, [/상대/, /거래처/, /의뢰/, /보낸분/, /받는분/]);
 
   var list = [], skipped = 0;
   parsed.body.forEach(function(c){
@@ -971,7 +976,7 @@ function renderTbl2(){
       '<td>' + (r.need
           ? '<span class="muted">' + esc(acc) + '</span>'
           : '<b>' + esc(acc) + '</b>') + '</td>' +
-      '<td>' + srcTag(r.src) + ' <span class="muted" style="font-size:11.4px">' + esc(r.why) + '</span></td>' +
+      '<td>' + (r.resolved ? '<span class="tag ok">담당자 확정</span>' : srcTag(r.src)) + ' <span class="muted" style="font-size:11.4px">' + esc(r.why) + '</span></td>' +
       '<td><div class="conf"><span class="bar' + barCls + '"><i style="width:' + Math.round(r.conf*100) + '%"></i></span><span class="v">' + pct(r.conf) + '</span></div>' + who + '</td>' +
     '</tr>';
   }).join('');
@@ -1017,7 +1022,8 @@ function renderReview(){
       body = '<div class="cands">' + (r.cands||[]).map(function(c, ci){
         return '<button type="button" class="cand" data-row="' + r.idx + '" data-ci="' + ci + '">' +
           esc(c.acc) + '<span class="p">' + pct(c.p) + '</span></button>';
-      }).join('') + '</div>';
+      }).join('') +
+      '<button type="button" class="btn sm" data-hold="' + r.idx + '" style="font-size:11.6px;padding:6px 10px">보류</button></div>';
     }
     return '<div class="rev' + cls + '">' +
       '<div class="top"><div class="who">' + esc(r.memo) + '<span>' + esc(r.party) + ' · ' + r.date.slice(5).replace('-','/') + '</span></div>' +
@@ -1037,6 +1043,14 @@ function renderReview(){
       r.src = '담당자';
       toast('확정: ' + r.memo + ' → ' + r.finalAcc);
       renderReview(); updateRevStats(); renderTbl2(); renderSum2();
+    });
+  });
+  $$('#reviewList [data-hold]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var r = S.rows[+el.getAttribute('data-hold')];
+      r.held = true; r.resolved = false;
+      toast('보류: ' + r.memo + ' — 다음 달로 이월됩니다');
+      renderReview(); renderTbl2();
     });
   });
   $$('#reviewList [data-undo]').forEach(function(el){
@@ -1062,7 +1076,7 @@ function updateRevStats(){
     stat('검토 대상', total, '건', 'warn') +
     stat('처리 완료', done, '건') +
     stat('담당자 확정', conf, '건', 'hl') +
-    stat('반영 자동확정률', pct(rate), '');
+    stat('확정 완료율', pct(rate), '');
   var p = total ? done/total : 1;
   $('#revProg').style.width = Math.round(p*100) + '%';
   $('#revProgTxt').textContent = done + ' / ' + total;
@@ -1310,7 +1324,7 @@ function bind(){
     el.addEventListener('click', function(){ S.mode = el.getAttribute('data-mode'); renderMode(); });
   });
   $('#btnRun').addEventListener('click', runSimulation);
-  $('#btnAgain').addEventListener('click', runSimulation);
+  $('#btnPrev4b').addEventListener('click', function(){ go(3); });
   $('#btnResultCsv').addEventListener('click', function(){
     if (!S.result){ toast('먼저 시뮬레이션을 실행해 주세요.'); return; }
     var head = ['번호','거래일','적요','거래처','결의서유형','예산계정','자금원천','수입금액','지출금액','상태'];
