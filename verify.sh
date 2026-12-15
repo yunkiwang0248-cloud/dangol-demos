@@ -4,7 +4,7 @@
 set -uo pipefail
 BASE="${1:-https://yunkiwang0248-cloud.github.io/dangol-demos}"
 BASE="${BASE%/}"
-PATHS=("/" "/company/" "/check/" "/demo/" "/seller/" "/db/tax/" "/db/policy/" "/db/rent/" "/db/interior/" "/yoto/")
+PATHS=("/" "/company/" "/check/" "/demo/" "/seller/" "/db/tax/" "/db/policy/" "/db/rent/" "/db/interior/" "/yoto/" "/hope-accounting/")
 fail=0
 for p in "${PATHS[@]}"; do
   url="$BASE$p"
