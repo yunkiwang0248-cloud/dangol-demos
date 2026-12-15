@@ -143,7 +143,7 @@
     font-size:11.6px;font-weight:800;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap
   }
   table.tbl td{padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
-  table.tbl.compact{font-size:11.9px;min-width:600px}
+  table.tbl.compact{font-size:11.9px;min-width:560px}
   table.tbl.compact th,table.tbl.compact td{padding:7px 9px}
   table.tbl.compact td:first-child{white-space:nowrap}
   table.tbl tr:last-child td{border-bottom:0}
@@ -632,7 +632,7 @@ var BANK = {
     label:'KB국민은행', short:'KB국민', note:'열 7개 · 거래일시 한 칸 · 보낸분/받는분',
     head:['거래일시','적요','보낸분/받는분','입금액','출금액','잔액','거래점'],
     cells:function(r){
-      return [r.date + ' ' + r.time, r.memo, r.party, r.inAmt? won(r.inAmt):'-', r.outAmt? won(r.outAmt):'-', won(r.bal), '전주중앙'];
+      return [r.date + ' ' + r.time, r.memo, r.party, r.inAmt? won(r.inAmt):'-', r.outAmt? won(r.outAmt):'-', won(r.bal), '중앙점'];
     }
   },
   shinhan: {
