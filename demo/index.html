@@ -6,7 +6,7 @@
 <title>단골커넥트 · 이엔컴퍼니 — 상담 접수 데모</title>
 <meta name="description" content="단골커넥트(이엔컴퍼니) 상담 DB 접수 화면과 동네 매장 플레이스 진단 예시를 직접 눌러 보는 데모 페이지입니다.">
 <meta property="og:title" content="단골커넥트 · 이엔컴퍼니 — 상담 접수 데모">
-<meta property="og:description" content="고단가 상담 DB 1회 진입 테스트와 플레이스 무료 진단 예시를 화면으로 확인해 보세요.">
+<meta property="og:description" content="상담 DB 접수 구조와 맞춤 자동화 구축, 플레이스 무료 진단 예시를 화면으로 확인해 보세요.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0e2a47">
 <style>
@@ -251,6 +251,15 @@
   .price-card .pv{font-size:24px;font-weight:800;color:#fff;letter-spacing:-0.02em;line-height:1.3}
   .price-card .pd{font-size:12.5px;color:#b9d2e4;max-width:360px}
   .price-card .btn{background:#fff;color:var(--navy)}
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+  .plan{padding:20px;display:flex;flex-direction:column}
+  .plan .tno{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.06em}
+  .plan h3{font-size:16.5px;margin:6px 0 2px}
+  .plan .pv{font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;line-height:1.35;margin:8px 0 8px}
+  .plan p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+  .plan .small{display:block;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+  .plan-cta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+  .plan-cta span{font-size:13px;color:var(--muted)}
 
   /* honesty box */
   .honest{
@@ -285,6 +294,7 @@
     .step:nth-child(2)::after{display:none}
     .checks{grid-template-columns:1fr}
     .terms{grid-template-columns:1fr}
+    .plans{grid-template-columns:1fr}
     .contact-grid{grid-template-columns:1fr}
     .pop-wrap{grid-template-columns:1fr}
     .pop{max-width:320px;margin:0 auto}
@@ -349,7 +359,7 @@
   <section class="section" id="demo">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">고단가 상담 DB · 1회 진입 테스트</span>
+        <span class="eyebrow">고단가 상담 DB · 무료 1회 테스트</span>
         <h2>고객이 직접 누르는 상담 접수 화면</h2>
         <p>광고로 들어온 고객이 모바일에서 상담을 신청하면, 접수 내용이 정리되어 사장님께 알림으로 도착하는 구조입니다. 아래에서 실제 고객처럼 입력해 보세요. <strong>입력한 내용은 전송되지 않고, 이 화면 안에서만 미리보기로 나타납니다.</strong></p>
       </div>
@@ -546,8 +556,8 @@
       <div class="grid terms">
         <article class="card term">
           <span class="tno">01</span>
-          <h3>1회 테스트</h3>
-          <p>기간 약정 없이 1회만 진행합니다. 한 달 뒤에도 이어갈지는 결과를 보시고 정하시면 됩니다.</p>
+          <h3>1회 무료 테스트</h3>
+          <p>기간 약정 없이 1회 테스트를 무료로 만들어 드립니다. 이어갈지는 결과를 보시고 정하시면 됩니다.</p>
           <span class="small">중도 해지·위약금 조건 없음</span>
         </article>
         <article class="card term">
@@ -564,13 +574,32 @@
         </article>
       </div>
 
-      <div class="price-card">
-        <div>
-          <div class="pl">상담 DB 1회 진입 테스트</div>
-          <div class="pv">30만 ~ 50만 원 · 1회</div>
-        </div>
-        <div class="pd">광고 세팅·접수 화면·알림 연결까지 포함한 1회 범위입니다. 업종과 지역, 광고 범위에 따라 금액이 달라지며, 진행 전에 견적을 먼저 적어 드립니다.</div>
+      <div class="grid plans">
+        <article class="card plan">
+          <span class="tno">1안</span>
+          <h3>건당 DB 수익형</h3>
+          <div class="pv">DB 1건당 정산</div>
+          <p>상담 DB가 접수될 때마다 건당으로 정산합니다. 정해 둔 진입 단가 없이 들어온 결과만큼만 지불하시면 됩니다.</p>
+          <span class="small">첫 1회는 무료 자동화 테스트로 먼저 보여 드립니다</span>
+        </article>
+        <article class="card plan">
+          <span class="tno">2안</span>
+          <h3>맞춤 구축형</h3>
+          <div class="pv">핵심 1개 구축 100만 원<br>전사 통합 구축 200~300만 원</div>
+          <p>반복 업무 한 개를 끝까지 만들어 인계하거나, 업무 시스템·정산·알림·대시보드를 한 줄로 연결하고 인수인계까지 받으실 수 있습니다.</p>
+          <span class="small">부가세 별도 · 범위 확정 후 견적서 먼저</span>
+        </article>
+        <article class="card plan">
+          <span class="tno">3안</span>
+          <h3>월 운영·고도화</h3>
+          <div class="pv">월 20~30만 원</div>
+          <p>구축한 자동화의 운영과 장애 대응, 기능 고도화를 월 단위로 맡깁니다. 필요할 때 시작하고 그만둘 때는 말씀만 하시면 됩니다.</p>
+          <span class="small">부가세 별도</span>
+        </article>
+      </div>
+      <div class="plan-cta">
         <a class="btn" href="#contact">견적 문의하기</a>
+        <span>표시 금액은 모두 부가세 별도입니다 · 진행 전에 범위와 금액을 견적서로 먼저 적어 드립니다</span>
       </div>
 
       <div class="honest">
